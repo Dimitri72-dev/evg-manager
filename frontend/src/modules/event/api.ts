@@ -31,6 +31,11 @@ export interface EventInput {
 export interface Dashboard {
   countdown: { state: 'undated' | 'upcoming' | 'ongoing' | 'past'; days: number | null }
   participants: Record<'total' | 'invited' | 'pending' | 'confirmed' | 'declined', number>
+  /** Montants en centimes. */
+  finances: Record<
+    'planned_cents' | 'spent_cents' | 'contributions_due_cents' | 'contributions_paid_cents',
+    number
+  >
   checklist: { key: 'date' | 'location' | 'participants' | 'planning' | 'practical_info'; done: boolean }[]
 }
 

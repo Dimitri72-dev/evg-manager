@@ -220,6 +220,13 @@ un excédent de cagnotte est restitué par le même calcul.
 *Exemple : Alice (trésorière), Bob et Chloé. Bob et Chloé versent 100 € à Alice, qui paie un gîte de 240 €
 partagé en trois. Alice : 240 − 200 − 80 = −40. Bob et Chloé : 100 − 80 = +20 chacun. Alice rend 20 € à chacun.*
 
+Règles des cotisations :
+
+- le trésorier tient la cagnotte : sa propre cotisation est réputée versée, sans transfert ;
+- une personne qui ne vient plus ne doit plus rien, mais ses versements restent comptés et lui sont donc rendus ;
+- les versements partiels sont acceptés, et la clôture fige les cotisations ;
+- avant la clôture, un participant voit ce qu'il lui reste à verser et sa part, mais pas son solde : une seule somme à payer.
+
 ### 6.2 Répartition
 
 | Mode | Règle |

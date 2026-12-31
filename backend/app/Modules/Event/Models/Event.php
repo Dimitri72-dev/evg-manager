@@ -6,6 +6,7 @@ namespace App\Modules\Event\Models;
 
 use App\Modules\Activity\Models\Activity;
 use App\Modules\Event\Enums\EventRole;
+use App\Modules\Finance\Models\BudgetLine;
 use App\Modules\Finance\Models\Expense;
 use App\Modules\Finance\Models\Transfer;
 use App\Modules\Participant\Models\Participant;
@@ -92,6 +93,16 @@ class Event extends Model
     public function expenses(): HasMany
     {
         return $this->hasMany(Expense::class);
+    }
+
+    /**
+     * Budget previsionnel.
+     *
+     * @return HasMany<BudgetLine, $this>
+     */
+    public function budgetLines(): HasMany
+    {
+        return $this->hasMany(BudgetLine::class);
     }
 
     /**

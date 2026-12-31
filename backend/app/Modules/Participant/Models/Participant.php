@@ -33,9 +33,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $invitation_sent_at
  * @property string|null $guest_notes saisies par le participant
  * @property string|null $internal_notes reservees aux organisateurs, jamais montrees au participant
+ * @property int $contribution_due_cents cotisation attendue, geree par le module Finance
  * @property-read Event $event
  */
-#[Fillable(['event_id', 'user_id', 'display_name', 'email', 'phone', 'status', 'responded_at', 'is_honoree', 'guest_notes', 'internal_notes', 'invitation_status', 'invitation_sent_at'])]
+#[Fillable(['event_id', 'user_id', 'display_name', 'email', 'phone', 'status', 'responded_at', 'is_honoree', 'guest_notes', 'internal_notes', 'invitation_status', 'invitation_sent_at', 'contribution_due_cents'])]
 #[UseFactory(ParticipantFactory::class)]
 class Participant extends Model
 {
@@ -43,7 +44,7 @@ class Participant extends Model
     use HasFactory, HasUuids;
 
     /** @var array<string, mixed> */
-    protected $attributes = ['is_honoree' => false];
+    protected $attributes = ['is_honoree' => false, 'contribution_due_cents' => 0];
 
     /**
      * Evenement concerne.

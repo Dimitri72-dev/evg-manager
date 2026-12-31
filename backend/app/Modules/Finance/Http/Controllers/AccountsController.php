@@ -12,6 +12,7 @@ use App\Modules\Finance\Domain\SettlementCalculator;
 use App\Modules\Finance\Http\Requests\TreasurerRequest;
 use App\Modules\Finance\Models\Expense;
 use App\Modules\Finance\Models\Transfer;
+use App\Modules\Finance\Queries\ContributionSummary;
 use App\Modules\Finance\Queries\LoadLedger;
 use App\Modules\Participant\Http\Middleware\AuthenticateGuest;
 use App\Modules\Participant\Models\Participant;
@@ -71,7 +72,7 @@ final class AccountsController
      * Les personnes a rembourser n'apparaissent qu'apres la cloture, quand les montants sont definitifs.
      * Le futur marie ne recoit aucun libelle : il pourrait trahir une surprise.
      */
-    public function guest(Request $request, LoadLedger $loadLedger, SettlementCalculator $calculator): JsonResponse
+    public function guest(Request $request, LoadLedger $loadLedger, SettlementCalculator $calculator, ContributionSummary $contributions): JsonResponse
     {
         $guest = AuthenticateGuest::participant($request);
         $event = $guest->event;
@@ -83,12 +84,20 @@ final class AccountsController
             fn (Payment $payment): bool => in_array($guest->id, [$payment->fromId, $payment->toId], true),
         );
         $names = $ledger->participants->pluck('display_name', 'id');
+        $contribution = array_column($contributions->handle($event)['participants'], null, 'id')[$guest->id];
 
         return response()->json(['data' => [
             'currency' => $event->currency,
             'is_closed' => $isClosed,
             ...$ledger->totalsOf($guest->id),
             'balance_cents' => $balances[$guest->id],
+            'contribution' => [
+                'due_cents' => $contribution['due_cents'],
+                'paid_cents' => $contribution['paid_cents'],
+                'remaining_cents' => $contribution['remaining_cents'],
+                // A qui verser, seulement s'il reste quelque chose a verser.
+                'treasurer' => $contribution['remaining_cents'] > 0 && ! $isClosed ? $names[$event->treasurer_id ?? ''] ?? null : null,
+            ],
             'expenses' => $guest->is_honoree ? [] : $ledger->expenses
                 ->filter(fn (Expense $expense): bool => isset($ledger->shares[$expense->id][$guest->id]))
                 ->map(fn (Expense $expense): array => [

@@ -26,6 +26,20 @@ export const financeRoutes: RouteRecordRaw[] = [
     meta: { access: 'user' },
   },
   {
+    path: '/evenements/:eventId/budget',
+    name: 'budget',
+    component: () => import('./views/BudgetView.vue'),
+    props: true,
+    meta: { access: 'user' },
+  },
+  {
+    path: '/evenements/:eventId/cotisations',
+    name: 'contributions',
+    component: () => import('./views/ContributionsView.vue'),
+    props: true,
+    meta: { access: 'user' },
+  },
+  {
     path: '/evenements/:eventId/comptes',
     name: 'accounts',
     component: () => import('./views/AccountsView.vue'),

@@ -8,6 +8,7 @@ defineProps<{ eventId: string; title: string; intro: string; links: { name: stri
       <h2 class="text-xl font-bold">{{ title }}</h2>
       <p class="text-slate-600">{{ intro }}</p>
     </header>
+    <slot />
     <RouterLink
       v-for="link in links"
       :key="link.name"

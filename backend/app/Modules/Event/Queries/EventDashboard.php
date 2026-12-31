@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Modules\Event\Queries;
 
 use App\Modules\Event\Models\Event;
+use App\Modules\Finance\Queries\BudgetSummary;
+use App\Modules\Finance\Queries\ContributionSummary;
 use App\Modules\Participant\Queries\CountParticipants;
 use Carbon\CarbonImmutable;
 
@@ -13,20 +15,32 @@ use Carbon\CarbonImmutable;
  */
 final readonly class EventDashboard
 {
-    public function __construct(private CountParticipants $countParticipants) {}
+    public function __construct(
+        private CountParticipants $countParticipants,
+        private BudgetSummary $budget,
+        private ContributionSummary $contributions,
+    ) {}
 
     /**
      * Rassemble les indicateurs.
      *
-     * @return array{countdown: array{state: string, days: int|null}, participants: array<string, int>, checklist: list<array{key: string, done: bool}>}
+     * @return array{countdown: array{state: string, days: int|null}, participants: array<string, int>, finances: array<string, int>, checklist: list<array{key: string, done: bool}>}
      */
     public function handle(Event $event, CarbonImmutable $now): array
     {
         $participants = $this->countParticipants->handle($event);
+        $budget = $this->budget->handle($event);
+        $contributions = $this->contributions->handle($event);
 
         return [
             'countdown' => $this->countdown($event, $now),
             'participants' => $participants,
+            'finances' => [
+                'planned_cents' => $budget['planned_cents'],
+                'spent_cents' => $budget['spent_cents'],
+                'contributions_due_cents' => $contributions['due_cents'],
+                'contributions_paid_cents' => $contributions['paid_cents'],
+            ],
             'checklist' => [
                 ['key' => 'date', 'done' => $event->starts_at !== null],
                 ['key' => 'location', 'done' => $event->location !== null],

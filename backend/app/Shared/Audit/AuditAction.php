@@ -20,6 +20,7 @@ enum AuditAction: string
     case ActivityDeleted = 'activity.deleted';
     case AdminGranted = 'admin.granted';
     case AdminRevoked = 'admin.revoked';
+    case ContributionsUpdated = 'contributions.updated';
     case EventCreated = 'event.created';
     case EventDeleted = 'event.deleted';
     case ExpenseCreated = 'expense.created';
