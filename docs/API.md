@@ -41,12 +41,14 @@ DELETE /users/me                      {password} -> 204
 `/auth/register` et `/auth/forgot-password` répondent à l'identique que l'adresse soit connue ou non. Un compte se présente
 ainsi : `{"data": {"id": "…", "name": "Alice", "email": "alice@example.com"}}`. Mot de passe : 12 à 72 caractères.
 
-À venir :
+Un compte porte aussi `is_admin`. Administration, réservée aux administrateurs (403 sinon) :
 
 ```text
-GET    /admin/users                   PATCH /admin/users/{user}
-GET    /users/me/export
+GET    /admin/users?search=&page=     comptes, sans aucune donnee d'evenement
+PATCH  /admin/users/{user}            {disabled: true|false} ; 409 sur son propre compte
 ```
+
+À venir : `GET /users/me/export`.
 
 ## 3. Organisateurs
 
@@ -94,6 +96,20 @@ Exemple, `GET /events/{event}/settlement` :
   }
 }
 ```
+
+Tableau de bord, `GET /events/{event}/dashboard` (`days` : jours restants dans le calendrier du lieu) :
+
+```json
+{
+  "data": {
+    "countdown": { "state": "upcoming", "days": 42 },
+    "participants": { "total": 6, "invited": 2, "pending": 0, "confirmed": 3, "declined": 1 },
+    "checklist": [{ "key": "date", "done": true }, { "key": "location", "done": false }]
+  }
+}
+```
+
+`state` vaut `undated`, `upcoming`, `ongoing` ou `past`. Budget, tâches et échéances s'y ajouteront avec leurs modules.
 
 Événement, `POST /events` et `PATCH /events/{event}` :
 

@@ -5,6 +5,7 @@ export interface User {
   id: string
   name: string
   email: string
+  is_admin: boolean
 }
 
 /** Extrait la ressource de l'enveloppe "data". */

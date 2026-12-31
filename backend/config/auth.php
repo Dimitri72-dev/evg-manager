@@ -65,7 +65,8 @@ return [
 
     'providers' => [
         'users' => [
-            'driver' => 'eloquent',
+            // Comptes actifs seulement, voir UserServiceProvider.
+            'driver' => 'active-users',
             'model' => env('AUTH_MODEL', User::class),
         ],
 

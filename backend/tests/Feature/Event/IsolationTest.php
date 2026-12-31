@@ -24,15 +24,15 @@ function eventRoutes(string $eventId): array
         ->values()->all();
 }
 
-it('cache l\'evenement a tout non-membre, sur toutes les routes', function (): void {
+it('cache l\'evenement a tout non-membre, sur toutes les routes', function (bool $isAdmin): void {
     $event = Event::factory()->withMember(User::factory()->create())->create();
     // Organisateur ailleurs : son role ne doit pas deborder sur les autres evenements.
-    $outsider = User::factory()->create();
+    $outsider = User::factory()->create(['is_admin' => $isAdmin]);
     Event::factory()->withMember($outsider)->create();
     $this->actingAs($outsider);
 
     $routes = eventRoutes($event->id);
-    expect(count($routes))->toBeGreaterThanOrEqual(3);
+    expect(count($routes))->toBeGreaterThanOrEqual(4);
 
     foreach ($routes as [$method, $uri]) {
         $forbidden = $this->json($method, $uri);
@@ -42,7 +42,7 @@ it('cache l\'evenement a tout non-membre, sur toutes les routes', function (): v
             ->and($forbidden->getContent())->toBe($missing->getContent());
     }
     expect($event->fresh())->not->toBeNull();
-});
+})->with(['organisateur d\'un autre evenement' => false, 'administrateur de la plateforme' => true]);
 
 it('exige une connexion sur toutes les routes', function (): void {
     $event = Event::factory()->withMember(User::factory()->create())->create();

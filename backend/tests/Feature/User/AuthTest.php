@@ -130,7 +130,7 @@ describe('connexion', function (): void {
 
         $this->postJson('/api/v1/auth/login', ['email' => 'ALICE@example.com', 'password' => 'password'])
             ->assertOk()
-            ->assertExactJson(['data' => ['id' => $user->id, 'name' => $user->name, 'email' => 'alice@example.com']]);
+            ->assertExactJson(['data' => ['id' => $user->id, 'name' => $user->name, 'email' => 'alice@example.com', 'is_admin' => false]]);
         $this->getJson('/api/v1/auth/me')->assertOk()->assertJsonPath('data.id', $user->id);
 
         $this->postJson('/api/v1/auth/logout')->assertNoContent();

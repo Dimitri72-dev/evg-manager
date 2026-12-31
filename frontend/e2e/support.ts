@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { expect, type APIRequestContext, type Page } from '@playwright/test'
 
@@ -24,8 +25,8 @@ export const PASSWORD = 'une phrase de passe e2e'
 /** Adresse unique, pour des tests independants les uns des autres. */
 export const newEmail = (): string => `e2e-${randomUUID()}@example.com`
 
-/** Cree un compte et ouvre sa session, sans passer par le formulaire d'inscription. */
-export async function signUp(page: Page, name: string): Promise<void> {
+/** Cree un compte et ouvre sa session, sans passer par le formulaire d'inscription. Renvoie son email. */
+export async function signUp(page: Page, name: string): Promise<string> {
   const email = newEmail()
   await page.goto('/')
   const status = await page.evaluate(
@@ -43,4 +44,15 @@ export async function signUp(page: Page, name: string): Promise<void> {
   await page.getByLabel('Mot de passe', { exact: true }).fill(PASSWORD)
   await page.getByRole('button', { name: 'Enregistrer et me connecter' }).click()
   await expect(page.getByRole('heading', { name: 'Mes événements' })).toBeVisible()
+  return email
+}
+
+/** Accorde le role d'administrateur, en ligne de commande comme le ferait l'hebergeur. */
+export function grantAdmin(email: string): void {
+  const command = ['php', 'artisan', 'evg:admin', email]
+  if (process.env.CI) {
+    execFileSync(command[0]!, command.slice(1), { cwd: '../backend' })
+  } else {
+    execFileSync('docker', ['compose', '-f', '../docker-compose.dev.yml', 'exec', '-T', 'app', ...command])
+  }
 }

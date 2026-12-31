@@ -41,6 +41,10 @@ final class RegisterAccount implements ShouldBeEncrypted, ShouldQueue
             $audit->record(AuditAction::AccountCreated, $user);
         }
 
+        if ($user->disabled_at !== null) {
+            return;
+        }
+
         if ($user->email_verified_at !== null) {
             $user->notify(new AccountAlreadyExists);
 

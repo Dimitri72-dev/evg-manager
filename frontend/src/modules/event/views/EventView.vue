@@ -1,22 +1,33 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AsyncState from '@/components/AsyncState.vue'
 import { useAsync } from '@/composables/useAsync'
 import AppLayout from '@/layouts/AppLayout.vue'
 import { eventApi } from '../api'
+import EventChecklist from '../components/EventChecklist.vue'
+import EventCountdown from '../components/EventCountdown.vue'
 import EventFacts from '../components/EventFacts.vue'
+import ParticipantSummary from '../components/ParticipantSummary.vue'
 
 const props = defineProps<{ id: string }>()
 
 const { t } = useI18n()
-const { data: event, state, load } = useAsync(() => eventApi.get(props.id))
+const { data, state, load } = useAsync(async () => {
+  const [event, dashboard] = await Promise.all([eventApi.get(props.id), eventApi.dashboard(props.id)])
+  return { event, dashboard }
+})
+const event = computed(() => data.value?.event)
 </script>
 
 <template>
   <AppLayout :title="event?.name">
     <AsyncState :state="state" @retry="load">
-      <template v-if="event">
+      <template v-if="data && event">
         <EventFacts :event="event" class="text-lg" />
+        <EventCountdown :countdown="data.dashboard.countdown" />
+        <ParticipantSummary :participants="data.dashboard.participants" />
+        <EventChecklist :checklist="data.dashboard.checklist" />
         <section v-if="event.description" class="grid gap-2 rounded-3xl bg-white p-5 shadow-sm">
           <h2 class="text-xl font-bold">{{ t('event.description') }}</h2>
           <p class="break-words whitespace-pre-line">{{ event.description }}</p>
