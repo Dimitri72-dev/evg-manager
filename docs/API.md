@@ -81,7 +81,7 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 4 | `/accounts/close`, `/accounts/reopen` | `POST` |
 | 5 | `/members` | `GET`, `POST`, `PATCH`, `DELETE` |
 | 5 | `/tasks` | `GET` (tâches triées avec leur urgence, et responsables possibles), `POST`, `PUT /{id}` (tâche complète), `PATCH /{id}/status`, `DELETE /{id}` ; ouvert à tous les organisateurs |
-| 5 | `/polls` | CRUD |
+| 5 | `/polls` | `GET` (totaux ; votants si le vote est nominatif), `POST`, `PUT /{id}` (409 dès le premier vote), `PUT /{id}/deadline` `{closes_at}`, `POST /{id}/close`, `DELETE /{id}` ; `PUT /{id}/vote` `{option_ids}`, ouvert à tous les organisateurs |
 | 5 | `/accommodation`, `/transport` | CRUD, affectation des chambres et des passagers |
 | 6 | `/gallery` | `GET`, `POST`, `GET /{id}/download`, `DELETE /{id}` |
 | 6 | `/export` | `GET` : export complet des données |
@@ -149,7 +149,8 @@ PUT    /guest/rsvp                    {status: confirmed|pending|declined}
 PATCH  /guest/me                      {email, phone, guest_notes}
 PUT    /guest/date-answers            disponibilites
 GET    /guest/finances                sa cotisation, ses parts, son solde ; qui rembourser, une fois les comptes clos
-GET    /guest/polls                   PUT /guest/polls/{poll}/vote (phase 5)
+GET    /guest/polls                   sondages qui lui sont destines ; totaux apres son vote, jamais les votants
+PUT    /guest/polls/{poll}/vote       {option_ids} : remplace son vote, liste vide pour le retirer
 GET    /guest/gallery                 POST /guest/gallery (phase 6)
 POST   /join                          demande via un lien de groupe
 ```

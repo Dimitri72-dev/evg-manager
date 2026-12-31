@@ -501,7 +501,7 @@
       "hint": "Un co-organisateur peut toujours tout consulter, surprises et comptes compris.",
       "details": "Les informations de l'événement",
       "participants": "Les participants et leurs invitations",
-      "program": "Les activités et le planning",
+      "program": "Les activités, le planning et les sondages",
       "finances": "Le budget et les comptes"
     },
     "remove": {
@@ -580,5 +580,55 @@
       "start": "Supprimer cette tâche…",
       "confirm": "Supprimer définitivement"
     }
+  },
+  "poll": {
+    "title": "Sondages",
+    "intro": "Décidez à plusieurs, sans fil de discussion interminable.",
+    "link": "Voir les sondages",
+    "back": "Tous les sondages",
+    "empty": "Aucun sondage pour l'instant.",
+    "new": "Créer un sondage",
+    "edit": "Gérer le sondage",
+    "manage": "Gérer ce sondage",
+    "question": "Question",
+    "options": "Réponses proposées",
+    "optionsHint": "Une par ligne, de 2 à 20.",
+    "multiple": "Plusieurs réponses possibles",
+    "anonymous": "Vote anonyme",
+    "anonymousHint": "Personne ne voit qui a voté quoi, vous compris. Les résultats s'affichent à la clôture, à partir de 3 votants, et le sondage ne peut pas être rouvert.",
+    "closesAt": "Date limite",
+    "closesAtHint": "Facultative, à l'heure du lieu.",
+    "frozen": "Ce sondage a déjà reçu un vote ou il est clos : la question et les réponses ne changent plus.",
+    "deadline": {
+      "change": "Changer la date limite",
+      "reopen": "Rouvrir le sondage",
+      "submitReopen": "Rouvrir"
+    },
+    "close": {
+      "start": "Clore le sondage…",
+      "confirm": "Clore maintenant",
+      "anonymous": "La clôture d'un sondage anonyme est définitive."
+    },
+    "delete": {
+      "start": "Supprimer ce sondage…",
+      "confirm": "Supprimer définitivement"
+    },
+    "closed": "Clos",
+    "openUntil": "Ouvert jusqu'au {date}",
+    "voters": "Aucun votant | {count} votant | {count} votants",
+    "votes": "{count} voix",
+    "pickOne": "Une seule réponse",
+    "pickMany": "Plusieurs réponses possibles",
+    "vote": "Voter",
+    "change": "Modifier mon vote",
+    "withdraw": "Retirer mon vote",
+    "saved": "Vote enregistré.",
+    "withdrawn": "Vote retiré.",
+    "none": "Aucune réponse choisie.",
+    "anonymousNote": "Vote anonyme : ni les organisateurs ni les autres participants ne voient qui a voté quoi. Seul l'hébergeur du site pourrait techniquement le savoir.",
+    "anonymousVoted": "Vote déjà enregistré. Voter à nouveau le remplace.",
+    "anonymousResults": "Les résultats s'afficheront à la clôture.",
+    "tooFew": "Moins de 3 votants : le détail reste caché pour protéger l'anonymat.",
+    "failed": "Les sondages n'ont pas pu être chargés."
   }
 }

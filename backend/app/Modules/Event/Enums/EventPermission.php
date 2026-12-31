@@ -15,7 +15,7 @@ enum EventPermission: string
     /** Participants, liens prives et invitations. */
     case Participants = 'participants';
 
-    /** Activites et planning. */
+    /** Activites, planning et sondages. */
     case Program = 'program';
 
     /** Budget, cotisations, depenses et comptes. */

@@ -1,25 +1,7 @@
-import { expect, type Page } from '@playwright/test'
-import { signUp, test } from './support'
+import { expect } from '@playwright/test'
+import { openGuest, signUp, test } from './support'
 
 const YEAR = new Date().getFullYear() + 1
-
-/** Ajoute un participant, cree son lien et ouvre son espace dans un autre navigateur. */
-async function openGuest(page: Page, eventUrl: string, name: string, isHonoree = false): Promise<Page> {
-  await page.goto(`${eventUrl}/participants`)
-  await page.getByLabel('Prénom ou surnom').fill(name)
-  await page.getByRole('button', { name: 'Ajouter' }).click()
-  await page.getByRole('link', { name: new RegExp(name) }).click()
-  if (isHonoree) {
-    await page.getByLabel("C'est le futur marié").check()
-    await page.getByRole('button', { name: 'Enregistrer' }).click()
-    await page.getByLabel('Je veux lui donner cet accès').check()
-  }
-  await page.getByRole('button', { name: 'Créer un lien' }).click()
-  const guest = await (await page.context().browser()!.newContext()).newPage()
-  await guest.goto(await page.getByLabel('Adresse du lien').inputValue())
-  await expect(guest.getByRole('heading', { name: 'EVG de Bob' })).toBeVisible()
-  return guest
-}
 
 test('construire le programme et cacher la surprise au futur marie', async ({ page }) => {
   test.setTimeout(60_000)

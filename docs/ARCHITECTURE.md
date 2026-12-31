@@ -183,6 +183,15 @@ une route ajoutée sans protection casse donc l'intégration continue.
 
 Les tâches sont ouvertes à tous les organisateurs, et invisibles des participants.
 
+Les sondages relèvent de la permission `program` ; tout organisateur peut voter. Un participant ne voit jamais les votants.
+Pour un vote anonyme :
+
+- pendant le vote, seul le nombre de votants est visible, car l'évolution des totaux trahirait chaque vote ;
+- l'API ne relit son choix à personne, pas même au votant : un organisateur peut ouvrir son espace avec un nouveau lien ;
+- à la clôture, définitive, les totaux sont figés et les votes effacés ; sous 3 votants, le détail n'est pas publié ;
+- l'hébergeur peut lire les votes en base jusqu'à la clôture, puis dans les sauvegardes antérieures ;
+- un organisateur malveillant qui voterait avec des participants fictifs pourrait déduire le vote restant.
+
 Seul l'`owner` gère les co-organisateurs. Une invitation vise une adresse email et ne contient aucun jeton : elle n'apparaît
 que dans le compte qui a confirmé cette adresse, pendant 30 jours. Celle du futur marié est refusée. Un test vérifie que
 chaque route d'écriture d'un événement exige un droit précis. Retirer un co-organisateur coupe son accès dès la requête
