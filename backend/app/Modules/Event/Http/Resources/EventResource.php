@@ -41,6 +41,7 @@ final class EventResource extends JsonResource
                 'update' => $user->can('update', $this->resource),
                 'manage_participants' => $user->can('manageParticipants', $this->resource),
                 'manage_program' => $user->can('manageProgram', $this->resource),
+                'manage_finances' => $user->can('manageFinances', $this->resource),
                 'delete' => $user->can('delete', $this->resource),
             ],
         ];

@@ -68,9 +68,10 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 3 | `/planning` | `GET`, `POST`, `PUT /{id}` (étape complète), `DELETE /{id}` ; exports `ics` et `pdf` prévus en 0.2 |
 | 4 | `/budget` | `GET` (prévu, dépensé, reste), `PUT` |
 | 4 | `/contributions` | `GET` (attendu, versé, reste), `PUT` (montants attendus) |
-| 4 | `/expenses` | CRUD, `POST` et `GET /{id}/receipt` |
-| 4 | `/transfers` | `GET`, `POST`, `DELETE /{id}` |
-| 4 | `/settlement` | `GET` : soldes et remboursements proposés |
+| 4 | `/expenses` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` ; 409 si les comptes sont clos. Justificatifs prévus après le MVP |
+| 4 | `/transfers` | `POST` (remboursement déjà effectué), `DELETE /{id}` ; permis après la clôture |
+| 4 | `/settlement` | `GET` : soldes, remboursements proposés et déclarés, trésorier, date de clôture |
+| 4 | `/accounts/treasurer` | `PUT` `{participant_id}` |
 | 4 | `/accounts/close`, `/accounts/reopen` | `POST` |
 | 5 | `/members` | `GET`, `POST`, `PATCH`, `DELETE` |
 | 5 | `/tasks`, `/polls` | CRUD |
@@ -133,7 +134,7 @@ GET    /guest/planning                etapes que ce participant peut voir
 PUT    /guest/rsvp                    {status: confirmed|pending|declined}
 PATCH  /guest/me                      {email, phone, guest_notes}
 PUT    /guest/date-answers            disponibilites
-GET    /guest/finances                ses cotisations, ses parts, son solde (phase 4)
+GET    /guest/finances                ses parts, son solde ; qui rembourser, une fois les comptes clos
 GET    /guest/polls                   PUT /guest/polls/{poll}/vote (phase 5)
 GET    /guest/gallery                 POST /guest/gallery (phase 6)
 POST   /join                          demande via un lien de groupe

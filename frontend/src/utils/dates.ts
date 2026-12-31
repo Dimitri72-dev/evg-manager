@@ -50,3 +50,13 @@ export function formatDay(iso: string): string {
 export function formatTime(iso: string, timeZone: string): string {
   return new Date(iso).toLocaleTimeString('fr-FR', { timeZone, hour: '2-digit', minute: '2-digit' })
 }
+
+/** Presente une date sans heure (AAAA-MM-JJ), identique dans tous les fuseaux. */
+export function formatCalendarDay(date: string): string {
+  return new Date(date).toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'UTC' })
+}
+
+/** Date du jour chez l'utilisateur, au format AAAA-MM-JJ. */
+export function today(): string {
+  return toLocalInput(new Date().toISOString(), Intl.DateTimeFormat().resolvedOptions().timeZone).slice(0, 10)
+}

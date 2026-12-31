@@ -46,6 +46,14 @@ final class EventPolicy
     }
 
     /**
+     * Gestion des depenses, remboursements et cloture : organisateur principal, puis permissions en phase 5.
+     */
+    public function manageFinances(User $user, Event $event): bool
+    {
+        return $event->roleOf($user) === EventRole::Owner;
+    }
+
+    /**
      * Suppression : organisateur principal.
      */
     public function delete(User $user, Event $event): bool

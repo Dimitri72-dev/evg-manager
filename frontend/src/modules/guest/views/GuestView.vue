@@ -11,6 +11,7 @@ import GuestLayout from '@/layouts/GuestLayout.vue'
 import { ApiError } from '@/services/http'
 import { formatPeriod } from '@/utils/dates'
 import { guestApi, type GuestSpace } from '../api'
+import GuestFinances from '../components/GuestFinances.vue'
 import GuestProfileForm from '../components/GuestProfileForm.vue'
 import GuestProgram from '../components/GuestProgram.vue'
 import RsvpForm from '../components/RsvpForm.vue'
@@ -73,6 +74,7 @@ async function leave(): Promise<void> {
           <h2 class="text-xl font-bold">{{ t('guest.practicalInfo') }}</h2>
           <p class="break-words whitespace-pre-line">{{ space.event.practical_info }}</p>
         </section>
+        <GuestFinances />
         <GuestProfileForm :participant="space.participant" />
         <footer class="grid gap-2 text-center">
           <AppButton variant="secondary" :pending="pending" @click="leave">{{ t('guest.leave') }}</AppButton>

@@ -8,8 +8,8 @@ import { eventApi } from '../api'
 import EventChecklist from '../components/EventChecklist.vue'
 import EventCountdown from '../components/EventCountdown.vue'
 import EventFacts from '../components/EventFacts.vue'
+import LinksCard from '../components/LinksCard.vue'
 import ParticipantSummary from '../components/ParticipantSummary.vue'
-import ProgramLinks from '../components/ProgramLinks.vue'
 
 const props = defineProps<{ id: string }>()
 
@@ -28,7 +28,24 @@ const event = computed(() => data.value?.event)
         <EventFacts :event="event" class="text-lg" />
         <EventCountdown :countdown="data.dashboard.countdown" />
         <ParticipantSummary :event-id="event.id" :participants="data.dashboard.participants" />
-        <ProgramLinks :event-id="event.id" />
+        <LinksCard
+          :event-id="event.id"
+          :title="t('program.title')"
+          :intro="t('program.intro')"
+          :links="[
+            { name: 'planning', label: t('program.planning') },
+            { name: 'activities', label: t('program.activities') },
+          ]"
+        />
+        <LinksCard
+          :event-id="event.id"
+          :title="t('finance.title')"
+          :intro="t('finance.intro')"
+          :links="[
+            { name: 'expenses', label: t('finance.expenses') },
+            { name: 'accounts', label: t('finance.accounts') },
+          ]"
+        />
         <EventChecklist :checklist="data.dashboard.checklist" />
         <section v-if="event.description" class="grid gap-2 rounded-3xl bg-white p-5 shadow-sm">
           <h2 class="text-xl font-bold">{{ t('event.description') }}</h2>
