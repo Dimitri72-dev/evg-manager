@@ -1,0 +1,50 @@
+# Contribuer
+
+L'installation est décrite dans le [README](README.md#développement).
+
+## Avant de commencer
+
+Ouvrez un ticket avant tout changement important, et vérifiez qu'il s'inscrit dans la [roadmap](docs/ROADMAP.md).
+Une faille de sécurité ne doit pas être décrite dans un ticket public : utilisez le signalement privé de GitHub.
+
+## Règles de code
+
+- Fichiers en UTF-8. Identifiants en anglais ; commentaires en français, sans accents.
+- PHPDoc et JSDoc obligatoires sur les classes, méthodes et fonctions exportées.
+- PHP : `declare(strict_types=1)`, style Pint, analyse Larastan. TypeScript : mode strict, pas de `any`.
+- Montants en centimes entiers, jamais en nombres flottants.
+- Tout calcul financier et tout contrôle de droits se fait dans le backend.
+- Aucun texte d'interface en dur : passer par les fichiers de langue.
+- Une nouvelle dépendance doit être justifiée et compatible avec l'AGPL-3.0.
+
+## Tests
+
+Chaque fonctionnalité est livrée avec ses tests. Toute route d'événement est testée pour un membre autorisé, un membre
+sans permission et un non-membre.
+
+Backend, dans le conteneur (`docker compose -f docker-compose.dev.yml exec app <commande>`) :
+
+```bash
+php artisan test      # Pest, sur la base evg_test
+composer lint         # style (composer format pour corriger)
+composer analyse      # Larastan
+```
+
+Frontend, dans `frontend/` (Node.js 24) :
+
+```bash
+npm test              # Vitest
+npm run lint
+npm run build         # types et compilation
+npm run test:e2e      # Playwright, environnement Docker démarré
+```
+
+Playwright demande un navigateur : `npx playwright install chromium`, ou `PLAYWRIGHT_CHANNEL=chrome` pour utiliser Chrome.
+
+## Proposer une modification
+
+1. Créer une branche depuis `main` (`feat/...`, `fix/...`, `docs/...`).
+2. Mettre à jour la documentation concernée.
+3. Ouvrir une pull request ciblée, avec l'intégration continue au vert.
+
+Les contributions sont publiées sous licence [AGPL-3.0](LICENSE).

@@ -1,0 +1,249 @@
+# Architecture
+
+> Statut : **validé le 31/12/2026**.
+> Voir aussi : [DATABASE.md](DATABASE.md), [API.md](API.md), [ROADMAP.md](ROADMAP.md).
+
+## 1. Analyse du cahier des charges
+
+### 1.1 Dépendances entre modules
+
+```text
+User ──> Event ──> Participant ──┬──> Finance
+                                 ├──> Activity ──> Planning
+                                 ├──> Accommodation, Transport
+                                 └──> Task, Poll, Gallery
+```
+
+`Event` et `Participant` sont le socle : tous les autres modules en dépendent, et ne dépendent
+presque pas les uns des autres. Le tableau de bord ne fait que lire les autres modules ; il
+s'enrichit donc à chaque phase.
+
+### 1.2 Manques et incohérences relevés
+
+| # | Constat | Proposition |
+|---|---|---|
+| 1 | **Le futur marié n'est jamais mentionné.** Or il ne doit pas voir les surprises, et en général il ne paie pas. | Marqueur `is_honoree` sur le participant, exclu par défaut des dépenses partagées ; niveau de visibilité sur les contenus (§ 5.3). |
+| 2 | Cotisations et dépenses forment deux comptabilités séparées, alors que les remboursements dépendent des deux. | Modèle unique : une cotisation est un transfert vers le trésorier (§ 6). |
+| 3 | Statuts « Invité » et « En attente » non distingués. | `invited` : n'a pas encore ouvert son lien. `pending` : l'a ouvert sans trancher. |
+| 4 | La confirmation sans compte est en phase 3, l'accès par lien en phase 6. | Lien privé, réponse et page minimale dès la phase 3 ; la phase 6 enrichit l'espace. |
+| 5 | Les invitations par email sont en phase 3, les emails en phase 6. | Envoi d'emails et worker dès la phase 3 ; rappels automatiques en phase 6. |
+| 6 | Rôles en phase 2, co-organisateurs en phase 5. | Table des membres dès la phase 2, permissions fines en phase 5. |
+| 7 | Une activité a une date, un créneau de planning aussi. | L'horaire n'existe que dans le planning ; l'activité reste une fiche de catalogue. |
+| 8 | « Disponibilités » et sondage « Choisir une date » se recouvrent. | Dates candidates avec réponse oui / non / peut-être ; les sondages couvrent le reste. |
+| 9 | Vitest doit tester les « calculs financiers », mais ceux-ci doivent rester côté backend (§ 14). | Le frontend ne teste que la saisie et le formatage des montants. |
+| 10 | `Modules/` coexiste avec `Models/` et `Policies/` globaux. | Tout ranger dans les modules. |
+| 11 | `docker compose -f docker-compose.dev.yml up` ignore `docker-compose.yml`. | Deux fichiers autonomes : production et développement. |
+| 12 | Votes anonymes mais modifiables : le serveur doit donc connaître le votant. | Anonymat vis-à-vis des utilisateurs, y compris les organisateurs, mais pas de l'hébergeur ; l'indiquer dans l'interface. |
+
+### 1.3 Risques techniques
+
+| Risque | Réponse |
+|---|---|
+| Fuite de données entre événements | Quatre barrières indépendantes (§ 5.2) et un test qui parcourt toutes les routes. |
+| Erreurs d'arrondi et soldes faux | Centimes entiers, invariant « somme des soldes = 0 », tests sur données aléatoires. |
+| Minimisation des remboursements (problème NP-difficile) | Calcul exact jusqu'à 15 soldes non nuls, algorithme glouton au-delà. |
+| Lien privé transféré ou divulgué | Révocation, expiration, droits limités au participant concerné. |
+| Photos : volume, HEIC des iPhone, position GPS dans les EXIF | Quotas, réencodage, suppression des métadonnées. Module placé en fin de roadmap. |
+| Règles d'usage des tuiles et du géocodage OpenStreetMap | URL configurables, attribution affichée, aucun géocodage automatique au MVP. |
+| Compatibilité de TypeScript 7 avec ESLint | Vérifiée : `typescript-eslint` exige une version < 6.1. Projet en 6.0, passage à la 7 dès que possible. |
+
+## 2. Versions retenues
+
+Versions stables relevées le 31/12/2026.
+
+| Composant | Version | Remarque |
+|---|---|---|
+| PHP | 8.5 (minimum 8.4.1) | Le support actif de PHP 8.4 se termine le 31/12/2026 (sécurité jusqu'à fin 2028). |
+| Laravel / Sanctum | 13 / 4 | |
+| PostgreSQL | 18 | La 19 n'a que six semaines ; migration ultérieure possible. |
+| Node.js | 24 LTS | Compilation et développement uniquement. |
+| Vue / Vue Router / Pinia | 3.5 / 5 / 4 | |
+| Vite / Vitest | 8 / 5 | |
+| TypeScript | 6.0 | La 7 n'est pas encore prise en charge par `typescript-eslint`. |
+| Tailwind CSS | 4 | |
+| Pest / Larastan / Pint | 5 / 3 / 1 | Tests, analyse statique, style. |
+| Playwright | 1.x | |
+| Nginx | 1.30 (stable) | |
+
+FullCalendar, Leaflet et Chart.js ne seront installés qu'avec la fonctionnalité qui les utilise.
+Seuls les plugins FullCalendar sous licence MIT sont envisagés, pas les plugins premium.
+
+## 3. Backend
+
+```text
+backend/app/
+├── Modules/
+│   ├── User/           comptes, authentification, administration
+│   ├── Event/          événements, membres, tableau de bord
+│   ├── Participant/    participants, invitations, liens privés, disponibilités
+│   ├── Finance/        budget, cotisations, dépenses, soldes
+│   ├── Activity/       catalogue
+│   ├── Planning/       créneaux, exports
+│   ├── Accommodation/  Transport/  Task/  Poll/  Gallery/
+└── Shared/             éléments réellement communs (journal d'audit, montants)
+```
+
+`Budget` et `Expense` sont réunis dans `Finance`, `Invitation` rejoint `Participant` : ces couples
+partagent les mêmes règles.
+
+Contenu type d'un module, créé seulement si nécessaire :
+
+```text
+Finance/
+├── Actions/       un cas d'usage par classe (CreateExpense...)
+├── Domain/        calcul pur, sans base ni framework (ExpenseSplitter, SettlementCalculator)
+├── Enums/  Models/  Policies/
+├── Http/          Controllers, Requests, Resources
+└── routes.php
+```
+
+- Contrôleur mince : Form Request (validation) → Policy (droits) → Action → Resource.
+- Pas de couche Repository : Eloquent suffit.
+- Pas de paquet de modules : de simples espaces de noms PSR-4 ; `routes/api.php` charge le `routes.php` de chaque module.
+- Un module n'écrit jamais dans les tables d'un autre ; il passe par ses Actions.
+- File d'attente, cache et sessions en base : pas de Redis au départ.
+
+## 4. Frontend
+
+```text
+frontend/src/
+├── modules/<module>/   api.ts, types.ts, components/, views/, routes.ts, tests
+├── components/         composants d'interface génériques
+├── layouts/            OrganizerLayout, GuestLayout, AuthLayout
+├── services/http.ts    client HTTP unique : CSRF, erreurs, 401
+├── stores/             session, événement courant, notifications
+├── router/  i18n/  utils/
+```
+
+- Client HTTP basé sur `fetch`, sans Axios.
+- Pinia sert à l'état partagé ; les données d'une seule vue restent dans un composable.
+- Les droits renvoyés par l'API (`can`) pilotent l'affichage. Le serveur reste seul juge.
+- `v-html` interdit par règle ESLint.
+- Textes dans des fichiers de langue dès le départ (`vue-i18n`), français seul au MVP.
+- L'espace participant est chargé séparément pour rester léger sur mobile.
+
+## 5. Sécurité
+
+### 5.1 Authentification
+
+**Utilisateurs** : Sanctum en mode SPA, avec cookie de session `HttpOnly`, `Secure`, `SameSite=Lax`
+et protection CSRF. Aucun jeton dans `localStorage`. Frontend et API sont servis par le même domaine :
+le code est indépendant, le déploiement commun.
+
+**Participants sans compte** :
+
+1. L'organisateur génère un lien `https://hote/i#<jeton>` (256 bits aléatoires).
+   Après `#`, le jeton n'est transmis ni aux journaux Nginx ni dans l'en-tête `Referer`.
+2. Le frontend l'échange par `POST /api/v1/guest/session` contre un cookie de session,
+   puis l'efface de la barre d'adresse.
+3. Seule l'empreinte SHA-256 est stockée. Le lien n'est donc affiché qu'une fois ; en créer un nouveau
+   n'invalide pas les précédents, sauf révocation demandée.
+4. Révocation et expiration sont vérifiées à **chaque requête**, pas seulement à l'ouverture.
+
+**Lien de groupe** : révocable et expirable, il permet de s'inscrire soi-même. La demande est soumise à
+validation et ne montre jamais la liste des participants.
+
+### 5.2 Isolation des événements
+
+1. **Middleware** : l'utilisateur doit être membre de `{event}`, sinon réponse 404 (l'existence n'est pas révélée).
+2. **Liaisons imbriquées** (`scopeBindings`) : `/events/A/expenses/<dépense de B>` renvoie 404.
+3. **Policies** : rôle et permission vérifiés pour chaque action.
+4. **Base de données** : clés étrangères composites `(event_id, x_id)` interdisant tout lien entre deux événements.
+
+Un test parcourt toutes les routes contenant `{event}` et échoue si l'une répond à un non-membre :
+une route ajoutée sans protection casse donc l'intégration continue.
+
+### 5.3 Rôles et visibilité
+
+| Rôle | Portée | Droits |
+|---|---|---|
+| `admin` | Plateforme | Comptes et administration ; **pas** d'accès au contenu des événements. |
+| `owner` | Événement | Organisateur principal, unique : tous les droits, dont la suppression. |
+| `co_organizer` | Événement | Permissions accordées module par module. |
+| Participant | Événement | Lecture des contenus publiés, réponses, ses propres finances. |
+
+Visibilité des contenus : `organizers`, `participants` (**tous sauf le futur marié**, valeur par défaut) ou
+`everyone`. Le filtrage se fait dans la requête SQL. Les notes internes sont absentes des Resources destinées
+aux participants, et non simplement masquées à l'écran.
+
+### 5.4 Autres mesures
+
+- Limitation de débit sur la connexion, le mot de passe oublié et l'échange de jeton.
+- Réponses identiques que le compte existe ou non.
+- Fichiers stockés hors de la racine web, renommés, contrôlés sur leur type réel, servis après vérification des droits.
+- En-têtes CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`.
+- Seules les URL `http(s)` sont acceptées pour les sites d'activités (pas de `javascript:`).
+- Journal d'audit : connexions, rôles, liens, finances, exports, suppressions. Jamais de jeton ni de mot de passe.
+- RGPD : export, suppression réelle, purge automatique après une durée configurable, page de confidentialité.
+
+## 6. Règles financières
+
+Tous les montants sont des **entiers en centimes**, dans la devise unique de l'événement.
+
+### 6.1 Un seul modèle
+
+Le **trésorier** est un participant désigné. Verser sa cotisation revient à lui transférer de l'argent ; une
+dépense réglée par la cagnotte est une dépense payée par le trésorier. Un remboursement est aussi un transfert.
+
+```text
+solde = dépenses payées + transferts envoyés − transferts reçus − parts dues
+```
+
+Solde positif : on lui doit de l'argent. Négatif : il en doit. **La somme des soldes vaut toujours zéro**, et
+un excédent de cagnotte est restitué par le même calcul.
+
+*Exemple : Alice (trésorière), Bob et Chloé. Bob et Chloé versent 100 € à Alice, qui paie un gîte de 240 €
+partagé en trois. Alice : 240 − 200 − 80 = −40. Bob et Chloé : 100 − 80 = +20 chacun. Alice rend 20 € à chacun.*
+
+### 6.2 Répartition
+
+| Mode | Règle |
+|---|---|
+| `all` | À parts égales entre les confirmés, hors futur marié ; recalculée si la liste change. |
+| `selected` | À parts égales entre les participants choisis. |
+| `custom` | Montants saisis ; leur total doit égaler la dépense. |
+
+Les centimes restants sont attribués un par un, dans un ordre stable propre à chaque dépense, afin de ne pas
+toujours pénaliser la même personne. Clôturer les comptes fige toutes les parts.
+
+### 6.3 Remboursements
+
+`n` soldes non nuls se règlent en `n − k` transferts, où `k` est le nombre maximal de groupes dont la somme
+est nulle. Jusqu'à 15 soldes, `k` est calculé exactement ; au-delà, un algorithme glouton garantit au plus
+`n − 1` transferts. L'API indique si le résultat est optimal. Les propositions sont calculées à la demande ;
+seul un remboursement déclaré effectué est enregistré.
+
+## 7. Docker
+
+| Service | Production | Développement |
+|---|---|---|
+| `nginx` | Frontend compilé et relais PHP-FPM | Relais PHP-FPM, port 8080 |
+| `app` | PHP-FPM, utilisateur non root | Idem, sources montées |
+| `worker` | `queue:work` | Idem |
+| `scheduler` | `schedule:work` (rappels, purges) | À la demande |
+| `setup` | — | Au démarrage : dépendances, clé, migrations |
+| `postgres` | Volume, réseau interne seulement | Idem |
+| `vite` | — | HMR, port 5173, relaie `/api` et `/sanctum` |
+| `mailpit` | — | Lecture des emails, port 8025 |
+
+- `docker-compose.yml` (production) et `docker-compose.dev.yml` sont autonomes ; `docker-compose.prod.yml` est supprimé.
+- Ports de développement liés à `127.0.0.1`.
+- TLS assuré par un proxy inverse en amont ; un exemple sera documenté.
+- Secrets dans `.env`, jamais dans les images. En production, migrations par commande explicite, jamais au démarrage.
+- `docker/` ne contient que `nginx/` et `php/` : l'image PostgreSQL officielle suffit.
+
+## 8. Tests
+
+| Niveau | Outil | Cible |
+|---|---|---|
+| Unitaire | Pest | Répartition, soldes, remboursements, y compris sur données aléatoires |
+| API | Pest | Endpoints, permissions, isolation ; sur PostgreSQL, pas SQLite |
+| Frontend | Vitest | Composants, stores, client HTTP, formatage |
+| E2E | Playwright | Les huit parcours du cahier des charges |
+
+L'intégration continue (GitHub Actions) exécute ces suites en parallèle, avec Pint, Larastan, ESLint et `vue-tsc`.
+
+## 9. Évolution vers d'autres événements
+
+Le code emploie des termes neutres (`event`, `honoree`), et l'identité EVG reste dans les textes et le
+graphisme. Aucun mécanisme de types d'événements n'est développé avant d'en avoir besoin.
