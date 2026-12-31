@@ -1,0 +1,42 @@
+/**
+ * Convertit un instant UTC en valeur de champ "datetime-local", dans le fuseau donne.
+ *
+ * @param iso instant UTC, ou null
+ * @param timeZone fuseau de l'evenement
+ */
+export function toLocalInput(iso: string | null, timeZone: string): string {
+  if (!iso) {
+    return ''
+  }
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date(iso))
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? ''
+
+  return `${get('year')}-${get('month')}-${get('day')}T${get('hour')}:${get('minute')}`
+}
+
+/**
+ * Presente une periode en francais, dans le fuseau de l'evenement.
+ *
+ * @returns par exemple "sam. 12 juin 2027, 09:00 – 23:00"
+ */
+export function formatPeriod(startsAt: string, endsAt: string | null, timeZone: string): string {
+  const format = new Intl.DateTimeFormat('fr-FR', {
+    timeZone,
+    weekday: 'short',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+
+  return endsAt ? format.formatRange(new Date(startsAt), new Date(endsAt)) : format.format(new Date(startsAt))
+}

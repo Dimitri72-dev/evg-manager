@@ -43,6 +43,8 @@ final class ProfileController
      */
     public function destroy(DeleteAccountRequest $request, #[CurrentUser] User $user, DeleteAccount $deleteAccount): Response
     {
+        $deleteAccount->ensureAllowed($user);
+
         // Deconnexion avant suppression : elle ecrit encore sur le compte.
         Auth::guard('web')->logout();
         $request->session()->invalidate();

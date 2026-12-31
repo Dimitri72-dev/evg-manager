@@ -1,0 +1,46 @@
+import { randomUUID } from 'node:crypto'
+import { expect, type APIRequestContext, type Page } from '@playwright/test'
+
+const MAILPIT = 'http://127.0.0.1:8025/api/v1'
+
+/** Attend l'email adresse a ce destinataire et renvoie le lien vers l'application. */
+export async function readLink(request: APIRequestContext, email: string): Promise<string> {
+  let link = ''
+  await expect(async () => {
+    const search = await request.get(`${MAILPIT}/search`, { params: { query: `to:${email}` } })
+    const { messages } = (await search.json()) as { messages: { ID: string }[] }
+    expect(messages).toHaveLength(1)
+    const message = await request.get(`${MAILPIT}/message/${messages[0]!.ID}`)
+    const { Text } = (await message.json()) as { Text: string }
+    link = /http:\/\/localhost:5173\/mot-de-passe#[^\s)\]]+/.exec(Text)?.[0] ?? ''
+    expect(link).not.toBe('')
+  }).toPass({ timeout: 20_000 })
+  return link
+}
+
+/** Mot de passe commun aux comptes de test. */
+export const PASSWORD = 'une phrase de passe e2e'
+
+/** Adresse unique, pour des tests independants les uns des autres. */
+export const newEmail = (): string => `e2e-${randomUUID()}@example.com`
+
+/** Cree un compte et ouvre sa session, sans passer par le formulaire d'inscription. */
+export async function signUp(page: Page, name: string): Promise<void> {
+  const email = newEmail()
+  await page.goto('/')
+  const status = await page.evaluate(
+    async (body) => {
+      await fetch('/sanctum/csrf-cookie')
+      const token = decodeURIComponent(/XSRF-TOKEN=([^;]*)/.exec(document.cookie)?.[1] ?? '')
+      const headers = { 'Content-Type': 'application/json', Accept: 'application/json', 'X-XSRF-TOKEN': token }
+      return (await fetch('/api/v1/auth/register', { method: 'POST', headers, body: JSON.stringify(body) })).status
+    },
+    { name, email },
+  )
+  expect(status).toBe(202)
+
+  await page.goto(await readLink(page.request, email))
+  await page.getByLabel('Mot de passe', { exact: true }).fill(PASSWORD)
+  await page.getByRole('button', { name: 'Enregistrer et me connecter' }).click()
+  await expect(page.getByRole('heading', { name: 'Mes événements' })).toBeVisible()
+}

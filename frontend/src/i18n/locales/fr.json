@@ -14,7 +14,10 @@
     "offline": "Le serveur ne répond pas. Vérifiez votre connexion.",
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
-    "pending": "Un instant…"
+    "pending": "Un instant…",
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "missing": "Introuvable. Cet événement n'existe pas ou vous n'y avez pas accès."
   },
   "user": {
     "name": "Prénom ou surnom",
@@ -64,11 +67,46 @@
       "deleteTitle": "Supprimer mon compte",
       "deleteIntro": "Votre compte et vos données personnelles seront effacés définitivement.",
       "deleteStart": "Supprimer mon compte…",
-      "deleteConfirm": "Supprimer définitivement",
-      "cancel": "Annuler"
+      "deleteConfirm": "Supprimer définitivement"
     }
   },
   "home": {
     "hello": "Bonjour {name} !"
+  },
+  "event": {
+    "name": "Nom de l'événement",
+    "location": "Lieu",
+    "locationHint": "Ville ou adresse, même approximative.",
+    "datesHint": "Dates, à l'heure du lieu. Laissez vide si rien n'est fixé.",
+    "start": "Début",
+    "end": "Fin",
+    "timezone": "Fuseau horaire",
+    "description": "Description",
+    "practicalInfo": "Informations pratiques",
+    "practicalInfoHint": "Seront visibles des participants : tenue, matériel, contacts…",
+    "noDate": "Date à définir",
+    "noLocation": "Lieu à définir",
+    "list": {
+      "title": "Mes événements",
+      "empty": "Aucun événement pour l'instant. Et si vous prépariez le premier ?",
+      "create": "Créer un événement",
+      "more": "Afficher la suite",
+      "back": "Tous mes événements"
+    },
+    "create": {
+      "title": "Nouvel événement",
+      "submit": "Créer l'événement"
+    },
+    "edit": {
+      "title": "Modifier l'événement",
+      "back": "Retour à l'événement"
+    },
+    "delete": {
+      "title": "Supprimer l'événement",
+      "intro": "Toutes ses données seront effacées définitivement, pour tout le monde.",
+      "start": "Supprimer cet événement…",
+      "label": "Pour confirmer, saisissez « {name} »",
+      "confirm": "Supprimer définitivement"
+    }
   }
 }

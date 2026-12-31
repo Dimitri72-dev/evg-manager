@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory, type RouterHistory } from 'vue-router'
+import { eventRoutes } from '@/modules/event/routes'
 import { homeRoutes } from '@/modules/home/routes'
 import { userRoutes } from '@/modules/user/routes'
 import { setUnauthorizedHandler } from '@/services/http'
@@ -15,7 +16,7 @@ declare module 'vue-router' {
 export function createAppRouter(history: RouterHistory = createWebHistory()) {
   const router = createRouter({
     history,
-    routes: [...homeRoutes, ...userRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
+    routes: [...homeRoutes, ...userRoutes, ...eventRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
   })
 
   // Simple confort d'affichage : l'API controle elle-meme chaque acces.
@@ -27,7 +28,7 @@ export function createAppRouter(history: RouterHistory = createWebHistory()) {
       return { name: 'login', query: { redirect: to.fullPath } }
     }
     if (to.meta.access === 'guest' && session.user) {
-      return { name: 'home' }
+      return { name: 'events' }
     }
     return true
   })

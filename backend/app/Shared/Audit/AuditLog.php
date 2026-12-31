@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Model;
  *
  * @property string $id
  * @property string|null $user_id
+ * @property string|null $event_id
  * @property AuditAction $action
  * @property string|null $subject_type
  * @property string|null $subject_id
@@ -23,7 +24,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $ip
  * @property CarbonImmutable $created_at
  */
-#[Fillable(['user_id', 'action', 'subject_type', 'subject_id', 'metadata', 'ip'])]
+#[Fillable(['user_id', 'event_id', 'action', 'subject_type', 'subject_id', 'metadata', 'ip'])]
 class AuditLog extends Model
 {
     use HasUuids, MassPrunable;

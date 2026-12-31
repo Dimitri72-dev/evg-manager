@@ -22,6 +22,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.ts'],
+    // Deux processus suffisent a cette suite et menagent la memoire du poste.
+    maxWorkers: 2,
     restoreMocks: true,
     unstubGlobals: true,
   },

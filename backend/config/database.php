@@ -94,6 +94,8 @@ return [
             'database' => env('DB_DATABASE', 'laravel'),
             'username' => env('DB_USERNAME', 'root'),
             'password' => env('DB_PASSWORD', ''),
+            // Les dates sont ecrites sans decalage : la session doit etre en UTC, quel que soit le serveur.
+            'timezone' => 'UTC',
             'charset' => env('DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
