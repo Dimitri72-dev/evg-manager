@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test'
-import { grantAdmin, PASSWORD, signUp } from './support'
+import { expect } from '@playwright/test'
+import { grantAdmin, PASSWORD, signUp, test } from './support'
 
 test('un administrateur desactive un compte, aussitot deconnecte, puis le reactive', async ({ page, browser }) => {
   const member = await (await browser.newContext()).newPage()

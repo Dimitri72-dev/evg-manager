@@ -12,6 +12,6 @@ enum EventRole: string
     /** Organisateur principal, unique : tous les droits. */
     case Owner = 'owner';
 
-    /** Co-organisateur : permissions accordees module par module (phase 5). */
+    /** Co-organisateur : consultation, et permissions accordees module par module. */
     case CoOrganizer = 'co_organizer';
 }

@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test'
-import { newEmail, PASSWORD, readLink } from './support'
+import { expect } from '@playwright/test'
+import { newEmail, PASSWORD, readLink, test } from './support'
 
 test('creer un compte, se deconnecter, se reconnecter puis le supprimer', async ({ page, request }) => {
   const email = newEmail()

@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test'
-import { signUp } from './support'
+import { expect } from '@playwright/test'
+import { signUp, test } from './support'
 
 // Un navigateur a l'heure de New York ne doit pas decaler les horaires de l'evenement.
 test.use({ timezoneId: 'America/New_York' })

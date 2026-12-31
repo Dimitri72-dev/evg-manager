@@ -1,5 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
-import { signUp } from './support'
+import { expect, type Page } from '@playwright/test'
+import { signUp, test } from './support'
 
 const YEAR = new Date().getFullYear() + 1
 

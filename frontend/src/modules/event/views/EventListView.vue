@@ -8,6 +8,7 @@ import AppLayout from '@/layouts/AppLayout.vue'
 import { useSessionStore } from '@/stores/session'
 import { eventApi } from '../api'
 import EventFacts from '../components/EventFacts.vue'
+import ReceivedInvitations from '../components/ReceivedInvitations.vue'
 
 const { t } = useI18n()
 const session = useSessionStore()
@@ -17,6 +18,7 @@ const { items: events, state, load, hasMore, loadMore, pending, failure } = useP
 <template>
   <AppLayout :title="t('event.list.title')">
     <p class="text-lg">{{ t('home.hello', { name: session.user?.name }) }}</p>
+    <ReceivedInvitations />
     <AsyncState :state="state" @retry="load">
       <p v-if="events.length === 0" class="rounded-3xl bg-white p-6 text-lg shadow-sm">{{ t('event.list.empty') }}</p>
       <ul v-else class="grid gap-4">

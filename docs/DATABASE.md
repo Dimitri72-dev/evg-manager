@@ -28,6 +28,7 @@ La base refuse donc qu'une dépense de l'événement A soit payée par un partic
 ```mermaid
 erDiagram
     users ||--o{ event_members : "organise"
+    events ||--o{ member_invitations : ""
     users |o--o{ participants : "compte facultatif"
     events ||--|{ event_members : ""
     events ||--o{ participants : ""
@@ -67,8 +68,11 @@ erDiagram
 | `accounts_closed_at` | timestamptz, null | Fige les parts et bloque les écritures (phase 4) |
 | `retention_until` | date, null | Purge automatique (phase 6) |
 
-**event_members** : `event_id`, `user_id`, `role` (`owner`, `co_organizer`), `permissions` (jsonb, phase 5).
+**event_members** : `event_id`, `user_id`, `role` (`owner`, `co_organizer`), `permissions` (jsonb, vide pour l'`owner`).
 Unique `(event_id, user_id)` ; index unique partiel garantissant un seul `owner` par événement.
+
+**member_invitations** : `event_id`, `email`, `permissions` (jsonb), `status` (`sending`, `sent`, `failed`), `expires_at`.
+Unique `(event_id, email)` ; purge quotidienne des invitations expirées.
 
 **audit_logs** : `user_id` (null), `event_id` (null), `action`, `subject_type`,
 `subject_id`, `metadata` (jsonb, sans donnée sensible), `ip`. Ajout seul, purge

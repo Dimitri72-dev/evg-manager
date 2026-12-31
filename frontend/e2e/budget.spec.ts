@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test'
-import { callApi, signUp } from './support'
+import { expect } from '@playwright/test'
+import { callApi, signUp, test } from './support'
 
 type Created = { data: { id: string } }
 

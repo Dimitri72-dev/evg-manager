@@ -9,6 +9,7 @@ import EventChecklist from '../components/EventChecklist.vue'
 import EventCountdown from '../components/EventCountdown.vue'
 import EventFacts from '../components/EventFacts.vue'
 import FinanceFacts from '../components/FinanceFacts.vue'
+import LeaveEvent from '../components/LeaveEvent.vue'
 import LinksCard from '../components/LinksCard.vue'
 import ParticipantSummary from '../components/ParticipantSummary.vue'
 
@@ -51,6 +52,18 @@ const event = computed(() => data.value?.event)
         >
           <FinanceFacts :finances="data.dashboard.finances" :currency="event.currency" />
         </LinksCard>
+        <section v-if="event.can.manage_members" class="grid gap-4 rounded-3xl bg-white p-5 shadow-sm">
+          <header>
+            <h2 class="text-xl font-bold">{{ t('member.title') }}</h2>
+            <p class="text-slate-600">{{ t('member.intro') }}</p>
+          </header>
+          <RouterLink
+            :to="{ name: 'members', params: { id: event.id } }"
+            class="rounded-full bg-violet-800 px-6 py-3 text-center font-bold text-white hover:bg-violet-900"
+          >
+            {{ t('member.link') }}
+          </RouterLink>
+        </section>
         <EventChecklist :checklist="data.dashboard.checklist" />
         <section v-if="event.description" class="grid gap-2 rounded-3xl bg-white p-5 shadow-sm">
           <h2 class="text-xl font-bold">{{ t('event.description') }}</h2>
@@ -67,6 +80,7 @@ const event = computed(() => data.value?.event)
         >
           {{ t('event.edit.title') }}
         </RouterLink>
+        <LeaveEvent v-if="event.role === 'co_organizer'" :event-id="event.id" />
       </template>
     </AsyncState>
     <RouterLink :to="{ name: 'events' }" class="font-semibold text-violet-800 underline">

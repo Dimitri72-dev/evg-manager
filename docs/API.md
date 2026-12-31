@@ -48,6 +48,9 @@ GET    /admin/users?search=&page=     comptes, sans aucune donnee d'evenement
 PATCH  /admin/users/{user}            {disabled: true|false} ; 409 sur son propre compte
 ```
 
+Invitations à co-organiser, reçues par l'utilisateur connecté : `GET /member-invitations`,
+`POST /member-invitations/{id}/accept`, `DELETE /member-invitations/{id}`.
+
 À venir : `GET /users/me/export`.
 
 ## 3. Organisateurs
@@ -58,6 +61,9 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 |---|---|---|
 | 2 | `/events` | CRUD (liste : mes événements) |
 | 2 | `/dashboard` | `GET` |
+| 5 | `/members` | `GET` (organisateurs et invitations en attente), `PATCH /{id}` `{permissions}`, `DELETE /{id}` ; organisateur principal seulement |
+| 5 | `/member-invitations` | `POST` `{email, permissions}` (réponse identique que l'adresse ait un compte ou non), `DELETE /{id}` ; organisateur principal seulement |
+| 5 | `/membership` | `DELETE` : quitter l'organisation |
 | 3 | `/participants` | CRUD |
 | 3 | `/participants/{p}/access-tokens` | `GET`, `POST` (lien affiché une seule fois ; `confirm_honoree: true` exigé pour le futur marié), `DELETE /{id}` |
 | 3 | `/invitations` | `POST` `{participant_ids}` : met les emails en file d'attente (202) ; le résultat se lit dans `invitation_status` de chaque participant |

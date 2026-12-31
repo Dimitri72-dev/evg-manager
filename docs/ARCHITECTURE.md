@@ -178,8 +178,13 @@ une route ajoutée sans protection casse donc l'intégration continue.
 |---|---|---|
 | `admin` | Plateforme | Comptes et administration ; **pas** d'accès au contenu des événements. |
 | `owner` | Événement | Organisateur principal, unique : tous les droits, dont la suppression. |
-| `co_organizer` | Événement | Permissions accordées module par module. |
+| `co_organizer` | Événement | Consultation de tout l'événement ; modification selon ses permissions : `details`, `participants`, `program`, `finances`. |
 | Participant | Événement | Lecture des contenus publiés, réponses, ses propres finances. |
+
+Seul l'`owner` gère les co-organisateurs. Une invitation vise une adresse email et ne contient aucun jeton : elle n'apparaît
+que dans le compte qui a confirmé cette adresse, pendant 30 jours. Celle du futur marié est refusée. Un test vérifie que
+chaque route d'écriture d'un événement exige un droit précis. Retirer un co-organisateur coupe son accès dès la requête
+suivante, mais ne révoque pas les liens privés de participants qu'il a pu créer.
 
 Visibilité des contenus : `organizers`, `participants` (**tous sauf le futur marié**, valeur par défaut) ou
 `everyone`. Le filtrage se fait dans la requête SQL (`GuestSchedule`) : une étape

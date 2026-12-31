@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test'
-import { newEmail, readLink, signUp } from './support'
+import { expect } from '@playwright/test'
+import { newEmail, readLink, signUp, test } from './support'
 
 test('inviter par email et repondre depuis le message recu', async ({ page, browser }) => {
   await signUp(page, 'Alice')

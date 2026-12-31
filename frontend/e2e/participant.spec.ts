@@ -1,5 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
-import { signUp } from './support'
+import { expect, type Page } from '@playwright/test'
+import { signUp, test } from './support'
 
 /** Ouvre la fiche d'un participant depuis la liste. */
 async function openParticipant(page: Page, name: string): Promise<void> {

@@ -13,7 +13,14 @@ export interface EvgEvent {
   timezone: string
   currency: string
   role: 'owner' | 'co_organizer'
-  can: { update: boolean; manage_participants: boolean; manage_program: boolean; manage_finances: boolean; delete: boolean }
+  can: {
+    update: boolean
+    manage_participants: boolean
+    manage_program: boolean
+    manage_finances: boolean
+    manage_members: boolean
+    delete: boolean
+  }
 }
 
 /** Saisie d'un evenement ; les dates sont en heure locale de l'evenement (AAAA-MM-JJTHH:MM). */
@@ -39,6 +46,38 @@ export interface Dashboard {
   checklist: { key: 'date' | 'location' | 'participants' | 'planning' | 'practical_info'; done: boolean }[]
 }
 
+/** Droits de modification d'un co-organisateur, dans l'ordre d'affichage. */
+export const PERMISSIONS = ['details', 'participants', 'program', 'finances'] as const
+export type Permission = (typeof PERMISSIONS)[number]
+
+/** Organisateur d'un evenement. */
+export interface Member {
+  id: string
+  name: string
+  email: string
+  role: EvgEvent['role']
+  permissions: Permission[]
+}
+
+/** Organisateurs et invitations en attente. */
+export interface Organizers {
+  members: Member[]
+  invitations: {
+    id: string
+    email: string
+    permissions: Permission[]
+    status: 'sending' | 'sent' | 'failed'
+    expires_at: string
+  }[]
+}
+
+/** Invitation a co-organiser, recue par l'utilisateur connecte. */
+export interface ReceivedInvitation {
+  id: string
+  event_name: string
+  owner_name: string
+}
+
 const path = (id: string): string => `/events/${encodeURIComponent(id)}`
 const unwrap = ({ data }: { data: EvgEvent }): EvgEvent => data
 
@@ -51,4 +90,25 @@ export const eventApi = {
   create: (input: EventInput) => http.post<{ data: EvgEvent }>('/events', input).then(unwrap),
   update: (id: string, input: EventInput) => http.patch<{ data: EvgEvent }>(path(id), input).then(unwrap),
   remove: (id: string, name: string) => http.delete<void>(path(id), { name }),
+}
+
+const received = (id: string): string => `/member-invitations/${encodeURIComponent(id)}`
+
+/** Appels API des organisateurs et de leurs invitations. */
+export const memberApi = {
+  list: (eventId: string) =>
+    http.get<{ data: Organizers }>(`${path(eventId)}/members`).then(({ data }) => data),
+  update: (eventId: string, id: string, permissions: Permission[]) =>
+    http.patch<void>(`${path(eventId)}/members/${encodeURIComponent(id)}`, { permissions }),
+  remove: (eventId: string, id: string) =>
+    http.delete<void>(`${path(eventId)}/members/${encodeURIComponent(id)}`),
+  leave: (eventId: string) => http.delete<void>(`${path(eventId)}/membership`),
+  invite: (eventId: string, email: string, permissions: Permission[]) =>
+    http.post<void>(`${path(eventId)}/member-invitations`, { email, permissions }),
+  cancel: (eventId: string, id: string) =>
+    http.delete<void>(`${path(eventId)}/member-invitations/${encodeURIComponent(id)}`),
+  received: () => http.get<{ data: ReceivedInvitation[] }>('/member-invitations').then(({ data }) => data),
+  accept: (id: string) =>
+    http.post<{ data: { event_id: string } }>(`${received(id)}/accept`).then(({ data }) => data.event_id),
+  decline: (id: string) => http.delete<void>(received(id)),
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Event\Policies;
 
+use App\Modules\Event\Enums\EventPermission;
 use App\Modules\Event\Enums\EventRole;
 use App\Modules\Event\Models\Event;
 use App\Modules\User\Models\User;
@@ -18,46 +19,62 @@ final class EventPolicy
      */
     public function view(User $user, Event $event): bool
     {
-        return $event->roleOf($user) !== null;
+        return $event->memberFor($user) !== null;
     }
 
     /**
-     * Modification : organisateur principal.
+     * Modification des informations de l'evenement.
      */
     public function update(User $user, Event $event): bool
     {
-        return $event->roleOf($user) === EventRole::Owner;
+        return $this->allows($user, $event, EventPermission::Details);
     }
 
     /**
-     * Gestion des participants et de leurs liens : organisateur principal, puis permissions en phase 5.
+     * Gestion des participants et de leurs liens.
      */
     public function manageParticipants(User $user, Event $event): bool
     {
-        return $event->roleOf($user) === EventRole::Owner;
+        return $this->allows($user, $event, EventPermission::Participants);
     }
 
     /**
-     * Gestion des activites et du planning : organisateur principal, puis permissions en phase 5.
+     * Gestion des activites et du planning.
      */
     public function manageProgram(User $user, Event $event): bool
     {
-        return $event->roleOf($user) === EventRole::Owner;
+        return $this->allows($user, $event, EventPermission::Program);
     }
 
     /**
-     * Gestion des depenses, remboursements et cloture : organisateur principal, puis permissions en phase 5.
+     * Gestion du budget, des depenses, des remboursements et de la cloture.
      */
     public function manageFinances(User $user, Event $event): bool
+    {
+        return $this->allows($user, $event, EventPermission::Finances);
+    }
+
+    /**
+     * Gestion des co-organisateurs : organisateur principal, sans delegation possible.
+     */
+    public function manageMembers(User $user, Event $event): bool
     {
         return $event->roleOf($user) === EventRole::Owner;
     }
 
     /**
-     * Suppression : organisateur principal.
+     * Suppression : organisateur principal, sans delegation possible.
      */
     public function delete(User $user, Event $event): bool
     {
         return $event->roleOf($user) === EventRole::Owner;
+    }
+
+    /**
+     * Verifie une permission deleguable.
+     */
+    private function allows(User $user, Event $event, EventPermission $permission): bool
+    {
+        return $event->memberFor($user)?->allows($permission) ?? false;
     }
 }

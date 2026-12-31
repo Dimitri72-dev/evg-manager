@@ -1,9 +1,17 @@
 import { execFileSync } from 'node:child_process'
-import { randomUUID } from 'node:crypto'
-import { expect, type APIRequestContext, type Page } from '@playwright/test'
+import { randomInt, randomUUID } from 'node:crypto'
+import { test as base, expect, type APIRequestContext, type Page } from '@playwright/test'
 
 const MAILPIT = `http://127.0.0.1:${process.env.MAILPIT_PORT ?? 8025}/api/v1`
 const APP_URL = process.env.E2E_BASE_URL ?? 'http://localhost:5173'
+
+/** Chaque test est un visiteur distinct : ensemble, ils depasseraient la limite de debit d'une seule adresse. */
+export const test = base.extend({
+  extraHTTPHeaders: async ({}, use) => {
+    // Plage reservee aux essais (RFC 2544).
+    await use({ 'X-Forwarded-For': `198.18.${randomInt(256)}.${randomInt(1, 255)}` })
+  },
+})
 
 /** Attend l'email adresse a ce destinataire et renvoie son lien vers cette page de l'application. */
 export async function readLink(request: APIRequestContext, email: string, path = '/mot-de-passe'): Promise<string> {

@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './support'
 
 test('la page d\'accueil affiche l\'etat de l\'API', async ({ page }) => {
   await page.goto('/')

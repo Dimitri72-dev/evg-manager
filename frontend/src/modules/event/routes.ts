@@ -17,6 +17,13 @@ export const eventRoutes: RouteRecordRaw[] = [
     meta: { access: 'user' },
   },
   {
+    path: '/evenements/:id/organisateurs',
+    name: 'members',
+    component: () => import('./views/MembersView.vue'),
+    props: true,
+    meta: { access: 'user' },
+  },
+  {
     path: '/evenements/:id/modifier',
     name: 'event-edit',
     component: () => import('./views/EventEditView.vue'),
