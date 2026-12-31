@@ -111,6 +111,7 @@ S'y ajoutent les tables standard de Laravel (sessions, jobs, cache, réinitialis
 
 **date_options** : `event_id`, `starts_on`, `ends_on`.
 **date_answers** : `event_id`, `date_option_id`, `participant_id`, `answer` (`yes`, `no`, `maybe`) ; unique par option et participant.
+Meilleure date : le plus de « oui », puis de « peut-être », hors participants absents et dates refusées par le futur marié.
 
 ## 5. Activités et planning (phase 3)
 

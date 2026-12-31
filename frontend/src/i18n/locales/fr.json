@@ -741,5 +741,48 @@
       "departed": "Déjà parti",
       "failed": "Les trajets n'ont pas pu être chargés."
     }
+  },
+  "availability": {
+    "title": "Disponibilités",
+    "intro": "Proposez des dates et voyez qui est libre.",
+    "link": "Voir les disponibilités",
+    "empty": "Aucune date proposée pour l'instant.",
+    "dateSet": "La date de l'événement est fixée : les participants ne voient plus ces propositions. Effacez-la dans la fiche de l'événement pour les interroger de nouveau.",
+    "add": {
+      "title": "Proposer une date",
+      "start": "Premier jour",
+      "end": "Dernier jour",
+      "endHint": "Facultatif, pour un événement de plusieurs jours.",
+      "submit": "Proposer"
+    },
+    "best": "Meilleure date",
+    "mine": "Et vous ?",
+    "answer": {
+      "yes": "Oui",
+      "maybe": "Peut-être",
+      "no": "Non"
+    },
+    "answerFor": "Disponibilité, {date}",
+    "names": {
+      "yes": "Disponibles ({count})",
+      "maybe": "Peut-être ({count})",
+      "no": "Pas disponibles ({count})"
+    },
+    "honoreeNo": "Le futur marié n'est pas disponible.",
+    "awaiting": "Pas encore de réponse : {names}",
+    "choose": "Retenir cette date",
+    "chosen": "Dates reprises de votre choix : vérifiez les heures, puis enregistrez.",
+    "delete": {
+      "start": "Retirer cette date…",
+      "confirm": "Retirer la date et ses réponses"
+    },
+    "single": "{day}",
+    "range": "Du {start} au {end}",
+    "guest": {
+      "title": "Quand es-tu libre ?",
+      "intro": "La date n'est pas encore fixée. Réponds pour chaque proposition.",
+      "saved": "C'est noté.",
+      "failed": "Les dates n'ont pas pu être chargées."
+    }
   }
 }

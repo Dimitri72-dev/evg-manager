@@ -2,6 +2,7 @@ import { createRouter, createWebHistory, type RouterHistory } from 'vue-router'
 import { accommodationRoutes } from '@/modules/accommodation/routes'
 import { activityRoutes } from '@/modules/activity/routes'
 import { adminRoutes } from '@/modules/admin/routes'
+import { availabilityRoutes } from '@/modules/availability/routes'
 import { eventRoutes } from '@/modules/event/routes'
 import { financeRoutes } from '@/modules/finance/routes'
 import { guestRoutes } from '@/modules/guest/routes'
@@ -26,7 +27,7 @@ declare module 'vue-router' {
 export function createAppRouter(history: RouterHistory = createWebHistory()) {
   const router = createRouter({
     history,
-    routes: [...homeRoutes, ...userRoutes, ...eventRoutes, ...participantRoutes, ...activityRoutes, ...planningRoutes, ...financeRoutes, ...taskRoutes, ...pollRoutes, ...accommodationRoutes, ...transportRoutes, ...adminRoutes, ...guestRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
+    routes: [...homeRoutes, ...userRoutes, ...eventRoutes, ...availabilityRoutes, ...participantRoutes, ...activityRoutes, ...planningRoutes, ...financeRoutes, ...taskRoutes, ...pollRoutes, ...accommodationRoutes, ...transportRoutes, ...adminRoutes, ...guestRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
   })
 
   // Simple confort d'affichage : l'API controle elle-meme chaque acces.

@@ -32,6 +32,13 @@ const event = computed(() => data.value?.event)
         <EventCountdown :countdown="data.dashboard.countdown" />
         <ParticipantSummary :event-id="event.id" :participants="data.dashboard.participants" />
         <LinksCard
+          v-if="!event.starts_at"
+          :event-id="event.id"
+          :title="t('availability.title')"
+          :intro="t('availability.intro')"
+          :links="[{ name: 'availability', label: t('availability.link') }]"
+        />
+        <LinksCard
           :event-id="event.id"
           :title="t('task.title')"
           :intro="t('task.intro')"
