@@ -64,8 +64,8 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 3 | `/join-links` | `GET`, `POST`, `DELETE /{id}` |
 | 3 | `/join-requests` | `GET`, `POST /{id}/approve`, `POST /{id}/reject` |
 | 3 | `/date-options` | CRUD, avec le résumé des réponses |
-| 3 | `/activities` | CRUD, `PUT /order` |
-| 3 | `/planning` | CRUD, `GET /export.ics`, `GET /export.pdf` |
+| 3 | `/activities` | `GET`, `POST`, `PUT /{id}` (fiche complète), `DELETE /{id}` (409 si au planning), `PUT /order` `{ids}` |
+| 3 | `/planning` | `GET`, `POST`, `PUT /{id}` (étape complète), `DELETE /{id}` ; exports `ics` et `pdf` prévus en 0.2 |
 | 4 | `/budget` | `GET` (prévu, dépensé, reste), `PUT` |
 | 4 | `/contributions` | `GET` (attendu, versé, reste), `PUT` (montants attendus) |
 | 4 | `/expenses` | CRUD, `POST` et `GET /{id}/receipt` |
@@ -129,6 +129,7 @@ L'événement et le participant viennent de la session, **jamais de l'URL** : il
 POST   /guest/session                 {token} -> espace, depose le cookie
 GET    /guest/session                 espace : sa fiche et l'evenement
 DELETE /guest/session                 oublie le participant sur cet appareil
+GET    /guest/planning                etapes que ce participant peut voir
 PUT    /guest/rsvp                    {status: confirmed|pending|declined}
 PATCH  /guest/me                      {email, phone, guest_notes}
 PUT    /guest/date-answers            disponibilites

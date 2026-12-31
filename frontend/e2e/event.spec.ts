@@ -25,7 +25,7 @@ test('creer, modifier et supprimer un evenement, invisible des autres', async ({
   await expect(page.getByText(new RegExp(`12 juin ${YEAR}.*09:00.*13 juin ${YEAR}.*18:00`))).toBeVisible()
   await expect(page.getByText(/Plus que \d+ jours/)).toBeVisible()
   await expect(page.getByText('1 participant', { exact: true })).toBeVisible()
-  await expect(page.getByText('1 sur 4')).toBeVisible()
+  await expect(page.getByText('1 sur 5')).toBeVisible()
   const url = page.url()
 
   await page.getByRole('link', { name: "Modifier l'événement" }).click()
@@ -34,7 +34,7 @@ test('creer, modifier et supprimer un evenement, invisible des autres', async ({
   await page.getByRole('button', { name: 'Enregistrer' }).click()
   await expect(page.getByText('Annecy')).toBeVisible()
   await expect(page.getByText(new RegExp(`12 juin ${YEAR}.*09:00`))).toBeVisible()
-  await expect(page.getByText('2 sur 4')).toBeVisible()
+  await expect(page.getByText('2 sur 5')).toBeVisible()
 
   const other = await (await browser.newContext()).newPage()
   await signUp(other, 'Mallory')

@@ -9,6 +9,7 @@ import EventChecklist from '../components/EventChecklist.vue'
 import EventCountdown from '../components/EventCountdown.vue'
 import EventFacts from '../components/EventFacts.vue'
 import ParticipantSummary from '../components/ParticipantSummary.vue'
+import ProgramLinks from '../components/ProgramLinks.vue'
 
 const props = defineProps<{ id: string }>()
 
@@ -27,6 +28,7 @@ const event = computed(() => data.value?.event)
         <EventFacts :event="event" class="text-lg" />
         <EventCountdown :countdown="data.dashboard.countdown" />
         <ParticipantSummary :event-id="event.id" :participants="data.dashboard.participants" />
+        <ProgramLinks :event-id="event.id" />
         <EventChecklist :checklist="data.dashboard.checklist" />
         <section v-if="event.description" class="grid gap-2 rounded-3xl bg-white p-5 shadow-sm">
           <h2 class="text-xl font-bold">{{ t('event.description') }}</h2>

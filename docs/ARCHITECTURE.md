@@ -182,7 +182,8 @@ une route ajoutée sans protection casse donc l'intégration continue.
 | Participant | Événement | Lecture des contenus publiés, réponses, ses propres finances. |
 
 Visibilité des contenus : `organizers`, `participants` (**tous sauf le futur marié**, valeur par défaut) ou
-`everyone`. Le filtrage se fait dans la requête SQL. Les notes internes sont absentes des Resources destinées
+`everyone`. Le filtrage se fait dans la requête SQL (`GuestSchedule`) : une étape
+n'est montrée que si elle et son activité sont toutes deux visibles. Les notes internes sont absentes des Resources destinées
 aux participants, et non simplement masquées à l'écran.
 
 Le rôle `admin` ne s'accorde qu'en ligne de commande (`php artisan evg:admin <email>`, `--revoke` pour le retirer), jamais

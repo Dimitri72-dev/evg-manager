@@ -32,6 +32,7 @@ final readonly class EventDashboard
                 ['key' => 'location', 'done' => $event->location !== null],
                 // L'organisateur est participant d'office : il faut au moins une autre personne.
                 ['key' => 'participants', 'done' => $participants['total'] > 1],
+                ['key' => 'planning', 'done' => $event->scheduleItems()->exists()],
                 ['key' => 'practical_info', 'done' => $event->practical_info !== null],
             ],
         ];

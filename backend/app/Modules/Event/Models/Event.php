@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Modules\Event\Models;
 
+use App\Modules\Activity\Models\Activity;
 use App\Modules\Event\Enums\EventRole;
 use App\Modules\Participant\Models\Participant;
+use App\Modules\Planning\Models\ScheduleItem;
 use App\Modules\User\Models\User;
 use Carbon\CarbonImmutable;
 use Database\Factories\EventFactory;
@@ -56,6 +58,26 @@ class Event extends Model
     public function participants(): HasMany
     {
         return $this->hasMany(Participant::class);
+    }
+
+    /**
+     * Catalogue d'activites.
+     *
+     * @return HasMany<Activity, $this>
+     */
+    public function activities(): HasMany
+    {
+        return $this->hasMany(Activity::class);
+    }
+
+    /**
+     * Etapes du planning.
+     *
+     * @return HasMany<ScheduleItem, $this>
+     */
+    public function scheduleItems(): HasMany
+    {
+        return $this->hasMany(ScheduleItem::class);
     }
 
     /**
