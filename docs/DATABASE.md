@@ -51,8 +51,8 @@ erDiagram
 
 ## 3. Socle (phase 2)
 
-**users** : `name`, `email` (unique, `CHECK` en minuscules), `email_verified_at`, `password`. `is_admin` arrivera avec
-l'administration, `locale` avec une seconde langue.
+**users** : `name`, `email` (unique, `CHECK` en minuscules), `email_verified_at`, `password`, `is_admin`,
+`disabled_at` (compte désactivé). `locale` arrivera avec une seconde langue.
 
 **events**
 

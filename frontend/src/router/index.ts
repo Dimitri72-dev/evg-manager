@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory, type RouterHistory } from 'vue-router'
+import { adminRoutes } from '@/modules/admin/routes'
 import { eventRoutes } from '@/modules/event/routes'
 import { homeRoutes } from '@/modules/home/routes'
 import { userRoutes } from '@/modules/user/routes'
@@ -7,8 +8,8 @@ import { useSessionStore } from '@/stores/session'
 
 declare module 'vue-router' {
   interface RouteMeta {
-    /** "user" : connexion requise ; "guest" : reserve aux visiteurs non connectes. */
-    access?: 'user' | 'guest'
+    /** "user" : connexion requise ; "admin" : administrateur ; "guest" : reserve aux visiteurs non connectes. */
+    access?: 'user' | 'admin' | 'guest'
   }
 }
 
@@ -16,7 +17,7 @@ declare module 'vue-router' {
 export function createAppRouter(history: RouterHistory = createWebHistory()) {
   const router = createRouter({
     history,
-    routes: [...homeRoutes, ...userRoutes, ...eventRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
+    routes: [...homeRoutes, ...userRoutes, ...eventRoutes, ...adminRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
   })
 
   // Simple confort d'affichage : l'API controle elle-meme chaque acces.
@@ -24,8 +25,11 @@ export function createAppRouter(history: RouterHistory = createWebHistory()) {
     const session = useSessionStore()
     await session.ensureLoaded()
 
-    if (to.meta.access === 'user' && !session.user) {
+    if ((to.meta.access === 'user' || to.meta.access === 'admin') && !session.user) {
       return { name: 'login', query: { redirect: to.fullPath } }
+    }
+    if (to.meta.access === 'admin' && !session.user?.is_admin) {
+      return { name: 'events' }
     }
     if (to.meta.access === 'guest' && session.user) {
       return { name: 'events' }

@@ -17,7 +17,8 @@
     "pending": "Un instant…",
     "retry": "Réessayer",
     "cancel": "Annuler",
-    "missing": "Introuvable. Cet événement n'existe pas ou vous n'y avez pas accès."
+    "missing": "Introuvable. Cette page n'existe pas ou vous n'y avez pas accès.",
+    "more": "Afficher la suite"
   },
   "user": {
     "name": "Prénom ou surnom",
@@ -90,7 +91,6 @@
       "title": "Mes événements",
       "empty": "Aucun événement pour l'instant. Et si vous prépariez le premier ?",
       "create": "Créer un événement",
-      "more": "Afficher la suite",
       "back": "Tous mes événements"
     },
     "create": {
@@ -108,5 +108,47 @@
       "label": "Pour confirmer, saisissez « {name} »",
       "confirm": "Supprimer définitivement"
     }
+  },
+  "dashboard": {
+    "countdown": {
+      "undated": "Fixez une date pour lancer le compte à rebours !",
+      "days": "C'est aujourd'hui ! | Plus qu'un jour ! | Plus que {count} jours",
+      "ongoing": "C'est maintenant, profitez-en !",
+      "past": "C'est terminé. Que de souvenirs !"
+    },
+    "participants": {
+      "title": "Participants",
+      "total": "Aucun participant | {count} participant | {count} participants",
+      "confirmed": "Confirmés",
+      "pending": "Hésitants",
+      "invited": "Sans réponse",
+      "declined": "Absents"
+    },
+    "checklist": {
+      "title": "Préparatifs",
+      "progress": "{done} sur {total}",
+      "done": "Fait :",
+      "todo": "À faire :",
+      "date": "Fixer la date",
+      "location": "Choisir le lieu",
+      "participants": "Ajouter des participants",
+      "practical_info": "Rédiger les informations pratiques"
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "nav": "Administration",
+    "intro": "Vous gérez les comptes, sans accès au contenu des événements.",
+    "search": "Rechercher par nom ou email",
+    "submit": "Rechercher",
+    "empty": "Aucun compte trouvé.",
+    "since": "Inscription le {date}",
+    "isAdmin": "Administrateur",
+    "unverified": "Adresse non vérifiée",
+    "disabled": "Désactivé",
+    "disable": "Désactiver",
+    "enable": "Réactiver",
+    "confirmIntro": "Le compte de {name} sera déconnecté de tous ses appareils. Ses événements seront conservés.",
+    "confirm": "Désactiver ce compte"
   }
 }

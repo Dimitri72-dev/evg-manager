@@ -176,6 +176,10 @@ Visibilité des contenus : `organizers`, `participants` (**tous sauf le futur ma
 `everyone`. Le filtrage se fait dans la requête SQL. Les notes internes sont absentes des Resources destinées
 aux participants, et non simplement masquées à l'écran.
 
+Le rôle `admin` ne s'accorde qu'en ligne de commande (`php artisan evg:admin <email>`, `--revoke` pour le retirer), jamais
+par l'API. Un compte désactivé est exclu par le fournisseur d'utilisateurs (`UserServiceProvider`) : connexion, sessions
+ouvertes, « rester connecté » et liens de mot de passe cessent tous de fonctionner. Ses événements sont conservés.
+
 ### 5.4 Autres mesures
 
 - Limitation de débit sur la connexion, le mot de passe oublié et l'échange de jeton.

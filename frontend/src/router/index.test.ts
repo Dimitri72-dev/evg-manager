@@ -5,7 +5,7 @@ import { http } from '@/services/http'
 import { useSessionStore } from '@/stores/session'
 import { createAppRouter } from './index'
 
-const alice = { id: '1', name: 'Alice', email: 'alice@example.com' }
+const alice = { id: '1', name: 'Alice', email: 'alice@example.com', is_admin: false }
 
 /** Simule la reponse du serveur a toutes les requetes. */
 function respond(status: number, body: unknown = {}) {
@@ -33,6 +33,17 @@ describe('routeur', () => {
 
     expect(router.currentRoute.value.name).toBe('account')
     expect(mock).toHaveBeenCalledOnce()
+  })
+
+  it('reserve l\'administration aux administrateurs', async () => {
+    respond(200, { data: alice })
+    const router = createAppRouter(createMemoryHistory())
+    await router.push('/administration')
+    expect(router.currentRoute.value.name).toBe('events')
+
+    useSessionStore().setUser({ ...alice, is_admin: true })
+    await router.push('/administration')
+    expect(router.currentRoute.value.name).toBe('admin')
   })
 
   it('reessaie de charger la session apres une panne', async () => {

@@ -6,6 +6,7 @@ return [
     'failed' => 'Adresse email ou mot de passe incorrect.',
     'throttled' => 'Trop de tentatives. Réessayez dans une minute.',
     'link_sent' => 'Si cette adresse est valide, un email vient de lui être envoyé.',
+    'own_status' => 'Vous ne pouvez pas désactiver votre propre compte.',
     'invalid_link' => 'Ce lien est invalide ou a expiré. Demandez-en un nouveau.',
 
     'mail' => [

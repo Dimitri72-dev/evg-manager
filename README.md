@@ -5,7 +5,7 @@
 Application web libre et auto-hébergeable pour organiser un enterrement de vie de garçon : invitations, activités,
 planning, budget et remboursements. Les participants y accèdent par un lien privé, sans créer de compte.
 
-> **État : début du développement.** Seul le socle technique existe ; l'application n'est pas encore utilisable.
+> **État : début du développement.** Les comptes et les événements existent ; l'application n'est pas encore utilisable.
 
 ## Technologies
 
@@ -27,6 +27,12 @@ Le premier démarrage installe les dépendances et prend quelques minutes (`dock
 | Application | http://localhost:5173 |
 | API | http://localhost:8081/api/v1/health |
 | Emails envoyés | http://localhost:8025 |
+
+Pour accéder à l'administration, inscrivez-vous puis accordez-vous le rôle :
+
+```bash
+docker compose -f docker-compose.dev.yml exec app php artisan evg:admin vous@example.com
+```
 
 Les commandes de test sont décrites dans [CONTRIBUTING.md](CONTRIBUTING.md).
 

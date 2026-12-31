@@ -1,33 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/AppButton.vue'
 import AsyncState from '@/components/AsyncState.vue'
 import FormMessage from '@/components/FormMessage.vue'
-import { useAsync } from '@/composables/useAsync'
-import { useForm } from '@/composables/useForm'
+import { usePagedList } from '@/composables/usePagedList'
 import AppLayout from '@/layouts/AppLayout.vue'
 import { useSessionStore } from '@/stores/session'
-import { eventApi, type EvgEvent } from '../api'
+import { eventApi } from '../api'
 import EventFacts from '../components/EventFacts.vue'
 
 const { t } = useI18n()
 const session = useSessionStore()
-const { pending, failure, submit } = useForm()
-
-const events = ref<EvgEvent[]>([])
-const page = ref(1)
-const lastPage = ref(1)
-
-/** Charge une page et l'ajoute a la liste. */
-async function loadPage(number: number): Promise<void> {
-  const { data, meta } = await eventApi.list(number)
-  events.value = number === 1 ? data : [...events.value, ...data]
-  page.value = meta.current_page
-  lastPage.value = meta.last_page
-}
-
-const { state, load } = useAsync(() => loadPage(1))
+const { items: events, state, load, hasMore, loadMore, pending, failure } = usePagedList(eventApi.list)
 </script>
 
 <template>
@@ -47,13 +31,8 @@ const { state, load } = useAsync(() => loadPage(1))
         </li>
       </ul>
       <FormMessage kind="error" :message="failure" />
-      <AppButton
-        v-if="page < lastPage"
-        variant="secondary"
-        :pending="pending"
-        @click="submit(() => loadPage(page + 1))"
-      >
-        {{ t('event.list.more') }}
+      <AppButton v-if="hasMore" variant="secondary" :pending="pending" @click="loadMore">
+        {{ t('common.more') }}
       </AppButton>
     </AsyncState>
     <RouterLink

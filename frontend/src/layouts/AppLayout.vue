@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import { useSessionStore } from '@/stores/session'
 
 defineProps<{ title?: string }>()
 
+const session = useSessionStore()
 const { t } = useI18n()
 </script>
 
@@ -12,7 +14,12 @@ const { t } = useI18n()
     <header class="bg-night text-white">
       <nav class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 px-4 py-2">
         <RouterLink to="/evenements" class="py-2 text-xl font-extrabold text-party">{{ t('app.name') }}</RouterLink>
-        <RouterLink to="/compte" class="py-2 font-semibold">{{ t('user.account.title') }}</RouterLink>
+        <div class="flex flex-wrap gap-x-5">
+          <RouterLink v-if="session.user?.is_admin" to="/administration" class="py-2 font-semibold">
+            {{ t('admin.nav') }}
+          </RouterLink>
+          <RouterLink to="/compte" class="py-2 font-semibold">{{ t('user.account.title') }}</RouterLink>
+        </div>
       </nav>
     </header>
     <main class="mx-auto grid max-w-3xl gap-6 px-4 py-6">

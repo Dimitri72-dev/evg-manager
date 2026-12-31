@@ -21,6 +21,9 @@ use Illuminate\Notifications\Notifiable;
  * @property string $name
  * @property string $email
  * @property CarbonImmutable|null $email_verified_at
+ * @property bool $is_admin administrateur de la plateforme, sans acces au contenu des evenements
+ * @property CarbonImmutable|null $disabled_at
+ * @property CarbonImmutable $created_at
  */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -29,6 +32,9 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasUuids, Notifiable;
+
+    /** @var array<string, mixed> */
+    protected $attributes = ['is_admin' => false];
 
     /**
      * Conversions de types des attributs.
@@ -40,6 +46,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'immutable_datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
+            'disabled_at' => 'immutable_datetime',
         ];
     }
 }

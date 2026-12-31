@@ -11,6 +11,10 @@ enum AuditAction: string
 {
     case AccountCreated = 'account.created';
     case AccountDeleted = 'account.deleted';
+    case AccountDisabled = 'account.disabled';
+    case AccountEnabled = 'account.enabled';
+    case AdminGranted = 'admin.granted';
+    case AdminRevoked = 'admin.revoked';
     case EventCreated = 'event.created';
     case EventDeleted = 'event.deleted';
     case LoginSucceeded = 'auth.login_succeeded';
