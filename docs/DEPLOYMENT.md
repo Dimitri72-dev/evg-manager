@@ -1,0 +1,107 @@
+# Installer et exploiter EVG Manager
+
+Ce guide installe l'application sur un serveur Linux, derrière un proxy inverse qui assure le HTTPS.
+
+## 1. Prérequis
+
+- Docker avec Compose 2.24 ou plus récent ; le mode [rootless](https://docs.docker.com/engine/security/rootless/) convient.
+- Un nom de domaine qui pointe vers le serveur.
+- Un compte SMTP : sans email, personne ne peut activer son compte.
+
+## 2. Installation
+
+```bash
+git clone https://github.com/Dimitri72-dev/evg-manager.git && cd evg-manager
+cp .env.production.example .env && chmod 600 .env
+```
+
+Remplissez `.env` (chaque variable y est expliquée), puis :
+
+```bash
+docker compose build
+docker compose run --rm app php artisan migrate --force
+docker compose up -d --wait
+```
+
+L'application écoute sur `127.0.0.1:8080` seulement. Les migrations ne sont jamais lancées au démarrage.
+
+Conservez une copie de `APP_KEY` hors du serveur, dans un gestionnaire de mots de passe.
+
+## 3. Proxy inverse et HTTPS
+
+Le HTTPS est obligatoire : les cookies de session ne circulent pas sans lui. Avec [Caddy](https://caddyserver.com), qui
+obtient et renouvelle le certificat, `/etc/caddy/Caddyfile` se réduit à :
+
+```text
+evg.example.com {
+    header Strict-Transport-Security "max-age=31536000"
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+Avec Nginx, dans le bloc `server` qui porte le certificat :
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+```
+
+L'application retient la **dernière** adresse de `X-Forwarded-For`, celle qu'ajoute votre proxy. Elle sert à limiter les
+tentatives de connexion : avec un second proxy en amont (CDN), tous les visiteurs partageraient la même limite.
+
+## 4. Premier administrateur
+
+Inscrivez-vous dans l'application, puis :
+
+```bash
+docker compose exec app php artisan evg:admin vous@example.com
+```
+
+## 5. Sauvegarde et restauration
+
+```bash
+bin/backup.sh                                    # écrit backups/evg-<date>.dump
+bin/restore.sh backups/evg-20270101-030000.dump  # remplace toutes les données
+```
+
+- Les sauvegardes de plus de 14 jours sont supprimées (`BACKUP_KEEP_DAYS`). `BACKUP_DIR` change leur dossier.
+- Elles contiennent des données personnelles **non chiffrées** : limitez leur accès et chiffrez les copies.
+- Une donnée supprimée dans l'application subsiste dans les sauvegardes jusqu'à leur expiration.
+- La restauration charge d'abord l'archive à part : si elle est illisible, la base actuelle reste intacte. Elle sauvegarde
+  ensuite la base actuelle avant de la remplacer. Tous les utilisateurs devront se reconnecter.
+
+Chaque nuit, par `crontab -e` :
+
+```text
+0 3 * * * /chemin/vers/evg-manager/bin/backup.sh
+```
+
+Copiez aussi ces fichiers sur une autre machine, et essayez une restauration de temps en temps.
+
+## 6. Mise à jour
+
+```bash
+bin/backup.sh
+git pull
+docker compose build --pull
+docker compose run --rm app php artisan migrate --force
+docker compose up -d --wait
+docker image prune
+```
+
+Pour revenir en arrière : `git checkout <version précédente>`, `docker compose build`, puis restaurez la sauvegarde.
+
+## 7. Surveillance
+
+- `GET /api/v1/health` renvoie 200, ou 503 si la base est injoignable.
+- `docker compose ps` montre l'état des services ; `docker compose logs -f app worker` montre les erreurs.
+- Les emails en échec définitif : `docker compose exec app php artisan queue:failed`.
+
+## 8. Version modifiée
+
+La licence AGPL-3.0 demande d'offrir le code source **de la version en service** à ses utilisateurs. Si vous modifiez
+l'application, publiez votre code et indiquez son adresse dans `SOURCE_URL`, puis reconstruisez les images.

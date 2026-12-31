@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { expect, type APIRequestContext, type Page } from '@playwright/test'
 
-const MAILPIT = 'http://127.0.0.1:8025/api/v1'
+const MAILPIT = `http://127.0.0.1:${process.env.MAILPIT_PORT ?? 8025}/api/v1`
+const APP_URL = process.env.E2E_BASE_URL ?? 'http://localhost:5173'
 
 /** Attend l'email adresse a ce destinataire et renvoie son lien vers cette page de l'application. */
 export async function readLink(request: APIRequestContext, email: string, path = '/mot-de-passe'): Promise<string> {
@@ -13,7 +14,7 @@ export async function readLink(request: APIRequestContext, email: string, path =
     expect(messages).toHaveLength(1)
     const message = await request.get(`${MAILPIT}/message/${messages[0]!.ID}`)
     const { Text } = (await message.json()) as { Text: string }
-    link = new RegExp(`http://localhost:5173${path}#[^\\s)\\]]+`).exec(Text)?.[0] ?? ''
+    link = new RegExp(`${APP_URL}${path}#[^\\s)\\]]+`).exec(Text)?.[0] ?? ''
     expect(link).not.toBe('')
   }).toPass({ timeout: 20_000 })
   return link
@@ -65,10 +66,6 @@ export async function signUp(page: Page, name: string): Promise<string> {
 
 /** Accorde le role d'administrateur, en ligne de commande comme le ferait l'hebergeur. */
 export function grantAdmin(email: string): void {
-  const command = ['php', 'artisan', 'evg:admin', email]
-  if (process.env.CI) {
-    execFileSync(command[0]!, command.slice(1), { cwd: '../backend' })
-  } else {
-    execFileSync('docker', ['compose', '-f', '../docker-compose.dev.yml', 'exec', '-T', 'app', ...command])
-  }
+  const compose = process.env.E2E_BASE_URL ? ['compose'] : ['compose', '-f', 'docker-compose.dev.yml']
+  execFileSync('docker', [...compose, 'exec', '-T', 'app', 'php', 'artisan', 'evg:admin', email], { cwd: '..' })
 }

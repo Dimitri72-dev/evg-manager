@@ -1,0 +1,6 @@
+# S'ajoute a docker-compose.yml pour les tests E2E : recoit les emails au lieu de les envoyer.
+services:
+  mailpit:
+    image: axllent/mailpit:v1
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"

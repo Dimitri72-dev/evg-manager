@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import SourceLink from '@/components/SourceLink.vue'
 import HealthStatus from '../components/HealthStatus.vue'
 
 const { t } = useI18n()
@@ -20,5 +21,6 @@ const { t } = useI18n()
       </RouterLink>
     </nav>
     <HealthStatus />
+    <SourceLink class="text-violet-100" />
   </main>
 </template>

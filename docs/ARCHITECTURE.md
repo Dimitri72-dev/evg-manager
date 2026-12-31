@@ -255,7 +255,7 @@ seul un remboursement déclaré effectué est enregistré.
 
 | Service | Production | Développement |
 |---|---|---|
-| `nginx` | Frontend compilé et relais PHP-FPM | Relais PHP-FPM, port 8081 |
+| `web` (`nginx` en développement) | Frontend compilé et relais PHP-FPM | Relais PHP-FPM, port 8081 |
 | `app` | PHP-FPM, utilisateur non root | Idem, sources montées |
 | `worker` | `queue:work` | Idem |
 | `scheduler` | `schedule:work` (rappels, purges) | À la demande |
@@ -266,9 +266,12 @@ seul un remboursement déclaré effectué est enregistré.
 
 - `docker-compose.yml` (production) et `docker-compose.dev.yml` sont autonomes ; `docker-compose.prod.yml` est supprimé.
 - Ports de développement liés à `127.0.0.1`.
-- TLS assuré par un proxy inverse en amont ; un exemple sera documenté.
+- TLS assuré par un proxy inverse en amont ([DEPLOYMENT.md](DEPLOYMENT.md)). Nginx ne retient que la dernière adresse de
+  `X-Forwarded-For` ; un visiteur ne peut donc pas falsifier la sienne.
 - Secrets dans `.env`, jamais dans les images. En production, migrations par commande explicite, jamais au démarrage.
-- `docker/` ne contient que `nginx/` et `php/` : l'image PostgreSQL officielle suffit.
+- `docker/Dockerfile` produit les images `dev`, `app` et `web`. En production, le code appartient à `root` et PHP ne peut
+  écrire que dans `storage`.
+- L'intégration continue déroule les parcours E2E sur les images de production, puis une sauvegarde et une restauration.
 
 ## 8. Tests
 

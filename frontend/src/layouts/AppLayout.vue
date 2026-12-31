@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import SourceLink from '@/components/SourceLink.vue'
 import { useSessionStore } from '@/stores/session'
 
 defineProps<{ title?: string }>()
@@ -26,5 +27,6 @@ const { t } = useI18n()
       <h1 v-if="title" class="text-3xl font-extrabold break-words">{{ title }}</h1>
       <slot />
     </main>
+    <SourceLink />
   </div>
 </template>

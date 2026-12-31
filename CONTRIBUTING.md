@@ -39,6 +39,10 @@ npm run build         # types et compilation
 npm run test:e2e      # Playwright, environnement Docker démarré
 ```
 
+Ces parcours tournent aussi sur les images de production (`docker-compose.yml` et `docker/compose.e2e.yml`), avec
+`E2E_BASE_URL` ; voir la tâche `production` de `.github/workflows/ci.yml`. `docker/test-restore.sh` modifie les données : ne
+l'utilisez que sur une pile de test.
+
 L'API de Mailpit (port 8025) sert à lire les emails pendant ces tests. Playwright demande un navigateur : `npx playwright install chromium`, ou `PLAYWRIGHT_CHANNEL=chrome` pour utiliser Chrome.
 
 ## Proposer une modification
