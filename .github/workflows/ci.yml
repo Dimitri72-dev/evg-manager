@@ -19,8 +19,8 @@ jobs:
       fail-fast: false
       matrix:
         php: ['8.4', '8.5']
-    services: &postgres
-      postgres:
+    services:
+      postgres: &postgres
         image: postgres:18-alpine
         env:
           POSTGRES_DB: evg_test
@@ -68,10 +68,16 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
-    services: *postgres
+    services:
+      postgres: *postgres
+      mailpit:
+        image: axllent/mailpit:v1
+        ports: ['1025:1025', '8025:8025']
     env:
       DB_HOST: 127.0.0.1
       DB_DATABASE: evg_test
+      MAIL_HOST: 127.0.0.1
+      QUEUE_CONNECTION: sync
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2

@@ -127,8 +127,16 @@ frontend/src/
 ### 5.1 Authentification
 
 **Utilisateurs** : Sanctum en mode SPA, avec cookie de session `HttpOnly`, `Secure`, `SameSite=Lax`
-et protection CSRF. Aucun jeton dans `localStorage`. Frontend et API sont servis par le même domaine :
+et protection CSRF ; les requêtes d'une autre origine n'obtiennent pas de session. Aucun jeton dans `localStorage`. Frontend et API sont servis par le même domaine :
 le code est indépendant, le déploiement commun.
+
+Inscription : l'utilisateur donne son nom et son email, puis choisit son mot de passe grâce au lien reçu (valable
+60 minutes, à usage unique). L'adresse est donc toujours vérifiée, et nul ne peut réserver celle d'un autre avec son propre
+mot de passe. « Mot de passe oublié » suit le même chemin. Ces demandes sont traitées en file d'attente : ni la réponse ni
+sa durée ne révèlent si un compte existe.
+
+Changer de mot de passe ferme toutes les autres sessions. Cinq échecs de connexion bloquent le couple email et adresse IP
+pendant une minute ; un tiers ne peut donc pas verrouiller le compte d'autrui.
 
 **Participants sans compte** :
 

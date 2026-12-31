@@ -8,5 +8,67 @@
     "up": "Le serveur est prêt.",
     "down": "Le serveur ne répond pas.",
     "retry": "Réessayer"
+  },
+  "common": {
+    "error": "Une erreur est survenue. Réessayez.",
+    "offline": "Le serveur ne répond pas. Vérifiez votre connexion.",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "pending": "Un instant…"
+  },
+  "user": {
+    "name": "Prénom ou surnom",
+    "email": "Adresse email",
+    "password": "Mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "passwordHint": "12 caractères minimum. Une phrase est facile à retenir.",
+    "login": {
+      "title": "Content de vous revoir",
+      "submit": "Se connecter",
+      "remember": "Rester connecté",
+      "forgot": "Mot de passe oublié ?",
+      "noAccount": "Pas encore de compte ?"
+    },
+    "register": {
+      "title": "Créer un compte",
+      "intro": "Vous choisirez votre mot de passe grâce au lien reçu par email.",
+      "submit": "Créer mon compte",
+      "hasAccount": "Déjà un compte ?"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "intro": "Indiquez votre adresse : vous recevrez un lien pour en choisir un nouveau.",
+      "submit": "Recevoir le lien",
+      "back": "Retour à la connexion"
+    },
+    "sent": {
+      "title": "Consultez vos emails",
+      "body": "Si l'adresse {email} est valide, un email vient de lui être envoyé. Pensez à vérifier les indésirables."
+    },
+    "choose": {
+      "title": "Choisissez votre mot de passe",
+      "for": "Pour le compte {email}",
+      "submit": "Enregistrer et me connecter",
+      "invalid": "Ce lien est incomplet. Demandez-en un nouveau.",
+      "again": "Recevoir un nouveau lien"
+    },
+    "account": {
+      "title": "Mon compte",
+      "logout": "Se déconnecter",
+      "profile": "Mon profil",
+      "save": "Enregistrer",
+      "saved": "C'est enregistré.",
+      "passwordTitle": "Changer de mot de passe",
+      "passwordSaved": "Mot de passe changé. Vos autres appareils ont été déconnectés.",
+      "deleteTitle": "Supprimer mon compte",
+      "deleteIntro": "Votre compte et vos données personnelles seront effacés définitivement.",
+      "deleteStart": "Supprimer mon compte…",
+      "deleteConfirm": "Supprimer définitivement",
+      "cancel": "Annuler"
+    }
+  },
+  "home": {
+    "hello": "Bonjour {name} !"
   }
 }

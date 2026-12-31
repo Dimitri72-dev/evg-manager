@@ -16,7 +16,7 @@
 | Code | Sens |
 |---|---|
 | 401 | Non connecté, ou lien révoqué ou expiré |
-| 403 | Membre de l'événement, mais permission absente |
+| 403 | Membre de l'événement, mais permission absente ; ou connexion depuis une origine non autorisée |
 | 404 | Inexistant, **ou événement dont on n'est pas membre** |
 | 409 | État incompatible (comptes clôturés, véhicule complet) |
 | 422 | Validation : `{"message": "...", "errors": {"champ": ["..."]}}` |
@@ -26,11 +26,24 @@
 
 ```text
 GET    /health                        200, ou 503 si la base est indisponible
-POST   /auth/register | /auth/login | /auth/logout
-POST   /auth/forgot-password | /auth/reset-password
-GET    /auth/me
-PATCH  /users/me          DELETE /users/me          GET /users/me/export
-GET    /admin/users       PATCH  /admin/users/{user}
+POST   /auth/register                 {name, email} -> 202, envoie un lien
+POST   /auth/forgot-password          {email} -> 202, envoie un lien
+POST   /auth/reset-password           {email, token, password} -> compte, ouvre la session
+POST   /auth/login                    {email, password, remember} -> compte
+POST   /auth/logout                   204
+GET    /auth/me                       compte connecte
+PATCH  /users/me                      {name} et/ou {password, current_password}
+DELETE /users/me                      {password} -> 204
+```
+
+`/auth/register` et `/auth/forgot-password` répondent à l'identique que l'adresse soit connue ou non. Un compte se présente
+ainsi : `{"data": {"id": "…", "name": "Alice", "email": "alice@example.com"}}`. Mot de passe : 12 à 72 caractères.
+
+À venir :
+
+```text
+GET    /admin/users                   PATCH /admin/users/{user}
+GET    /users/me/export
 ```
 
 ## 3. Organisateurs
