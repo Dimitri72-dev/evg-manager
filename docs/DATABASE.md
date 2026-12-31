@@ -51,7 +51,8 @@ erDiagram
 
 ## 3. Socle (phase 2)
 
-**users** : `name`, `email` (unique, en minuscules), `email_verified_at`, `password`, `is_admin`, `locale`.
+**users** : `name`, `email` (unique, `CHECK` en minuscules), `email_verified_at`, `password`. `is_admin` arrivera avec
+l'administration, `locale` avec une seconde langue.
 
 **events**
 
@@ -69,8 +70,9 @@ erDiagram
 **event_members** : `event_id`, `user_id`, `role` (`owner`, `co_organizer`), `permissions` (jsonb).
 Unique `(event_id, user_id)` ; index unique partiel garantissant un seul `owner` par événement.
 
-**audit_logs** : `event_id` (null), `user_id` (null), `participant_id` (null), `action`, `subject_type`,
-`subject_id`, `metadata` (jsonb, sans donnée sensible), `ip`. Ajout seul, purge périodique.
+**audit_logs** : `user_id` (null), `action`, `subject_type`,
+`subject_id`, `metadata` (jsonb, sans donnée sensible), `ip`. Ajout seul, purge
+quotidienne après `AUDIT_RETENTION_DAYS` (365 jours). `event_id` et `participant_id` seront ajoutés avec leurs tables.
 
 S'y ajoutent les tables standard de Laravel (sessions, jobs, cache, réinitialisation de mot de passe).
 

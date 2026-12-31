@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Authentification par cookie de session pour le frontend (Sanctum, mode SPA).
         $middleware->statefulApi();
+        // Pas de page de connexion cote serveur : un visiteur non connecte recoit une erreur 401.
+        $middleware->redirectGuestsTo(fn (): ?string => null);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // L'application n'expose qu'une API : toutes les erreurs sont en JSON.

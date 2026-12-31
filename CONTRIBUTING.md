@@ -39,7 +39,7 @@ npm run build         # types et compilation
 npm run test:e2e      # Playwright, environnement Docker démarré
 ```
 
-Playwright demande un navigateur : `npx playwright install chromium`, ou `PLAYWRIGHT_CHANNEL=chrome` pour utiliser Chrome.
+L'API de Mailpit (port 8025) sert à lire les emails pendant ces tests. Playwright demande un navigateur : `npx playwright install chromium`, ou `PLAYWRIGHT_CHANNEL=chrome` pour utiliser Chrome.
 
 ## Proposer une modification
 

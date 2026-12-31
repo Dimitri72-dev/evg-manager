@@ -1,8 +1,45 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, type RouterHistory } from 'vue-router'
 import { homeRoutes } from '@/modules/home/routes'
+import { userRoutes } from '@/modules/user/routes'
+import { setUnauthorizedHandler } from '@/services/http'
+import { useSessionStore } from '@/stores/session'
 
-/** Routeur de l'application ; chaque module fournit ses propres routes. */
-export const router = createRouter({
-  history: createWebHistory(),
-  routes: [...homeRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
-})
+declare module 'vue-router' {
+  interface RouteMeta {
+    /** "user" : connexion requise ; "guest" : reserve aux visiteurs non connectes. */
+    access?: 'user' | 'guest'
+  }
+}
+
+/** Cree le routeur ; chaque module fournit ses propres routes. */
+export function createAppRouter(history: RouterHistory = createWebHistory()) {
+  const router = createRouter({
+    history,
+    routes: [...homeRoutes, ...userRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
+  })
+
+  // Simple confort d'affichage : l'API controle elle-meme chaque acces.
+  router.beforeEach(async (to) => {
+    const session = useSessionStore()
+    await session.ensureLoaded()
+
+    if (to.meta.access === 'user' && !session.user) {
+      return { name: 'login', query: { redirect: to.fullPath } }
+    }
+    if (to.meta.access === 'guest' && session.user) {
+      return { name: 'home' }
+    }
+    return true
+  })
+
+  // Session expiree en cours d'utilisation : retour a la connexion, puis a la page en cours.
+  setUnauthorizedHandler(() => {
+    const session = useSessionStore()
+    if (session.user) {
+      session.setUser(null)
+      void router.push({ name: 'login', query: { redirect: router.currentRoute.value.fullPath } })
+    }
+  })
+
+  return router
+}

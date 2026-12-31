@@ -19,6 +19,13 @@ export class ApiError extends Error {
   }
 }
 
+let onUnauthorized: () => void = () => {}
+
+/** Definit la reaction a une session expiree (reponse 401). */
+export function setUnauthorizedHandler(handler: () => void): void {
+  onUnauthorized = handler
+}
+
 /** Lit le jeton CSRF depose par Laravel dans un cookie. */
 function readCsrfToken(): string | null {
   const match = /(?:^|;\s*)XSRF-TOKEN=([^;]*)/.exec(document.cookie)
@@ -67,6 +74,10 @@ async function request<T>(method: Method, path: string, body?: unknown): Promise
 
   const payload: unknown = response.status === 204 ? undefined : await response.json().catch(() => undefined)
 
+  if (response.status === 401) {
+    onUnauthorized()
+  }
+
   if (!response.ok) {
     const error = (payload ?? {}) as { message?: string; errors?: Record<string, string[]> }
     throw new ApiError(response.status, error.message ?? `Erreur HTTP ${response.status}`, error.errors)
@@ -81,5 +92,5 @@ export const http = {
   post: <T>(path: string, body?: unknown) => request<T>('POST', path, body),
   put: <T>(path: string, body?: unknown) => request<T>('PUT', path, body),
   patch: <T>(path: string, body?: unknown) => request<T>('PATCH', path, body),
-  delete: <T>(path: string) => request<T>('DELETE', path),
+  delete: <T>(path: string, body?: unknown) => request<T>('DELETE', path, body),
 }

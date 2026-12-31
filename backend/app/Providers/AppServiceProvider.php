@@ -5,10 +5,15 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 /**
  * Reglages globaux de l'application.
@@ -27,5 +32,29 @@ class AppServiceProvider extends ServiceProvider
         DB::prohibitDestructiveCommands($this->app->isProduction());
 
         Date::use(CarbonImmutable::class);
+
+        // Longueur plutot que regles de composition, conformement aux recommandations du NIST.
+        Password::defaults(fn (): Password => Password::min(12)->max(72));
+
+        $this->configureRateLimiting();
+    }
+
+    /**
+     * Limites de debit des routes sensibles.
+     */
+    private function configureRateLimiting(): void
+    {
+        RateLimiter::for('auth', fn (Request $request): Limit => Limit::perMinute(30)->by((string) $request->ip()));
+
+        // Limite aussi par destinataire, pour ne pas servir a inonder une boite aux lettres.
+        RateLimiter::for('account-email', function (Request $request): array {
+            // La validation n'a pas encore eu lieu : le champ peut etre de n'importe quel type.
+            $email = $request->input('email');
+
+            return [
+                Limit::perMinute(10)->by('ip:'.$request->ip()),
+                Limit::perHour(5)->by('email:'.hash('sha256', is_string($email) ? Str::lower(trim($email)) : '')),
+            ];
+        });
     }
 }
