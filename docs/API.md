@@ -1,0 +1,98 @@
+# API REST
+
+> Statut : **validé le 31/12/2026**.
+> Une fois le développement lancé, la référence détaillée sera la spécification OpenAPI générée depuis le code ;
+> ce document ne gardera que les conventions.
+
+## 1. Conventions
+
+- Préfixe `/api/v1`, JSON uniquement, clés en `snake_case`.
+- Montants en centimes entiers (`amount_cents`), dates ISO 8601 en UTC.
+- Ressource unique ou liste sous `data` ; pagination Laravel (`links`, `meta`).
+- Liste : `?page=2&per_page=25&sort=-spent_on&filter[category]=drinks`. Tris et filtres sur liste blanche, `per_page` ≤ 100.
+- Les ressources exposent `can` (`{"update": true}`) pour piloter l'interface.
+- Requêtes modifiantes : en-tête `X-XSRF-TOKEN`, cookie obtenu par `GET /sanctum/csrf-cookie`.
+
+| Code | Sens |
+|---|---|
+| 401 | Non connecté, ou lien révoqué ou expiré |
+| 403 | Membre de l'événement, mais permission absente |
+| 404 | Inexistant, **ou événement dont on n'est pas membre** |
+| 409 | État incompatible (comptes clôturés, véhicule complet) |
+| 422 | Validation : `{"message": "...", "errors": {"champ": ["..."]}}` |
+| 429 | Trop de tentatives |
+
+## 2. Compte et état du serveur
+
+```text
+GET    /health                        200, ou 503 si la base est indisponible
+POST   /auth/register | /auth/login | /auth/logout
+POST   /auth/forgot-password | /auth/reset-password
+GET    /auth/me
+PATCH  /users/me          DELETE /users/me          GET /users/me/export
+GET    /admin/users       PATCH  /admin/users/{user}
+```
+
+## 3. Organisateurs
+
+Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `GET`, `PATCH`, `DELETE` sur `/{id}`.
+
+| Phase | Chemin | Opérations |
+|---|---|---|
+| 2 | `/events` | CRUD (liste : mes événements) |
+| 2 | `/dashboard` | `GET` |
+| 3 | `/participants` | CRUD |
+| 3 | `/participants/{p}/access-tokens` | `GET`, `POST` (lien affiché une seule fois), `DELETE /{id}` |
+| 3 | `/invitations` | `POST` : envoi des emails à une liste de participants |
+| 3 | `/join-links` | `GET`, `POST`, `DELETE /{id}` |
+| 3 | `/join-requests` | `GET`, `POST /{id}/approve`, `POST /{id}/reject` |
+| 3 | `/date-options` | CRUD, avec le résumé des réponses |
+| 3 | `/activities` | CRUD, `PUT /order` |
+| 3 | `/planning` | CRUD, `GET /export.ics`, `GET /export.pdf` |
+| 4 | `/budget` | `GET` (prévu, dépensé, reste), `PUT` |
+| 4 | `/contributions` | `GET` (attendu, versé, reste), `PUT` (montants attendus) |
+| 4 | `/expenses` | CRUD, `POST` et `GET /{id}/receipt` |
+| 4 | `/transfers` | `GET`, `POST`, `DELETE /{id}` |
+| 4 | `/settlement` | `GET` : soldes et remboursements proposés |
+| 4 | `/accounts/close`, `/accounts/reopen` | `POST` |
+| 5 | `/members` | `GET`, `POST`, `PATCH`, `DELETE` |
+| 5 | `/tasks`, `/polls` | CRUD |
+| 5 | `/accommodation`, `/transport` | CRUD, affectation des chambres et des passagers |
+| 6 | `/gallery` | `GET`, `POST`, `GET /{id}/download`, `DELETE /{id}` |
+| 6 | `/export` | `GET` : export complet des données |
+
+Exemple, `GET /events/{event}/settlement` :
+
+```json
+{
+  "data": {
+    "balances": [
+      { "participant_id": "…a", "paid_cents": 24000, "sent_cents": 0, "received_cents": 20000, "share_cents": 8000, "balance_cents": -4000 },
+      { "participant_id": "…b", "paid_cents": 0, "sent_cents": 10000, "received_cents": 0, "share_cents": 8000, "balance_cents": 2000 },
+      { "participant_id": "…c", "paid_cents": 0, "sent_cents": 10000, "received_cents": 0, "share_cents": 8000, "balance_cents": 2000 }
+    ],
+    "suggested_transfers": [
+      { "from": "…a", "to": "…b", "amount_cents": 2000 },
+      { "from": "…a", "to": "…c", "amount_cents": 2000 }
+    ],
+    "is_optimal": true
+  }
+}
+```
+
+## 4. Participants
+
+L'événement et le participant viennent de la session, **jamais de l'URL** : il n'y a aucun identifiant à falsifier.
+
+```text
+POST   /guest/session                 echange du jeton contre un cookie
+DELETE /guest/session
+GET    /guest/event                   infos, programme, activites selon la visibilite
+GET    /guest/me                      PATCH /guest/me (coordonnees, remarques)
+PUT    /guest/rsvp                    presence
+PUT    /guest/date-answers            disponibilites
+GET    /guest/finances                ses cotisations, ses parts, son solde (phase 4)
+GET    /guest/polls                   PUT /guest/polls/{poll}/vote (phase 5)
+GET    /guest/gallery                 POST /guest/gallery (phase 6)
+POST   /join                          demande via un lien de groupe
+```

@@ -1,0 +1,161 @@
+# Modèle de données
+
+> Statut : **validé le 31/12/2026**.
+
+## 1. Conventions
+
+- PostgreSQL 18 ; noms de tables et de colonnes en anglais, `snake_case`.
+- Clés primaires `uuid` (v7) : non devinables en pratique dans les URL, et ordonnées dans le temps.
+  Elles ne remplacent jamais un contrôle d'accès.
+- Montants : `bigint` en centimes, suffixe `_cents`, avec contrainte `CHECK`.
+- Dates : `timestamptz` en UTC ; affichage dans le fuseau de l'événement.
+- Énumérations : `varchar` + `CHECK`, associées à une enum PHP (plus simple à faire évoluer qu'un type `ENUM`).
+- `created_at` et `updated_at` partout, non répétés ci-dessous. Pas de suppression logique : supprimer efface réellement.
+
+### Isolation par clés composites
+
+Toute table d'un événement porte `event_id` et une contrainte `UNIQUE (event_id, id)`. Les références internes
+incluent l'événement :
+
+```sql
+FOREIGN KEY (event_id, paid_by_id) REFERENCES participants (event_id, id)
+```
+
+La base refuse donc qu'une dépense de l'événement A soit payée par un participant de l'événement B.
+
+## 2. Vue d'ensemble
+
+```mermaid
+erDiagram
+    users ||--o{ event_members : "organise"
+    users |o--o{ participants : "compte facultatif"
+    events ||--|{ event_members : ""
+    events ||--o{ participants : ""
+    events ||--o{ join_links : ""
+    participants ||--o{ access_tokens : "liens prives"
+    events ||--o{ budget_lines : ""
+    events ||--o{ expenses : ""
+    participants ||--o{ expenses : "paie"
+    expenses ||--|{ expense_shares : ""
+    participants ||--o{ expense_shares : "doit"
+    participants ||--o{ transfers : "envoie ou recoit"
+    events ||--o{ activities : ""
+    events ||--o{ schedule_items : ""
+    activities |o--o{ schedule_items : "planifiee"
+    events ||--o{ tasks : ""
+    events ||--o{ polls : ""
+    events ||--o{ accommodations : ""
+    events ||--o{ trips : ""
+    events ||--o{ photos : ""
+```
+
+## 3. Socle (phase 2)
+
+**users** : `name`, `email` (unique, en minuscules), `email_verified_at`, `password`, `is_admin`, `locale`.
+
+**events**
+
+| Colonne | Type | Notes |
+|---|---|---|
+| `name`, `description` | varchar, text | |
+| `starts_at`, `ends_at` | timestamptz, null | Null tant que la date n'est pas fixée ; fin ≥ début |
+| `timezone`, `currency` | varchar, char(3) | `Europe/Paris`, `EUR` ; devise figée dès le premier montant |
+| `location` | varchar, null | |
+| `practical_info` | text, null | Visible des participants |
+| `treasurer_id` | FK participant, null | Reçoit les cotisations |
+| `accounts_closed_at` | timestamptz, null | Fige les parts et bloque les écritures |
+| `retention_until` | date, null | Purge automatique |
+
+**event_members** : `event_id`, `user_id`, `role` (`owner`, `co_organizer`), `permissions` (jsonb).
+Unique `(event_id, user_id)` ; index unique partiel garantissant un seul `owner` par événement.
+
+**audit_logs** : `event_id` (null), `user_id` (null), `participant_id` (null), `action`, `subject_type`,
+`subject_id`, `metadata` (jsonb, sans donnée sensible), `ip`. Ajout seul, purge périodique.
+
+S'y ajoutent les tables standard de Laravel (sessions, jobs, cache, réinitialisation de mot de passe).
+
+## 4. Participants (phase 3)
+
+**participants**
+
+| Colonne | Type | Notes |
+|---|---|---|
+| `user_id` | FK, null | Un participant n'a pas forcément de compte |
+| `display_name` | varchar | |
+| `email`, `phone` | varchar, null | Visibles des organisateurs seulement |
+| `status` | varchar | `invited`, `pending`, `confirmed`, `declined` |
+| `responded_at` | timestamptz, null | |
+| `is_honoree` | boolean | Futur marié ; index unique partiel : un par événement |
+| `guest_notes` | text, null | Saisi par le participant (allergies, contraintes...) |
+| `internal_notes` | text, null | **Organisateurs uniquement** |
+| `contribution_due_cents` | bigint, défaut 0 | Cotisation attendue |
+
+- L'organisateur principal reçoit une fiche participant à la création de l'événement.
+- Un participant lié à une écriture financière ne peut pas être supprimé (`RESTRICT`) : il passe en `declined`
+  ou est anonymisé, afin de préserver les comptes.
+
+**access_tokens** : `event_id`, `participant_id`, `token_hash` (SHA-256, unique), `expires_at`, `revoked_at`, `last_used_at`.
+
+**join_links** : `event_id`, `token_hash`, `expires_at`, `revoked_at`, `max_uses`, `uses_count`.
+
+**join_requests** : `event_id`, `join_link_id`, `display_name`, `email`, `status` (`pending`, `approved`, `rejected`).
+
+**date_options** : `event_id`, `starts_on`, `ends_on`.
+**date_answers** : `event_id`, `date_option_id`, `participant_id`, `answer` (`yes`, `no`, `maybe`) ; unique par option et participant.
+
+## 5. Activités et planning (phase 3)
+
+**activities** : `name`, `description`, `category`, `duration_minutes`, `address`, `latitude`, `longitude`,
+`price_per_person_cents`, `price_total_cents`, `min_participants`, `max_participants`, `contact`, `website`,
+`booking_status` (`idea`, `to_book`, `booked`, `cancelled`), `booking_notes`, `position`, `visibility`.
+
+**schedule_items** : `activity_id` (null), `title`, `starts_at`, `ends_at`, `travel_minutes` (trajet avant l'étape),
+`address`, `notes`, `visibility`.
+
+`visibility` vaut `organizers`, `participants` (tous sauf le futur marié, par défaut) ou `everyone`. Un créneau ne peut
+pas être plus visible que son activité.
+
+## 6. Finances (phase 4)
+
+**budget_lines** : `event_id`, `category`, `amount_cents` ; unique `(event_id, category)`. Le budget global est leur somme.
+
+Catégories : `accommodation`, `activities`, `restaurants`, `drinks`, `transport`, `groceries`, `gifts`, `other`.
+
+**expenses** : `label`, `category`, `amount_cents` (> 0), `spent_on`, `paid_by_id`, `split_mode` (`all`, `selected`,
+`custom`), `description`, `receipt_path`, `created_by_user_id`.
+
+**expense_shares** : `event_id`, `expense_id`, `participant_id`, `amount_cents` (≥ 0) ; unique `(expense_id, participant_id)`.
+La somme des parts égale le montant de la dépense : règle garantie par l'Action, en transaction, et par les tests.
+
+**transfers** : `from_participant_id`, `to_participant_id`, `amount_cents` (> 0), `kind` (`contribution`,
+`reimbursement`), `paid_on`, `note`. `CHECK` : émetteur différent du destinataire.
+
+Les soldes, restes à payer et remboursements proposés sont **toujours calculés, jamais stockés**.
+Les règles sont décrites dans [ARCHITECTURE.md § 6](ARCHITECTURE.md#6-règles-financières).
+
+## 7. Collaboration (phase 5)
+
+**tasks** : `title`, `description`, `assignee_id` (membre, null), `due_on`, `status` (`todo`, `in_progress`, `done`),
+`priority` (`low`, `normal`, `high`).
+
+**polls** : `question`, `is_multiple`, `is_anonymous`, `closes_at`, `visibility`.
+**poll_options** : `poll_id`, `label`, `position`. **poll_votes** : `poll_id`, `poll_option_id`, `participant_id` ;
+unique `(poll_option_id, participant_id)`. `is_anonymous` n'est plus modifiable après le premier vote.
+
+**accommodations** : `name`, `address`, `description`, `price_cents`, `check_in_at`, `check_out_at`, `capacity`,
+`owner_contact`, `booking_notes`, `access_info`, `visibility`.
+**rooms** : `accommodation_id`, `name`, `beds`. **room_assignments** : `room_id`, `participant_id`.
+
+**trips** : un véhicule sur un trajet : `label`, `driver_id`, `seats` (hors conducteur), `departure_address`,
+`arrival_address`, coordonnées, `meeting_point`, `departs_at`, `visibility`.
+**trip_passengers** : `trip_id`, `participant_id`. Capacité contrôlée avec verrou, pour éviter la surréservation simultanée.
+
+## 8. Galerie (phase 6)
+
+**photos** : `uploaded_by_participant_id`, `path`, `thumbnail_path`, `mime_type`, `size_bytes`, `width`, `height`.
+
+## 9. Suppression
+
+- **Événement** : cascade sur toutes ses données, puis suppression des fichiers par une tâche asynchrone.
+- **Compte** : refusée tant qu'il est `owner` d'un événement (transférer ou supprimer d'abord) ; ses fiches participant sont détachées.
+- **Journal d'audit** : référence d'événement mise à null, purge selon la durée de conservation.

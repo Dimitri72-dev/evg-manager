@@ -1,0 +1,93 @@
+# Environnement de developpement : docker compose -f docker-compose.dev.yml up -d
+name: evg-manager-dev
+
+x-php: &php
+  image: evg-manager-php:dev
+  build: ./docker/php
+  user: "${APP_UID:-1000}:${APP_GID:-1000}"
+  volumes:
+    - ./backend:/var/www/backend
+
+services:
+  # Execute une fois a chaque demarrage : dependances, cle, migrations.
+  setup:
+    <<: *php
+    command:
+      - sh
+      - -ec
+      - |
+        [ -f .env ] || cp .env.example .env
+        composer install --no-interaction
+        grep -q '^APP_KEY=base64:' .env || php artisan key:generate
+        php artisan migrate --force
+        DB_DATABASE=evg_test php artisan migrate --force
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app:
+    <<: *php
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *php
+    # queue:listen recharge le code a chaque tache.
+    command: php artisan queue:listen --tries=3
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  nginx:
+    image: nginx:1.30-alpine
+    ports:
+      - "127.0.0.1:${API_PORT:-8081}:80"
+    volumes:
+      - ./docker/nginx/dev.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/api/v1/health"]
+      interval: 30s
+      start_period: 20s
+
+  vite:
+    image: node:24-slim
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    working_dir: /srv/frontend
+    environment:
+      HOME: /tmp
+      API_PROXY_TARGET: http://nginx
+    command:
+      - sh
+      - -ec
+      - |
+        [ node_modules/.package-lock.json -nt package-lock.json ] || npm ci
+        exec npm run dev -- --host 0.0.0.0
+    volumes:
+      - ./frontend:/srv/frontend
+    ports:
+      - "127.0.0.1:5173:5173"
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: evg
+      POSTGRES_USER: evg
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-evg-dev}"
+    volumes:
+      # Depuis PostgreSQL 18, le volume se monte sur le repertoire parent.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U evg -d evg"]
+      interval: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+
+volumes:
+  postgres-data:
