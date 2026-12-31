@@ -56,6 +56,16 @@ class Event extends Model
     }
 
     /**
+     * Invitations a co-organiser.
+     *
+     * @return HasMany<MemberInvitation, $this>
+     */
+    public function memberInvitations(): HasMany
+    {
+        return $this->hasMany(MemberInvitation::class);
+    }
+
+    /**
      * Participants, avec ou sans compte.
      *
      * @return HasMany<Participant, $this>
@@ -116,13 +126,21 @@ class Event extends Model
     }
 
     /**
+     * Appartenance d'un utilisateur, ou null s'il n'est pas membre.
+     */
+    public function memberFor(User $user): ?EventMember
+    {
+        $this->loadMissing('members');
+
+        return $this->members->firstWhere('user_id', $user->id);
+    }
+
+    /**
      * Role d'un utilisateur, ou null s'il n'est pas membre.
      */
     public function roleOf(User $user): ?EventRole
     {
-        $this->loadMissing('members');
-
-        return $this->members->firstWhere('user_id', $user->id)?->role;
+        return $this->memberFor($user)?->role;
     }
 
     /**

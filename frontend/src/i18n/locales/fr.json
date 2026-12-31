@@ -486,5 +486,55 @@
       "applyHint": "Hors futur marié. Vous pouvez ensuite ajuster chaque montant.",
       "of": "Cotisation de {name}, en euros"
     }
+  },
+  "member": {
+    "title": "Organisateurs",
+    "intro": "Partagez la préparation avec d'autres personnes.",
+    "link": "Gérer les organisateurs",
+    "back": "Retour à l'événement",
+    "owner": "Organisateur principal, tous les droits",
+    "viewOnly": "Consultation seule",
+    "edit": "Modifier ses droits",
+    "editFor": "Modifier les droits de {name}",
+    "permissions": {
+      "legend": "Peut modifier",
+      "hint": "Un co-organisateur peut toujours tout consulter, surprises et comptes compris.",
+      "details": "Les informations de l'événement",
+      "participants": "Les participants et leurs invitations",
+      "program": "Les activités et le planning",
+      "finances": "Le budget et les comptes"
+    },
+    "remove": {
+      "start": "Retirer {name}…",
+      "confirm": "Retirer {name}"
+    },
+    "invite": {
+      "title": "Inviter un co-organisateur",
+      "email": "Son adresse email",
+      "emailHint": "Cette personne devra se connecter avec cette adresse.",
+      "submit": "Envoyer l'invitation",
+      "done": "Invitation enregistrée pour {email}."
+    },
+    "pending": {
+      "title": "Invitations en attente",
+      "sending": "Envoi en cours…",
+      "sent": "Email envoyé",
+      "failed": "Échec de l'envoi : vérifiez l'adresse",
+      "expires": "valable jusqu'au {date}",
+      "cancel": "Annuler",
+      "cancelFor": "Annuler l'invitation de {email}"
+    },
+    "received": {
+      "title": "On vous attend !",
+      "line": "{owner} vous propose de co-organiser « {event} ».",
+      "accept": "Accepter",
+      "acceptFor": "Accepter de co-organiser {event}",
+      "decline": "Refuser",
+      "declineFor": "Refuser de co-organiser {event}"
+    },
+    "leave": {
+      "start": "Quitter l'organisation…",
+      "confirm": "Quitter définitivement"
+    }
   }
 }

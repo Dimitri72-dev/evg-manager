@@ -29,6 +29,10 @@ enum AuditAction: string
     case LoginSucceeded = 'auth.login_succeeded';
     case LoginFailed = 'auth.login_failed';
     case LoggedOut = 'auth.logged_out';
+    case MemberInvited = 'member.invited';
+    case MemberJoined = 'member.joined';
+    case MemberRemoved = 'member.removed';
+    case MemberUpdated = 'member.updated';
     case ParticipantDeleted = 'participant.deleted';
     case PasswordChanged = 'auth.password_changed';
     case ScheduleItemDeleted = 'schedule_item.deleted';

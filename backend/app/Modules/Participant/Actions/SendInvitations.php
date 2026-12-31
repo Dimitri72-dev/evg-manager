@@ -9,9 +9,7 @@ use App\Modules\Participant\Enums\InvitationStatus;
 use App\Modules\Participant\Jobs\SendInvitation;
 use App\Modules\Participant\Models\Participant;
 use App\Modules\User\Models\User;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Str;
+use App\Shared\Mail\InvitationQuota;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
@@ -20,7 +18,7 @@ use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
  */
 final readonly class SendInvitations
 {
-    private const DAY = 86400;
+    public function __construct(private InvitationQuota $quota) {}
 
     /**
      * Verifie toute la demande avant le premier envoi.
@@ -39,33 +37,11 @@ final readonly class SendInvitations
             || ! $participants->every(fn (Participant $participant): bool => $participant->canBeInvitedByEmail())) {
             throw ValidationException::withMessages(['participant_ids' => __('participant.cannot_invite')]);
         }
-        $this->consumeLimits($participants, $author);
+        $this->quota->consume($author->id, array_values($participants->map(fn (Participant $participant): string => (string) $participant->email)->all()));
 
         foreach ($participants as $participant) {
             $participant->update(['invitation_status' => InvitationStatus::Sending]);
             SendInvitation::dispatch($participant, $author);
         }
-    }
-
-    /**
-     * Limite les envois par organisateur et par destinataire, pour que l'application ne serve pas a du spam.
-     *
-     * @param  Collection<int, Participant>  $participants
-     */
-    private function consumeLimits(Collection $participants, User $author): void
-    {
-        $authorKey = 'invitations:user:'.$author->id;
-        $recipients = $participants
-            ->countBy(fn (Participant $participant): string => 'invitations:email:'.hash('sha256', Str::lower((string) $participant->email)));
-
-        $exceeded = RateLimiter::attempts($authorKey) + $participants->count() > config()->integer('evg.invitations_per_day')
-            || $recipients->contains(fn (int $count, string $key): bool => RateLimiter::attempts($key) + $count > config()->integer('evg.invitations_per_recipient_per_day'));
-
-        if ($exceeded) {
-            throw new TooManyRequestsHttpException(message: __('participant.too_many_invitations'));
-        }
-
-        RateLimiter::increment($authorKey, self::DAY, $participants->count());
-        $recipients->each(fn (int $count, string $key) => RateLimiter::increment($key, self::DAY, $count));
     }
 }

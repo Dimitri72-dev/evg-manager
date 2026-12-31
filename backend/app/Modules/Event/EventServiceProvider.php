@@ -7,6 +7,7 @@ namespace App\Modules\Event;
 use App\Modules\Event\Enums\EventRole;
 use App\Modules\Event\Models\Event;
 use App\Modules\Event\Models\EventMember;
+use App\Modules\Event\Models\MemberInvitation;
 use App\Modules\User\Events\AccountDeletionRequested;
 use App\Modules\User\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -38,6 +39,7 @@ class EventServiceProvider extends ServiceProvider
 
         User::deleting(function (User $user): void {
             EventMember::where('user_id', $user->id)->where('role', '!=', EventRole::Owner)->delete();
+            MemberInvitation::where('email', $user->email)->delete();
         });
     }
 
