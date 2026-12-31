@@ -25,10 +25,11 @@ final readonly class AuditLogger
      *
      * @param  array<string, mixed>|null  $metadata
      */
-    public function record(AuditAction $action, ?User $user = null, ?Model $subject = null, ?array $metadata = null): void
+    public function record(AuditAction $action, ?User $user = null, ?Model $subject = null, ?array $metadata = null, ?string $eventId = null): void
     {
         AuditLog::create([
             'user_id' => $user?->id,
+            'event_id' => $eventId,
             'action' => $action,
             'subject_type' => $subject === null ? null : class_basename($subject),
             'subject_id' => $subject?->getKey(),

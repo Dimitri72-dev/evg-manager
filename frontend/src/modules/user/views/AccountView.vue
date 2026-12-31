@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import AppButton from '@/components/AppButton.vue'
 import FormMessage from '@/components/FormMessage.vue'
 import { useForm } from '@/composables/useForm'
-import AuthLayout from '@/layouts/AuthLayout.vue'
+import AppLayout from '@/layouts/AppLayout.vue'
 import { useSessionStore } from '@/stores/session'
 import { userApi } from '../api'
 import DeleteAccountForm from '../components/DeleteAccountForm.vue'
@@ -26,13 +26,11 @@ async function logout(): Promise<void> {
 </script>
 
 <template>
-  <AuthLayout :title="t('user.account.title')">
-    <AppButton variant="secondary" :pending="pending" @click="logout">{{ t('user.account.logout') }}</AppButton>
+  <AppLayout :title="t('user.account.title')">
+    <AppButton variant="secondary" class="bg-white!" :pending="pending" @click="logout">{{ t('user.account.logout') }}</AppButton>
     <FormMessage kind="error" :message="failure" />
-    <ProfileForm />
-    <hr class="border-slate-200" />
-    <PasswordForm />
-    <hr class="border-slate-200" />
-    <DeleteAccountForm />
-  </AuthLayout>
+    <ProfileForm class="rounded-3xl bg-white p-5 shadow-sm sm:p-8" />
+    <PasswordForm class="rounded-3xl bg-white p-5 shadow-sm sm:p-8" />
+    <DeleteAccountForm class="rounded-3xl bg-white p-5 shadow-sm sm:p-8" />
+  </AppLayout>
 </template>

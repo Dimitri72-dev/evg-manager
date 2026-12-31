@@ -35,6 +35,7 @@ services:
     <<: *php
     # queue:listen recharge le code a chaque tache.
     command: php artisan queue:listen --tries=3
+    restart: on-failure
     depends_on:
       setup:
         condition: service_completed_successfully

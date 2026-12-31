@@ -153,7 +153,9 @@ validation et ne montre jamais la liste des participants.
 
 ### 5.2 Isolation des événements
 
-1. **Middleware** : l'utilisateur doit être membre de `{event}`, sinon réponse 404 (l'existence n'est pas révélée).
+1. **Chargement par l'appartenance** : `{event}` n'est résolu que parmi les événements de l'utilisateur connecté
+   (`EventServiceProvider`). Pour un non-membre, la réponse 404 est identique à celle d'un événement inexistant, même si une
+   route oublie son contrôle d'accès.
 2. **Liaisons imbriquées** (`scopeBindings`) : `/events/A/expenses/<dépense de B>` renvoie 404.
 3. **Policies** : rôle et permission vérifiés pour chaque action.
 4. **Base de données** : clés étrangères composites `(event_id, x_id)` interdisant tout lien entre deux événements.

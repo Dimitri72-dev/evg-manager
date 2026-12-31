@@ -63,22 +63,23 @@ l'administration, `locale` avec une seconde langue.
 | `timezone`, `currency` | varchar, char(3) | `Europe/Paris`, `EUR` ; devise figée dès le premier montant |
 | `location` | varchar, null | |
 | `practical_info` | text, null | Visible des participants |
-| `treasurer_id` | FK participant, null | Reçoit les cotisations |
-| `accounts_closed_at` | timestamptz, null | Fige les parts et bloque les écritures |
-| `retention_until` | date, null | Purge automatique |
+| `treasurer_id` | FK participant, null | Reçoit les cotisations (phase 4) |
+| `accounts_closed_at` | timestamptz, null | Fige les parts et bloque les écritures (phase 4) |
+| `retention_until` | date, null | Purge automatique (phase 6) |
 
-**event_members** : `event_id`, `user_id`, `role` (`owner`, `co_organizer`), `permissions` (jsonb).
+**event_members** : `event_id`, `user_id`, `role` (`owner`, `co_organizer`), `permissions` (jsonb, phase 5).
 Unique `(event_id, user_id)` ; index unique partiel garantissant un seul `owner` par événement.
 
-**audit_logs** : `user_id` (null), `action`, `subject_type`,
+**audit_logs** : `user_id` (null), `event_id` (null), `action`, `subject_type`,
 `subject_id`, `metadata` (jsonb, sans donnée sensible), `ip`. Ajout seul, purge
-quotidienne après `AUDIT_RETENTION_DAYS` (365 jours). `event_id` et `participant_id` seront ajoutés avec leurs tables.
+quotidienne après `AUDIT_RETENTION_DAYS` (365 jours). `participant_id` sera ajouté avec
+les liens privés.
 
 S'y ajoutent les tables standard de Laravel (sessions, jobs, cache, réinitialisation de mot de passe).
 
 ## 4. Participants (phase 3)
 
-**participants**
+**participants** (créée dès la phase 2 avec `user_id`, `display_name`, `status` et `is_honoree`)
 
 | Colonne | Type | Notes |
 |---|---|---|

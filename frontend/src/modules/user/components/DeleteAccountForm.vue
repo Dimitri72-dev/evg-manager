@@ -44,7 +44,7 @@ async function remove(): Promise<void> {
         :error="errors.password"
       />
       <AppButton type="submit" variant="danger" :pending="pending">{{ t('user.account.deleteConfirm') }}</AppButton>
-      <AppButton variant="secondary" @click="confirming = false">{{ t('user.account.cancel') }}</AppButton>
+      <AppButton variant="secondary" @click="confirming = false">{{ t('common.cancel') }}</AppButton>
     </form>
   </section>
 </template>

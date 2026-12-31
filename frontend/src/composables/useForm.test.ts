@@ -25,6 +25,7 @@ describe('useForm', () => {
 
   it.each([
     [0, 'Le serveur ne répond pas. Vérifiez votre connexion.'],
+    [409, 'Patientez'],
     [429, 'Patientez'],
     [500, 'Une erreur est survenue. Réessayez.'],
   ])('affiche un message adapte au code %i', async (status, expected) => {

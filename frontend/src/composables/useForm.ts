@@ -35,7 +35,8 @@ export function useForm() {
       } else if (error.status === 0) {
         failure.value = t('common.offline')
       } else {
-        failure.value = error.status === 429 ? error.message : t('common.error')
+        // 409 et 429 portent un message redige pour l'utilisateur.
+        failure.value = [409, 429].includes(error.status) ? error.message : t('common.error')
       }
       return false
     } finally {

@@ -5,7 +5,9 @@ declare(strict_types=1);
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -22,4 +24,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         // L'application n'expose qu'une API : toutes les erreurs sont en JSON.
         $exceptions->shouldRenderJsonWhen(fn (Request $request): bool => true);
+        // Reponse unique : le message par defaut distingue une route, un modele et un acces refuse.
+        $exceptions->render(fn (NotFoundHttpException $exception): JsonResponse => new JsonResponse(
+            ['message' => __('Not Found')],
+            404,
+        ));
     })->create();

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -32,6 +33,11 @@ class AppServiceProvider extends ServiceProvider
         DB::prohibitDestructiveCommands($this->app->isProduction());
 
         Date::use(CarbonImmutable::class);
+
+        // Modules/X/Models/Y est protege par Modules/X/Policies/YPolicy.
+        Gate::guessPolicyNamesUsing(
+            fn (string $model): string => str_replace('\\Models\\', '\\Policies\\', $model).'Policy',
+        );
 
         // Longueur plutot que regles de composition, conformement aux recommandations du NIST.
         Password::defaults(fn (): Password => Password::min(12)->max(72));

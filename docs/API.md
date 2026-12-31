@@ -7,7 +7,9 @@
 ## 1. Conventions
 
 - Préfixe `/api/v1`, JSON uniquement, clés en `snake_case`.
-- Montants en centimes entiers (`amount_cents`), dates ISO 8601 en UTC.
+- Montants en centimes entiers (`amount_cents`).
+- Dates **renvoyées** en UTC (`2027-06-12T07:00:00Z`), mais **reçues** à l'heure locale de l'événement (`2027-06-12T09:00`),
+  comme l'organisateur les saisit : le serveur seul fait la conversion.
 - Ressource unique ou liste sous `data` ; pagination Laravel (`links`, `meta`).
 - Liste : `?page=2&per_page=25&sort=-spent_on&filter[category]=drinks`. Tris et filtres sur liste blanche, `per_page` ≤ 100.
 - Les ressources exposent `can` (`{"update": true}`) pour piloter l'interface.
@@ -92,6 +94,16 @@ Exemple, `GET /events/{event}/settlement` :
   }
 }
 ```
+
+Événement, `POST /events` et `PATCH /events/{event}` :
+
+```json
+{ "name": "EVG de Bob", "location": "Annecy", "timezone": "Europe/Paris", "starts_at": "2027-06-12T09:00", "ends_at": "2027-06-13T18:00", "description": null, "practical_info": null }
+```
+
+`PATCH` ne modifie que les champs envoyés ; `starts_at` et `ends_at` vont toujours ensemble, et accompagnent tout changement de
+`timezone`. La réponse ajoute `id`, `currency`, `role` et `can`. `DELETE /events/{event}` demande `{"name": "<nom exact>"}`.
+Supprimer son compte renvoie 409 tant que l'on est organisateur principal d'un événement.
 
 ## 4. Participants
 
