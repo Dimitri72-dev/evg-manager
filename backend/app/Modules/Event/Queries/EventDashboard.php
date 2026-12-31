@@ -26,7 +26,7 @@ final readonly class EventDashboard
     /**
      * Rassemble les indicateurs.
      *
-     * @return array{countdown: array{state: string, days: int|null}, participants: array<string, int>, finances: array<string, int>, tasks: array<string, mixed>, checklist: list<array{key: string, done: bool}>}
+     * @return array{countdown: array{state: string, days: int|null}, participants: array<string, int>, join_requests: int, finances: array<string, int>, tasks: array<string, mixed>, checklist: list<array{key: string, done: bool}>}
      */
     public function handle(Event $event, CarbonImmutable $now): array
     {
@@ -37,6 +37,7 @@ final readonly class EventDashboard
         return [
             'countdown' => $this->countdown($event, $now),
             'participants' => $participants,
+            'join_requests' => $event->joinRequests()->count(),
             'finances' => [
                 'planned_cents' => $budget['planned_cents'],
                 'spent_cents' => $budget['spent_cents'],

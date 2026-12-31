@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import type { Dashboard } from '../api'
 
-defineProps<{ eventId: string; participants: Dashboard['participants'] }>()
+defineProps<{ eventId: string; participants: Dashboard['participants']; joinRequests: number }>()
 
 const { t } = useI18n()
 const statuses = ['confirmed', 'pending', 'invited', 'declined'] as const
@@ -14,6 +14,7 @@ const statuses = ['confirmed', 'pending', 'invited', 'declined'] as const
       <h2 class="text-xl font-bold">{{ t('dashboard.participants.title') }}</h2>
       <p class="text-slate-600">{{ t('dashboard.participants.total', participants.total) }}</p>
     </header>
+    <p v-if="joinRequests" class="font-bold text-amber-900">{{ t('join.pending', joinRequests) }}</p>
     <dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">
       <div v-for="status in statuses" :key="status" class="flex flex-col-reverse rounded-2xl bg-violet-50 p-3">
         <dt class="text-slate-700">{{ t(`dashboard.participants.${status}`) }}</dt>

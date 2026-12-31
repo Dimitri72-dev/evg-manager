@@ -784,5 +784,31 @@
       "saved": "C'est noté.",
       "failed": "Les dates n'ont pas pu être chargées."
     }
+  },
+  "join": {
+    "title": "Lien de groupe",
+    "intro": "Un seul lien à partager dans votre conversation de groupe. Chaque personne demande à participer, et vous validez.",
+    "warning": "Le lien montre le nom de l'événement : ne le publiez pas là où le futur marié peut le voir.",
+    "create": "Créer un lien de groupe",
+    "none": "Aucun lien de groupe actif.",
+    "uses": "Aucune demande reçue | {count} demande reçue | {count} demandes reçues",
+    "requests": {
+      "title": "Demandes à valider",
+      "existing": "Même adresse que {name}, déjà dans la liste : son lien privé lui sera envoyé.",
+      "askedOn": "Demande du {date}",
+      "approve": "Accepter {name}",
+      "reject": "Refuser {name}",
+      "approved": "{name} va recevoir son lien privé par email."
+    },
+    "pending": "{count} demande à valider | {count} demandes à valider",
+    "page": {
+      "title": "Rejoindre {name}",
+      "intro": "Indique ton prénom et ton adresse email. Un organisateur validera ta demande, puis tu recevras ton lien personnel.",
+      "name": "Ton prénom ou surnom",
+      "email": "Ton adresse email",
+      "submit": "Demander à participer",
+      "sentTitle": "Demande envoyée !",
+      "sent": "Dès qu'un organisateur l'aura acceptée, tu recevras ton lien personnel par email. Pense à regarder dans les indésirables."
+    }
   }
 }

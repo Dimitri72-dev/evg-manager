@@ -105,9 +105,10 @@ S'y ajoutent les tables standard de Laravel (sessions, jobs, cache, réinitialis
 
 **access_tokens** : `event_id`, `participant_id`, `token_hash` (SHA-256, unique), `expires_at`, `revoked_at`, `last_used_at`.
 
-**join_links** : `event_id`, `token_hash`, `expires_at`, `revoked_at`, `max_uses`, `uses_count`.
+**join_links** : `event_id`, `token_hash`, `expires_at`, `revoked_at`, `uses_count` (100 demandes au plus par lien).
 
-**join_requests** : `event_id`, `join_link_id`, `display_name`, `email`, `status` (`pending`, `approved`, `rejected`).
+**join_requests** : `event_id`, `display_name`, `email` (minuscules, unique par événement). Seules les demandes en attente sont
+conservées : effacées une fois traitées, ou après 90 jours.
 
 **date_options** : `event_id`, `starts_on`, `ends_on`.
 **date_answers** : `event_id`, `date_option_id`, `participant_id`, `answer` (`yes`, `no`, `maybe`) ; unique par option et participant.

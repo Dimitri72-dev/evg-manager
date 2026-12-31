@@ -11,6 +11,8 @@ use App\Modules\Event\Enums\EventRole;
 use App\Modules\Finance\Models\BudgetLine;
 use App\Modules\Finance\Models\Expense;
 use App\Modules\Finance\Models\Transfer;
+use App\Modules\Participant\Models\JoinLink;
+use App\Modules\Participant\Models\JoinRequest;
 use App\Modules\Participant\Models\Participant;
 use App\Modules\Planning\Models\ScheduleItem;
 use App\Modules\Poll\Models\Poll;
@@ -148,6 +150,26 @@ class Event extends Model
     public function dateOptions(): HasMany
     {
         return $this->hasMany(DateOption::class);
+    }
+
+    /**
+     * Liens de groupe.
+     *
+     * @return HasMany<JoinLink, $this>
+     */
+    public function joinLinks(): HasMany
+    {
+        return $this->hasMany(JoinLink::class);
+    }
+
+    /**
+     * Demandes de participation en attente.
+     *
+     * @return HasMany<JoinRequest, $this>
+     */
+    public function joinRequests(): HasMany
+    {
+        return $this->hasMany(JoinRequest::class);
     }
 
     /**
