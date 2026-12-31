@@ -159,7 +159,9 @@ sondage anonyme, les totaux sont figés dans les colonnes `final_*` et ses votes
 
 **accommodations** : `name`, `address`, `description`, `price_cents`, `check_in_at`, `check_out_at`, `capacity`,
 `owner_contact`, `booking_notes`, `access_info`, `visibility`.
-**rooms** : `accommodation_id`, `name`, `beds`. **room_assignments** : `room_id`, `participant_id`.
+**rooms** : `accommodation_id`, `name`, `beds`. **room_assignments** : `accommodation_id`, `room_id`, `participant_id` ;
+unique `(accommodation_id, participant_id)`. Couchages contrôlés sous le verrou du logement. `access_info` n'est servie qu'aux
+participants confirmés ; prix, propriétaire et réservation, qu'aux organisateurs.
 
 **trips** : un véhicule sur un trajet : `label`, `driver_id`, `seats` (hors conducteur), `departure_address`,
 `arrival_address`, coordonnées, `meeting_point`, `departs_at`, `visibility`.

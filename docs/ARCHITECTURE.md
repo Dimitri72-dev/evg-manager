@@ -178,7 +178,7 @@ une route ajoutée sans protection casse donc l'intégration continue.
 |---|---|---|
 | `admin` | Plateforme | Comptes et administration ; **pas** d'accès au contenu des événements. |
 | `owner` | Événement | Organisateur principal, unique : tous les droits, dont la suppression. |
-| `co_organizer` | Événement | Consultation de tout l'événement ; modification selon ses permissions : `details`, `participants`, `program`, `finances`. |
+| `co_organizer` | Événement | Consultation de tout l'événement ; modification selon ses permissions : `details`, `participants`, `program`, `logistics`, `finances`. |
 | Participant | Événement | Lecture des contenus publiés, réponses, ses propres finances. |
 
 Les tâches sont ouvertes à tous les organisateurs, et invisibles des participants.

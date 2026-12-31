@@ -17,6 +17,7 @@ export interface EvgEvent {
     update: boolean
     manage_participants: boolean
     manage_program: boolean
+    manage_logistics: boolean
     manage_finances: boolean
     manage_members: boolean
     delete: boolean
@@ -54,7 +55,7 @@ export interface Dashboard {
 }
 
 /** Droits de modification d'un co-organisateur, dans l'ordre d'affichage. */
-export const PERMISSIONS = ['details', 'participants', 'program', 'finances'] as const
+export const PERMISSIONS = ['details', 'participants', 'program', 'logistics', 'finances'] as const
 export type Permission = (typeof PERMISSIONS)[number]
 
 /** Organisateur d'un evenement. */

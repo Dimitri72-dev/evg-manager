@@ -12,6 +12,7 @@ enum AuditAction: string
     case AccessLinkCreated = 'access_link.created';
     case AccessLinkRevoked = 'access_link.revoked';
     case AccountCreated = 'account.created';
+    case AccommodationDeleted = 'accommodation.deleted';
     case AccountDeleted = 'account.deleted';
     case AccountDisabled = 'account.disabled';
     case AccountEnabled = 'account.enabled';

@@ -50,6 +50,12 @@ const event = computed(() => data.value?.event)
         />
         <LinksCard
           :event-id="event.id"
+          :title="t('accommodation.title')"
+          :intro="t('accommodation.intro')"
+          :links="[{ name: 'accommodations', label: t('accommodation.link') }]"
+        />
+        <LinksCard
+          :event-id="event.id"
           :title="t('poll.title')"
           :intro="t('poll.intro')"
           :links="[{ name: 'polls', label: t('poll.link') }]"

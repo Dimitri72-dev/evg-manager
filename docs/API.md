@@ -82,7 +82,9 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 5 | `/members` | `GET`, `POST`, `PATCH`, `DELETE` |
 | 5 | `/tasks` | `GET` (tâches triées avec leur urgence, et responsables possibles), `POST`, `PUT /{id}` (tâche complète), `PATCH /{id}/status`, `DELETE /{id}` ; ouvert à tous les organisateurs |
 | 5 | `/polls` | `GET` (totaux ; votants si le vote est nominatif), `POST`, `PUT /{id}` (409 dès le premier vote), `PUT /{id}/deadline` `{closes_at}`, `POST /{id}/close`, `DELETE /{id}` ; `PUT /{id}/vote` `{option_ids}`, ouvert à tous les organisateurs |
-| 5 | `/accommodation`, `/transport` | CRUD, affectation des chambres et des passagers |
+| 5 | `/accommodations` | `GET` (logements, chambres, participants à loger), `POST`, `PUT /{id}`, `DELETE /{id}` |
+| 5 | `/accommodations/{id}/rooms` | `POST`, `PUT /{room}` `{name, beds, participant_ids}` (chambre complète), `DELETE /{room}` ; 422 si les couchages sont dépassés |
+| 5 | `/transport` | CRUD, affectation des passagers |
 | 6 | `/gallery` | `GET`, `POST`, `GET /{id}/download`, `DELETE /{id}` |
 | 6 | `/export` | `GET` : export complet des données |
 
@@ -149,6 +151,7 @@ PUT    /guest/rsvp                    {status: confirmed|pending|declined}
 PATCH  /guest/me                      {email, phone, guest_notes}
 PUT    /guest/date-answers            disponibilites
 GET    /guest/finances                sa cotisation, ses parts, son solde ; qui rembourser, une fois les comptes clos
+GET    /guest/accommodations          logements visibles et sa chambre ; acces seulement s'il a confirme
 GET    /guest/polls                   sondages qui lui sont destines ; totaux apres son vote, jamais les votants
 PUT    /guest/polls/{poll}/vote       {option_ids} : remplace son vote, liste vide pour le retirer
 GET    /guest/gallery                 POST /guest/gallery (phase 6)

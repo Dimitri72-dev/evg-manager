@@ -18,6 +18,9 @@ enum EventPermission: string
     /** Activites, planning et sondages. */
     case Program = 'program';
 
+    /** Hebergement. */
+    case Logistics = 'logistics';
+
     /** Budget, cotisations, depenses et comptes. */
     case Finances = 'finances';
 }

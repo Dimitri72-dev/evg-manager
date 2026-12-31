@@ -22,7 +22,7 @@ it('cree un evenement dont l\'auteur est organisateur et participant', function 
     $response = $this->postJson('/api/v1/events', ['name' => 'EVG de Bob'])
         ->assertCreated()
         ->assertJsonPath('data.role', 'owner')
-        ->assertJsonPath('data.can', ['update' => true, 'manage_participants' => true, 'manage_program' => true, 'manage_finances' => true, 'manage_members' => true, 'delete' => true])
+        ->assertJsonPath('data.can', ['update' => true, 'manage_participants' => true, 'manage_program' => true, 'manage_logistics' => true, 'manage_finances' => true, 'manage_members' => true, 'delete' => true])
         ->assertJsonPath('data.currency', 'EUR')
         ->assertJsonPath('data.starts_at', null);
 
@@ -86,7 +86,7 @@ it('modifie seulement les champs envoyes', function (): void {
 it('limite un co-organisateur a la consultation', function (): void {
     $event = Event::factory()->withMember($this->user, EventRole::CoOrganizer)->create();
 
-    $this->getJson("/api/v1/events/$event->id")->assertOk()->assertJsonPath('data.can', ['update' => false, 'manage_participants' => false, 'manage_program' => false, 'manage_finances' => false, 'manage_members' => false, 'delete' => false]);
+    $this->getJson("/api/v1/events/$event->id")->assertOk()->assertJsonPath('data.can', ['update' => false, 'manage_participants' => false, 'manage_program' => false, 'manage_logistics' => false, 'manage_finances' => false, 'manage_members' => false, 'delete' => false]);
     $this->patchJson("/api/v1/events/$event->id", ['name' => 'Pirate'])->assertForbidden();
     $this->deleteJson("/api/v1/events/$event->id", ['name' => $event->name])->assertForbidden();
 });
