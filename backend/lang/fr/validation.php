@@ -31,6 +31,7 @@ return [
         'numeric' => 'Cette valeur doit être au moins :min.',
         'string' => 'Ce texte doit contenir au moins :min caractères.',
     ],
+    'present' => 'Ce champ doit être envoyé.',
     'present_with' => 'Ce champ doit être envoyé.',
     'required' => 'Ce champ est obligatoire.',
     'required_with' => 'Ce champ est obligatoire.',

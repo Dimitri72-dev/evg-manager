@@ -71,6 +71,35 @@ export interface Accounts {
   transfers: (Payment & { id: string; kind: 'contribution' | 'reimbursement'; paid_on: string; note: string | null })[]
 }
 
+/** Budget compare aux depenses, en centimes. */
+export interface Budget {
+  planned_cents: number
+  spent_cents: number
+  payers: number
+  per_person_cents: number | null
+  categories: { category: ExpenseCategory; planned_cents: number; spent_cents: number }[]
+}
+
+/** Cotisation d'un participant, en centimes. */
+export interface Contributor {
+  id: string
+  display_name: string
+  status: ParticipantStatus
+  is_honoree: boolean
+  is_treasurer: boolean
+  due_cents: number
+  paid_cents: number
+  remaining_cents: number
+}
+
+/** Cotisations attendues et versees. */
+export interface Contributions {
+  closed_at: string | null
+  due_cents: number
+  paid_cents: number
+  participants: Contributor[]
+}
+
 const path = (eventId: string, rest: string): string => `/events/${encodeURIComponent(eventId)}/${rest}`
 const expense = (eventId: string, id: string): string => path(eventId, `expenses/${encodeURIComponent(id)}`)
 
@@ -83,6 +112,14 @@ export const financeApi = {
   removeExpense: (eventId: string, id: string) => http.delete<void>(expense(eventId, id)),
   accounts: (eventId: string) =>
     http.get<{ data: Accounts }>(path(eventId, 'settlement')).then(({ data }) => data),
+  budget: (eventId: string) => http.get<{ data: Budget }>(path(eventId, 'budget')).then(({ data }) => data),
+  saveBudget: (eventId: string, lines: { category: ExpenseCategory; amount_cents: number }[]) =>
+    http.put<void>(path(eventId, 'budget'), { lines }),
+  contributions: (eventId: string) =>
+    http.get<{ data: Contributions }>(path(eventId, 'contributions')).then(({ data }) => data),
+  saveDues: (eventId: string, dues: Share[]) => http.put<void>(path(eventId, 'contributions'), { dues }),
+  recordContribution: (eventId: string, share: Share, paidOn: string) =>
+    http.post<void>(path(eventId, 'contributions'), { ...share, paid_on: paidOn }),
   recordTransfer: (eventId: string, payment: Payment, paidOn: string) =>
     http.post<void>(path(eventId, 'transfers'), { ...payment, paid_on: paidOn }),
   removeTransfer: (eventId: string, id: string) =>

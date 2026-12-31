@@ -104,13 +104,13 @@ async function change(action: () => Promise<void>): Promise<void> {
               class="flex flex-wrap items-center justify-between gap-3 py-3"
             >
               <span class="min-w-0 break-words">
-                {{ t('accounts.transfers.line', describe(transfer)) }}
+                {{ t(`accounts.transfers.${transfer.kind === 'contribution' ? 'contribution' : 'line'}`, describe(transfer)) }}
                 <span class="block text-sm text-slate-600">
                   {{ t('accounts.transfers.date', { date: formatCalendarDay(transfer.paid_on) }) }}
                 </span>
               </span>
               <AppButton
-                v-if="canManage"
+                v-if="canManage && !(accounts.closed_at && transfer.kind === 'contribution')"
                 variant="secondary"
                 :pending="pending"
                 :aria-label="t('accounts.transfers.removeLabel', describe(transfer))"

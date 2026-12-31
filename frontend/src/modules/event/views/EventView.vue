@@ -8,6 +8,7 @@ import { eventApi } from '../api'
 import EventChecklist from '../components/EventChecklist.vue'
 import EventCountdown from '../components/EventCountdown.vue'
 import EventFacts from '../components/EventFacts.vue'
+import FinanceFacts from '../components/FinanceFacts.vue'
 import LinksCard from '../components/LinksCard.vue'
 import ParticipantSummary from '../components/ParticipantSummary.vue'
 
@@ -42,10 +43,14 @@ const event = computed(() => data.value?.event)
           :title="t('finance.title')"
           :intro="t('finance.intro')"
           :links="[
+            { name: 'budget', label: t('finance.budget') },
+            { name: 'contributions', label: t('finance.contributions') },
             { name: 'expenses', label: t('finance.expenses') },
             { name: 'accounts', label: t('finance.accounts') },
           ]"
-        />
+        >
+          <FinanceFacts :finances="data.dashboard.finances" :currency="event.currency" />
+        </LinksCard>
         <EventChecklist :checklist="data.dashboard.checklist" />
         <section v-if="event.description" class="grid gap-2 rounded-3xl bg-white p-5 shadow-sm">
           <h2 class="text-xl font-bold">{{ t('event.description') }}</h2>

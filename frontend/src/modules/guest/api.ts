@@ -44,6 +44,8 @@ export interface GuestFinances {
   sent_cents: number
   received_cents: number
   balance_cents: number
+  /** Le tresorier n'est nomme que s'il reste quelque chose a lui verser. */
+  contribution: { due_cents: number; paid_cents: number; remaining_cents: number; treasurer: string | null }
   expenses: { label: string; spent_on: string; share_cents: number }[]
   /** Vide jusqu'a la cloture des comptes. */
   payments: { direction: 'send' | 'receive'; name: string; amount_cents: number }[]

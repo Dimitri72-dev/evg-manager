@@ -66,10 +66,10 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 3 | `/date-options` | CRUD, avec le résumé des réponses |
 | 3 | `/activities` | `GET`, `POST`, `PUT /{id}` (fiche complète), `DELETE /{id}` (409 si au planning), `PUT /order` `{ids}` |
 | 3 | `/planning` | `GET`, `POST`, `PUT /{id}` (étape complète), `DELETE /{id}` ; exports `ics` et `pdf` prévus en 0.2 |
-| 4 | `/budget` | `GET` (prévu, dépensé, reste), `PUT` |
-| 4 | `/contributions` | `GET` (attendu, versé, reste), `PUT` (montants attendus) |
+| 4 | `/budget` | `GET` (prévu et dépensé par catégorie, montant par personne), `PUT` `{lines: [{category, amount_cents}]}` : remplace tout |
+| 4 | `/contributions` | `GET` (attendu, versé, reste), `PUT` `{dues: [{participant_id, amount_cents}]}`, `POST` `{participant_id, amount_cents, paid_on}` : versement au trésorier ; 409 si les comptes sont clos |
 | 4 | `/expenses` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` ; 409 si les comptes sont clos. Justificatifs prévus après le MVP |
-| 4 | `/transfers` | `POST` (remboursement déjà effectué), `DELETE /{id}` ; permis après la clôture |
+| 4 | `/transfers` | `POST` (remboursement déjà effectué), `DELETE /{id}` ; permis après la clôture, sauf pour une cotisation |
 | 4 | `/settlement` | `GET` : soldes, remboursements proposés et déclarés, trésorier, date de clôture |
 | 4 | `/accounts/treasurer` | `PUT` `{participant_id}` |
 | 4 | `/accounts/close`, `/accounts/reopen` | `POST` |
@@ -84,14 +84,18 @@ Exemple, `GET /events/{event}/settlement` :
 ```json
 {
   "data": {
-    "balances": [
-      { "participant_id": "…a", "paid_cents": 24000, "sent_cents": 0, "received_cents": 20000, "share_cents": 8000, "balance_cents": -4000 },
-      { "participant_id": "…b", "paid_cents": 0, "sent_cents": 10000, "received_cents": 0, "share_cents": 8000, "balance_cents": 2000 },
-      { "participant_id": "…c", "paid_cents": 0, "sent_cents": 10000, "received_cents": 0, "share_cents": 8000, "balance_cents": 2000 }
+    "closed_at": null,
+    "treasurer_id": "…a",
+    "spent_cents": 24000,
+    "participants": [
+      { "id": "…a", "display_name": "Alice", "status": "confirmed", "is_honoree": false, "paid_cents": 24000, "share_cents": 8000, "sent_cents": 0, "received_cents": 20000, "balance_cents": -4000 }
     ],
-    "suggested_transfers": [
-      { "from": "…a", "to": "…b", "amount_cents": 2000 },
-      { "from": "…a", "to": "…c", "amount_cents": 2000 }
+    "payments": [
+      { "from_participant_id": "…a", "to_participant_id": "…b", "amount_cents": 2000 },
+      { "from_participant_id": "…a", "to_participant_id": "…c", "amount_cents": 2000 }
+    ],
+    "transfers": [
+      { "id": "…", "from_participant_id": "…b", "to_participant_id": "…a", "amount_cents": 10000, "kind": "contribution", "paid_on": "2027-05-01", "note": null }
     ],
     "is_optimal": true
   }
@@ -105,12 +109,13 @@ Tableau de bord, `GET /events/{event}/dashboard` (`days` : jours restants dans l
   "data": {
     "countdown": { "state": "upcoming", "days": 42 },
     "participants": { "total": 6, "invited": 2, "pending": 0, "confirmed": 3, "declined": 1 },
+    "finances": { "planned_cents": 70000, "spent_cents": 12000, "contributions_due_cents": 70000, "contributions_paid_cents": 20000 },
     "checklist": [{ "key": "date", "done": true }, { "key": "location", "done": false }]
   }
 }
 ```
 
-`state` vaut `undated`, `upcoming`, `ongoing` ou `past`. Budget, tâches et échéances s'y ajouteront avec leurs modules.
+`state` vaut `undated`, `upcoming`, `ongoing` ou `past`. Tâches et échéances s'y ajouteront avec leurs modules.
 
 Événement, `POST /events` et `PATCH /events/{event}` :
 
@@ -134,7 +139,7 @@ GET    /guest/planning                etapes que ce participant peut voir
 PUT    /guest/rsvp                    {status: confirmed|pending|declined}
 PATCH  /guest/me                      {email, phone, guest_notes}
 PUT    /guest/date-answers            disponibilites
-GET    /guest/finances                ses parts, son solde ; qui rembourser, une fois les comptes clos
+GET    /guest/finances                sa cotisation, ses parts, son solde ; qui rembourser, une fois les comptes clos
 GET    /guest/polls                   PUT /guest/polls/{poll}/vote (phase 5)
 GET    /guest/gallery                 POST /guest/gallery (phase 6)
 POST   /join                          demande via un lien de groupe

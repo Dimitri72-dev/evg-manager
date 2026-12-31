@@ -260,7 +260,12 @@
       "send": "Rembourse {amount} à {name}",
       "receive": "{name} te rembourse {amount}",
       "shares": "Le détail de ta part",
-      "failed": "Tes comptes n'ont pas pu être chargés."
+      "failed": "Tes comptes n'ont pas pu être chargés.",
+      "contribution": "Ta cotisation : {paid} versés sur {due}",
+      "pay": "Il te reste {amount} à verser.",
+      "payTo": "Il te reste {amount} à verser à {name}.",
+      "contributionDone": "Ta cotisation est réglée, merci !",
+      "share": "Ta part des dépenses : {amount}"
     }
   },
   "program": {
@@ -347,8 +352,13 @@
     "intro": "Notez qui a payé quoi : l'application calcule qui doit rembourser qui.",
     "expenses": "Voir les dépenses",
     "accounts": "Voir les comptes",
-    "closed": "Comptes clos",
-    "unknown": "Participant inconnu"
+    "unknown": "Participant inconnu",
+    "budget": "Voir le budget",
+    "contributions": "Voir les cotisations",
+    "planned": "Budget prévu",
+    "spent": "Dépensé",
+    "collected": "Cotisations reçues",
+    "outOf": "{amount} sur {total}"
   },
   "expense": {
     "title": "Dépenses",
@@ -406,7 +416,7 @@
       "owes": "Doit {amount}",
       "even": "À jour",
       "detail": "A payé {paid} · Sa part {share}",
-      "transfers": "A remboursé {sent} · A reçu {received}"
+      "transfers": "A versé {sent} · A reçu {received}"
     },
     "payments": {
       "title": "Remboursements à faire",
@@ -418,11 +428,12 @@
       "doneLabel": "C'est fait : {from} a remboursé {to}"
     },
     "transfers": {
-      "title": "Remboursements effectués",
+      "title": "Versements effectués",
       "line": "{from} a remboursé {amount} à {to}",
       "date": "Le {date}",
       "remove": "Annuler",
-      "removeLabel": "Annuler le remboursement de {from} à {to}"
+      "removeLabel": "Annuler le versement de {from} à {to}",
+      "contribution": "{from} a versé sa cotisation à {to} : {amount}"
     },
     "treasurer": {
       "label": "Trésorier",
@@ -437,6 +448,42 @@
       "closedIntro": "Les dépenses et les parts sont figées. Il ne reste qu'à se rembourser.",
       "reopen": "Rouvrir les comptes…",
       "reopenConfirm": "Rouvrir maintenant"
+    }
+  },
+  "budget": {
+    "title": "Budget",
+    "perPerson": "Soit {amount} par personne, pour {count} confirmé. | Soit {amount} par personne, pour {count} confirmés.",
+    "nobody": "Le montant par personne s'affichera dès qu'un participant sera confirmé.",
+    "remaining": "Reste {amount}",
+    "over": "Budget dépassé de {amount}",
+    "form": "Prévisions par catégorie",
+    "planned": "{category}, montant prévu en euros",
+    "spent": "Dépensé : {amount}",
+    "invalid": "Un montant n'est pas valide. Écrivez par exemple 25,50."
+  },
+  "contribution": {
+    "title": "Cotisations",
+    "noTreasurer": "Désignez d'abord le trésorier : c'est lui qui reçoit les cotisations.",
+    "chooseTreasurer": "Désigner le trésorier",
+    "closed": "Les comptes sont clos : les cotisations ne peuvent plus être modifiées.",
+    "progress": "{paid} reçus sur {due} attendus",
+    "people": "Qui a versé ?",
+    "late": "Reste {amount} à verser",
+    "done": "À jour",
+    "none": "Rien à verser",
+    "treasurer": "Tient la cagnotte",
+    "paid": "Versé : {paid} sur {due}",
+    "record": "Enregistrer un versement",
+    "recordFor": "Enregistrer un versement de {name}",
+    "amount": "Montant versé par {name}, en euros",
+    "confirm": "Enregistrer",
+    "cancelHint": "Une erreur ? Un versement s'annule depuis la page des comptes.",
+    "dues": {
+      "title": "Montants attendus",
+      "same": "Même montant pour tous, en euros",
+      "apply": "Appliquer aux confirmés",
+      "applyHint": "Hors futur marié. Vous pouvez ensuite ajuster chaque montant.",
+      "of": "Cotisation de {name}, en euros"
     }
   }
 }
