@@ -47,7 +47,7 @@ final class EventPolicy
     }
 
     /**
-     * Gestion des logements et des chambres.
+     * Gestion des logements, des chambres et des trajets.
      */
     public function manageLogistics(User $user, Event $event): bool
     {

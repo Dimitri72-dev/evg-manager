@@ -41,4 +41,5 @@ enum AuditAction: string
     case TaskDeleted = 'task.deleted';
     case TransferCreated = 'transfer.created';
     case TransferDeleted = 'transfer.deleted';
+    case TripDeleted = 'trip.deleted';
 }

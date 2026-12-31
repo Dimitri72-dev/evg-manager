@@ -16,6 +16,7 @@ import GuestFinances from '../components/GuestFinances.vue'
 import GuestPolls from '../components/GuestPolls.vue'
 import GuestProfileForm from '../components/GuestProfileForm.vue'
 import GuestProgram from '../components/GuestProgram.vue'
+import GuestTrips from '../components/GuestTrips.vue'
 import RsvpForm from '../components/RsvpForm.vue'
 
 const { t } = useI18n()
@@ -71,6 +72,7 @@ async function leave(): Promise<void> {
         <GuestProgram :timezone="space.event.timezone" />
         <!-- Recharge quand la reponse change : l'acces est reserve a ceux qui viennent. -->
         <GuestAccommodations :key="space.participant.status" :timezone="space.event.timezone" />
+        <GuestTrips :timezone="space.event.timezone" :is-confirmed="space.participant.status === 'confirmed'" />
         <section v-if="space.event.description" class="grid gap-2 rounded-3xl bg-white p-5 shadow-sm">
           <h2 class="text-xl font-bold">{{ t('guest.description') }}</h2>
           <p class="break-words whitespace-pre-line">{{ space.event.description }}</p>

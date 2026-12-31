@@ -84,7 +84,8 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 5 | `/polls` | `GET` (totaux ; votants si le vote est nominatif), `POST`, `PUT /{id}` (409 dès le premier vote), `PUT /{id}/deadline` `{closes_at}`, `POST /{id}/close`, `DELETE /{id}` ; `PUT /{id}/vote` `{option_ids}`, ouvert à tous les organisateurs |
 | 5 | `/accommodations` | `GET` (logements, chambres, participants à loger), `POST`, `PUT /{id}`, `DELETE /{id}` |
 | 5 | `/accommodations/{id}/rooms` | `POST`, `PUT /{room}` `{name, beds, participant_ids}` (chambre complète), `DELETE /{room}` ; 422 si les couchages sont dépassés |
-| 5 | `/transport` | CRUD, affectation des passagers |
+| 5 | `/trips` | `GET` (trajets, participants à transporter), `POST`, `PUT /{id}` (sans toucher aux passagers), `DELETE /{id}` |
+| 5 | `/trips/{id}/passengers/{participant}` | `PUT`, `DELETE` ; 409 si le véhicule est plein |
 | 6 | `/gallery` | `GET`, `POST`, `GET /{id}/download`, `DELETE /{id}` |
 | 6 | `/export` | `GET` : export complet des données |
 
@@ -152,6 +153,8 @@ PATCH  /guest/me                      {email, phone, guest_notes}
 PUT    /guest/date-answers            disponibilites
 GET    /guest/finances                sa cotisation, ses parts, son solde ; qui rembourser, une fois les comptes clos
 GET    /guest/accommodations          logements visibles et sa chambre ; acces seulement s'il a confirme
+GET    /guest/trips                   trajets visibles, places libres ; passagers nommes au seul conducteur
+PUT    /guest/trips/{trip}/seat       prend une place (409 : complet, parti ou venue non confirmee) ; DELETE la libere
 GET    /guest/polls                   sondages qui lui sont destines ; totaux apres son vote, jamais les votants
 PUT    /guest/polls/{poll}/vote       {option_ids} : remplace son vote, liste vide pour le retirer
 GET    /guest/gallery                 POST /guest/gallery (phase 6)
