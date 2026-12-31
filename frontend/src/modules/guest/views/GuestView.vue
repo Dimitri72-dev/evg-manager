@@ -12,6 +12,7 @@ import { ApiError } from '@/services/http'
 import { formatPeriod } from '@/utils/dates'
 import { guestApi, type GuestSpace } from '../api'
 import GuestAccommodations from '../components/GuestAccommodations.vue'
+import GuestDates from '../components/GuestDates.vue'
 import GuestFinances from '../components/GuestFinances.vue'
 import GuestPolls from '../components/GuestPolls.vue'
 import GuestProfileForm from '../components/GuestProfileForm.vue'
@@ -68,6 +69,7 @@ async function leave(): Promise<void> {
           <p v-if="space.event.location" class="font-semibold break-words">{{ space.event.location }}</p>
         </header>
         <RsvpForm :status="space.participant.status" @change="space = $event" />
+        <GuestDates v-if="space.participant.status !== 'declined'" />
         <GuestPolls :timezone="space.event.timezone" />
         <GuestProgram :timezone="space.event.timezone" />
         <!-- Recharge quand la reponse change : l'acces est reserve a ceux qui viennent. -->

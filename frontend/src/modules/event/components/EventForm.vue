@@ -11,6 +11,8 @@ import type { EventInput, EvgEvent } from '../api'
 
 const props = defineProps<{
   event?: EvgEvent
+  /** Jours a proposer a la place des dates enregistrees (AAAA-MM-JJ). */
+  days?: { start: string; end: string }
   submitLabel: string
   save: (input: EventInput) => Promise<void>
 }>()
@@ -24,8 +26,8 @@ const timezones = computed(() => [...new Set([timezone, ...Intl.supportedValuesO
 const fields = reactive({
   name: props.event?.name ?? '',
   location: props.event?.location ?? '',
-  starts_at: toLocalInput(props.event?.starts_at ?? null, timezone),
-  ends_at: toLocalInput(props.event?.ends_at ?? null, timezone),
+  starts_at: props.days ? `${props.days.start}T09:00` : toLocalInput(props.event?.starts_at ?? null, timezone),
+  ends_at: props.days ? `${props.days.end}T18:00` : toLocalInput(props.event?.ends_at ?? null, timezone),
   timezone,
   description: props.event?.description ?? '',
   practical_info: props.event?.practical_info ?? '',

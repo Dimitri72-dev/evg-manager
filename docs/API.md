@@ -67,6 +67,7 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 3 | `/participants` | CRUD |
 | 3 | `/participants/{p}/access-tokens` | `GET`, `POST` (lien affiché une seule fois ; `confirm_honoree: true` exigé pour le futur marié), `DELETE /{id}` |
 | 3 | `/invitations` | `POST` `{participant_ids}` : met les emails en file d'attente (202) ; le résultat se lit dans `invitation_status` de chaque participant |
+| 3 | `/date-options` | `GET` (réponses par date, meilleure date, réponses attendues), `POST` `{starts_on, ends_on}`, `DELETE /{id}` ; `PUT /{id}/answer` `{answer: yes\|maybe\|no}`, ouvert à tous les organisateurs |
 | 3 | `/join-links` | `GET`, `POST`, `DELETE /{id}` |
 | 3 | `/join-requests` | `GET`, `POST /{id}/approve`, `POST /{id}/reject` |
 | 3 | `/date-options` | CRUD, avec le résumé des réponses |
@@ -150,7 +151,8 @@ DELETE /guest/session                 oublie le participant sur cet appareil
 GET    /guest/planning                etapes que ce participant peut voir
 PUT    /guest/rsvp                    {status: confirmed|pending|declined}
 PATCH  /guest/me                      {email, phone, guest_notes}
-PUT    /guest/date-answers            disponibilites
+GET    /guest/date-options            dates candidates et ses reponses ; vide une fois la date fixee
+PUT    /guest/date-options/{id}/answer {answer: yes|maybe|no}
 GET    /guest/finances                sa cotisation, ses parts, son solde ; qui rembourser, une fois les comptes clos
 GET    /guest/accommodations          logements visibles et sa chambre ; acces seulement s'il a confirme
 GET    /guest/trips                   trajets visibles, places libres ; passagers nommes au seul conducteur
@@ -161,5 +163,5 @@ GET    /guest/gallery                 POST /guest/gallery (phase 6)
 POST   /join                          demande via un lien de groupe
 ```
 
-Les routes sans phase indiquée existent, sauf `/guest/date-answers` et `/join`, prévues en phase 3. Pour le futur marié,
+Les routes sans phase indiquée existent, sauf `/join`, prévue en phase 3. Pour le futur marié,
 `location`, `description` et `practical_info` sont absents de la réponse.

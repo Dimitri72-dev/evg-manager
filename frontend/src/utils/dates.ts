@@ -56,6 +56,11 @@ export function formatCalendarDay(date: string): string {
   return new Date(date).toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'UTC' })
 }
 
+/** Presente une date sans heure avec son jour, par exemple "samedi 12 juin 2027". */
+export function formatCalendarWeekday(date: string): string {
+  return new Date(date).toLocaleDateString('fr-FR', { dateStyle: 'full', timeZone: 'UTC' })
+}
+
 /** Date du jour chez l'utilisateur, au format AAAA-MM-JJ. */
 export function today(): string {
   return toLocalInput(new Date().toISOString(), Intl.DateTimeFormat().resolvedOptions().timeZone).slice(0, 10)

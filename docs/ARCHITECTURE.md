@@ -75,7 +75,8 @@ backend/app/
 ├── Modules/
 │   ├── User/           comptes, authentification, administration
 │   ├── Event/          événements, membres, tableau de bord
-│   ├── Participant/    participants, invitations, liens privés, disponibilités
+│   ├── Participant/    participants, invitations, liens privés
+│   ├── Availability/   dates candidates, disponibilités
 │   ├── Finance/        budget, cotisations, dépenses, soldes
 │   ├── Activity/       catalogue
 │   ├── Planning/       créneaux, exports

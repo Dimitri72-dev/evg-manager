@@ -23,7 +23,7 @@ final class EventPolicy
     }
 
     /**
-     * Modification des informations de l'evenement.
+     * Modification des informations de l'evenement et des dates candidates.
      */
     public function update(User $user, Event $event): bool
     {
@@ -71,7 +71,7 @@ final class EventPolicy
     }
 
     /**
-     * Vote aux sondages : tous les membres.
+     * Vote aux sondages et disponibilites : tous les membres.
      */
     public function vote(User $user, Event $event): bool
     {
