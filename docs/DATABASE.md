@@ -163,9 +163,10 @@ sondage anonyme, les totaux sont figés dans les colonnes `final_*` et ses votes
 unique `(accommodation_id, participant_id)`. Couchages contrôlés sous le verrou du logement. `access_info` n'est servie qu'aux
 participants confirmés ; prix, propriétaire et réservation, qu'aux organisateurs.
 
-**trips** : un véhicule sur un trajet : `label`, `driver_id`, `seats` (hors conducteur), `departure_address`,
-`arrival_address`, coordonnées, `meeting_point`, `departs_at`, `visibility`.
-**trip_passengers** : `trip_id`, `participant_id`. Capacité contrôlée avec verrou, pour éviter la surréservation simultanée.
+**trips** : un véhicule sur un trajet : `label`, `driver_id` (null), `seats` (hors conducteur), `departure_address`,
+`arrival_address`, `meeting_point`, `departs_at`, `visibility`. Les coordonnées arriveront avec la carte (3.9).
+**trip_passengers** : `trip_id`, `participant_id`. Places contrôlées sous le verrou du trajet, pour éviter la surréservation
+simultanée. Les passagers s'ajoutent et se retirent un par un : enregistrer la fiche n'écrase aucune inscription.
 
 ## 8. Galerie (phase 6)
 

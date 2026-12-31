@@ -502,7 +502,7 @@
       "details": "Les informations de l'événement",
       "participants": "Les participants et leurs invitations",
       "program": "Les activités, le planning et les sondages",
-      "logistics": "L'hébergement",
+      "logistics": "L'hébergement et le transport",
       "finances": "Le budget et les comptes"
     },
     "remove": {
@@ -686,6 +686,60 @@
       "title": "Où dormir",
       "room": "Ta chambre : {name}",
       "failed": "L'hébergement n'a pas pu être chargé."
+    }
+  },
+  "transport": {
+    "title": "Transport",
+    "intro": "Qui part avec qui, d'où et à quelle heure.",
+    "link": "Voir les trajets",
+    "back": "Tous les trajets",
+    "empty": "Aucun trajet pour l'instant.",
+    "add": "Ajouter un trajet",
+    "new": "Nouveau trajet",
+    "edit": "Gérer le trajet",
+    "manage": "Gérer {name}",
+    "label": "Nom du trajet",
+    "labelHint": "Par exemple « Voiture de Paul, aller ». Le retour est un autre trajet.",
+    "driver": "Conducteur",
+    "noDriver": "À trouver",
+    "seats": "Places pour les passagers",
+    "seatsHint": "Sans compter le conducteur.",
+    "departsAt": "Départ",
+    "dateHint": "À l'heure du lieu.",
+    "from": "Adresse de départ",
+    "to": "Adresse d'arrivée",
+    "meeting": "Point de rendez-vous",
+    "sharedHint": "Ces informations sont visibles de toutes les personnes qui voient le trajet.",
+    "drivenBy": "Conducteur : {name}",
+    "declined": "ne vient pas",
+    "taken": "{count} sur {seats}",
+    "map": "Voir sur la carte",
+    "mapFor": "Voir sur la carte : {address}",
+    "withoutSeat": "Ont confirmé, mais ne sont dans aucun véhicule : {names}",
+    "passengers": {
+      "title": "Passagers",
+      "none": "Aucun passager.",
+      "add": "Ajouter un passager",
+      "choose": "Choisir une personne",
+      "submit": "Ajouter au trajet",
+      "remove": "Retirer {name}"
+    },
+    "delete": {
+      "start": "Supprimer ce trajet…",
+      "confirm": "Supprimer définitivement"
+    },
+    "guest": {
+      "title": "Comment venir",
+      "seatsLeft": "Complet | {count} place libre | {count} places libres",
+      "join": "Prendre une place",
+      "leave": "Libérer ma place",
+      "joined": "Tu as une place dans ce véhicule.",
+      "driving": "Tu conduis ce véhicule.",
+      "passengers": "Tes passagers : {names}",
+      "noPassenger": "Personne ne s'est encore inscrit.",
+      "confirmFirst": "Confirme ta venue pour réserver une place.",
+      "departed": "Déjà parti",
+      "failed": "Les trajets n'ont pas pu être chargés."
     }
   }
 }

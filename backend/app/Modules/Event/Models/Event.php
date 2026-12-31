@@ -14,6 +14,7 @@ use App\Modules\Participant\Models\Participant;
 use App\Modules\Planning\Models\ScheduleItem;
 use App\Modules\Poll\Models\Poll;
 use App\Modules\Task\Models\Task;
+use App\Modules\Transport\Models\Trip;
 use App\Modules\User\Models\User;
 use Carbon\CarbonImmutable;
 use Database\Factories\EventFactory;
@@ -126,6 +127,16 @@ class Event extends Model
     public function accommodations(): HasMany
     {
         return $this->hasMany(Accommodation::class);
+    }
+
+    /**
+     * Trajets.
+     *
+     * @return HasMany<Trip, $this>
+     */
+    public function trips(): HasMany
+    {
+        return $this->hasMany(Trip::class);
     }
 
     /**
