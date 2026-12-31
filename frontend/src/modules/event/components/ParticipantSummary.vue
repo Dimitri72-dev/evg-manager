@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import type { Dashboard } from '../api'
 
-defineProps<{ participants: Dashboard['participants'] }>()
+defineProps<{ eventId: string; participants: Dashboard['participants'] }>()
 
 const { t } = useI18n()
 const statuses = ['confirmed', 'pending', 'invited', 'declined'] as const
@@ -20,5 +20,11 @@ const statuses = ['confirmed', 'pending', 'invited', 'declined'] as const
         <dd class="text-3xl font-extrabold text-violet-900">{{ participants[status] }}</dd>
       </div>
     </dl>
+    <RouterLink
+      :to="{ name: 'participants', params: { eventId } }"
+      class="rounded-full bg-violet-800 px-6 py-3 text-center font-bold text-white hover:bg-violet-900"
+    >
+      {{ t('dashboard.participants.manage') }}
+    </RouterLink>
   </section>
 </template>

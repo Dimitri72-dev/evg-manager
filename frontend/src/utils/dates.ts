@@ -40,3 +40,8 @@ export function formatPeriod(startsAt: string, endsAt: string | null, timeZone: 
 
   return endsAt ? format.formatRange(new Date(startsAt), new Date(endsAt)) : format.format(new Date(startsAt))
 }
+
+/** Presente un jour en francais, dans le fuseau de l'utilisateur, par exemple "12 juin 2027". */
+export function formatDay(iso: string): string {
+  return new Date(iso).toLocaleDateString('fr-FR', { dateStyle: 'long' })
+}

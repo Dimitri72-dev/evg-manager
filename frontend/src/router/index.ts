@@ -1,7 +1,9 @@
 import { createRouter, createWebHistory, type RouterHistory } from 'vue-router'
 import { adminRoutes } from '@/modules/admin/routes'
 import { eventRoutes } from '@/modules/event/routes'
+import { guestRoutes } from '@/modules/guest/routes'
 import { homeRoutes } from '@/modules/home/routes'
+import { participantRoutes } from '@/modules/participant/routes'
 import { userRoutes } from '@/modules/user/routes'
 import { setUnauthorizedHandler } from '@/services/http'
 import { useSessionStore } from '@/stores/session'
@@ -17,11 +19,15 @@ declare module 'vue-router' {
 export function createAppRouter(history: RouterHistory = createWebHistory()) {
   const router = createRouter({
     history,
-    routes: [...homeRoutes, ...userRoutes, ...eventRoutes, ...adminRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
+    routes: [...homeRoutes, ...userRoutes, ...eventRoutes, ...participantRoutes, ...adminRoutes, ...guestRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
   })
 
   // Simple confort d'affichage : l'API controle elle-meme chaque acces.
   router.beforeEach(async (to) => {
+    // Page ouverte a tous (espace participant...) : inutile d'interroger la session.
+    if (!to.meta.access) {
+      return true
+    }
     const session = useSessionStore()
     await session.ensureLoaded()
 

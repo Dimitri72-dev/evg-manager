@@ -18,7 +18,9 @@
     "retry": "Réessayer",
     "cancel": "Annuler",
     "missing": "Introuvable. Cette page n'existe pas ou vous n'y avez pas accès.",
-    "more": "Afficher la suite"
+    "more": "Afficher la suite",
+    "save": "Enregistrer",
+    "saved": "C'est enregistré."
   },
   "user": {
     "name": "Prénom ou surnom",
@@ -84,7 +86,7 @@
     "timezone": "Fuseau horaire",
     "description": "Description",
     "practicalInfo": "Informations pratiques",
-    "practicalInfoHint": "Seront visibles des participants : tenue, matériel, contacts…",
+    "practicalInfoHint": "Visibles des participants, sauf du futur marié : tenue, matériel, contacts…",
     "noDate": "Date à définir",
     "noLocation": "Lieu à définir",
     "list": {
@@ -107,7 +109,8 @@
       "start": "Supprimer cet événement…",
       "label": "Pour confirmer, saisissez « {name} »",
       "confirm": "Supprimer définitivement"
-    }
+    },
+    "descriptionHint": "Visible des participants, sauf du futur marié."
   },
   "dashboard": {
     "countdown": {
@@ -122,7 +125,8 @@
       "confirmed": "Confirmés",
       "pending": "Hésitants",
       "invited": "Sans réponse",
-      "declined": "Absents"
+      "declined": "Absents",
+      "manage": "Voir les participants"
     },
     "checklist": {
       "title": "Préparatifs",
@@ -150,5 +154,85 @@
     "enable": "Réactiver",
     "confirmIntro": "Le compte de {name} sera déconnecté de tous ses appareils. Ses événements seront conservés.",
     "confirm": "Désactiver ce compte"
+  },
+  "participant": {
+    "title": "Participants",
+    "back": "Retour à l'événement",
+    "backToList": "Tous les participants",
+    "empty": "Aucun participant.",
+    "honoree": "Futur marié",
+    "organizer": "Organisateur",
+    "status": {
+      "label": "Réponse",
+      "invited": "Sans réponse",
+      "pending": "Hésite encore",
+      "confirmed": "Vient",
+      "declined": "Ne vient pas"
+    },
+    "add": {
+      "title": "Ajouter un participant",
+      "submit": "Ajouter"
+    },
+    "name": "Prénom ou surnom",
+    "email": "Adresse email",
+    "phone": "Téléphone",
+    "internalNotes": "Notes internes",
+    "internalNotesHint": "Réservées aux organisateurs, jamais visibles du participant.",
+    "guestNotes": "Ses remarques",
+    "isHonoree": "C'est le futur marié",
+    "isHonoreeHint": "Les surprises lui sont cachées. Ses liens actuels seront révoqués.",
+    "links": {
+      "title": "Liens privés",
+      "intro": "Un lien permet de voir l'événement et d'y répondre, sans compte. Ne le partagez qu'avec cette personne.",
+      "create": "Créer un lien",
+      "createdTitle": "Lien à transmettre",
+      "createdHint": "Copiez-le maintenant : il ne sera plus affiché.",
+      "url": "Adresse du lien",
+      "copy": "Copier",
+      "copied": "Lien copié.",
+      "copyFailed": "Copie impossible : sélectionnez l'adresse à la main.",
+      "share": "Partager…",
+      "shareText": "Voici ton invitation : {name}",
+      "none": "Aucun lien actif.",
+      "createdOn": "Créé le {date}",
+      "used": "Dernière visite le {date}",
+      "unused": "Jamais ouvert",
+      "expires": "Valable jusqu'au {date}",
+      "revoke": "Révoquer",
+      "honoreeWarning": "Attention, c'est le futur marié. Il verra seulement le nom et les dates de l'événement, et pourra répondre. Le lieu, la description et les informations pratiques lui restent cachés.",
+      "honoreeConfirm": "Je veux lui donner cet accès"
+    },
+    "delete": {
+      "title": "Retirer ce participant",
+      "start": "Retirer ce participant…",
+      "intro": "Sa fiche et ses liens seront effacés.",
+      "confirm": "Retirer définitivement"
+    }
+  },
+  "guest": {
+    "hello": "Salut {name} !",
+    "question": "Seras-tu là ?",
+    "confirmed": "Je viens !",
+    "pending": "Je ne sais pas encore",
+    "declined": "Je ne viens pas",
+    "answered": {
+      "confirmed": "Génial, c'est noté !",
+      "declined": "Dommage, c'est noté.",
+      "pending": "Pas de souci, réponds dès que possible."
+    },
+    "description": "Le programme en bref",
+    "practicalInfo": "Informations pratiques",
+    "profile": {
+      "title": "Mes informations",
+      "intro": "Visibles des organisateurs uniquement.",
+      "notes": "Remarques",
+      "notesHint": "Allergies, régime, contraintes d'horaires…"
+    },
+    "invalid": {
+      "title": "Lien non valable",
+      "body": "Ce lien a expiré ou a été désactivé. Demandes-en un nouveau à l'organisateur."
+    },
+    "leave": "Quitter cet espace",
+    "leaveHint": "Utile sur un appareil partagé. Ton lien restera valable."
   }
 }

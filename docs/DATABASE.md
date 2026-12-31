@@ -72,14 +72,14 @@ Unique `(event_id, user_id)` ; index unique partiel garantissant un seul `owner`
 
 **audit_logs** : `user_id` (null), `event_id` (null), `action`, `subject_type`,
 `subject_id`, `metadata` (jsonb, sans donnée sensible), `ip`. Ajout seul, purge
-quotidienne après `AUDIT_RETENTION_DAYS` (365 jours). `participant_id` sera ajouté avec
-les liens privés.
+quotidienne après `AUDIT_RETENTION_DAYS` (365 jours). Le participant concerné par un lien
+figure dans `metadata`.
 
 S'y ajoutent les tables standard de Laravel (sessions, jobs, cache, réinitialisation de mot de passe).
 
 ## 4. Participants (phase 3)
 
-**participants** (créée dès la phase 2 avec `user_id`, `display_name`, `status` et `is_honoree`)
+**participants**
 
 | Colonne | Type | Notes |
 |---|---|---|
@@ -91,7 +91,7 @@ S'y ajoutent les tables standard de Laravel (sessions, jobs, cache, réinitialis
 | `is_honoree` | boolean | Futur marié ; index unique partiel : un par événement |
 | `guest_notes` | text, null | Saisi par le participant (allergies, contraintes...) |
 | `internal_notes` | text, null | **Organisateurs uniquement** |
-| `contribution_due_cents` | bigint, défaut 0 | Cotisation attendue |
+| `contribution_due_cents` | bigint, défaut 0 | Cotisation attendue (phase 4) |
 
 - L'organisateur principal reçoit une fiche participant à la création de l'événement.
 - Un participant lié à une écriture financière ne peut pas être supprimé (`RESTRICT`) : il passe en `declined`

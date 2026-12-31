@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Event\Models;
 
 use App\Modules\Event\Enums\EventRole;
+use App\Modules\Participant\Models\Participant;
 use App\Modules\User\Models\User;
 use Carbon\CarbonImmutable;
 use Database\Factories\EventFactory;
@@ -45,6 +46,16 @@ class Event extends Model
     public function members(): HasMany
     {
         return $this->hasMany(EventMember::class);
+    }
+
+    /**
+     * Participants, avec ou sans compte.
+     *
+     * @return HasMany<Participant, $this>
+     */
+    public function participants(): HasMany
+    {
+        return $this->hasMany(Participant::class);
     }
 
     /**

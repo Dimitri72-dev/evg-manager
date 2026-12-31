@@ -26,7 +26,7 @@ const event = computed(() => data.value?.event)
       <template v-if="data && event">
         <EventFacts :event="event" class="text-lg" />
         <EventCountdown :countdown="data.dashboard.countdown" />
-        <ParticipantSummary :participants="data.dashboard.participants" />
+        <ParticipantSummary :event-id="event.id" :participants="data.dashboard.participants" />
         <EventChecklist :checklist="data.dashboard.checklist" />
         <section v-if="event.description" class="grid gap-2 rounded-3xl bg-white p-5 shadow-sm">
           <h2 class="text-xl font-bold">{{ t('event.description') }}</h2>

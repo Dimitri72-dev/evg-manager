@@ -4,10 +4,17 @@ declare(strict_types=1);
 
 namespace App\Modules\Participant\Models;
 
+use App\Modules\Event\Models\Event;
 use App\Modules\Participant\Enums\ParticipantStatus;
+use Carbon\CarbonImmutable;
+use Database\Factories\ParticipantFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Personne prenant part a un evenement, avec ou sans compte.
@@ -16,13 +23,53 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $event_id
  * @property string|null $user_id
  * @property string $display_name
+ * @property string|null $email
+ * @property string|null $phone
  * @property ParticipantStatus $status
+ * @property CarbonImmutable|null $responded_at
  * @property bool $is_honoree futur marie
+ * @property string|null $guest_notes saisies par le participant
+ * @property string|null $internal_notes reservees aux organisateurs, jamais montrees au participant
+ * @property-read Event $event
  */
-#[Fillable(['event_id', 'user_id', 'display_name', 'status', 'is_honoree'])]
+#[Fillable(['event_id', 'user_id', 'display_name', 'email', 'phone', 'status', 'responded_at', 'is_honoree', 'guest_notes', 'internal_notes'])]
+#[UseFactory(ParticipantFactory::class)]
 class Participant extends Model
 {
-    use HasUuids;
+    /** @use HasFactory<ParticipantFactory> */
+    use HasFactory, HasUuids;
+
+    /** @var array<string, mixed> */
+    protected $attributes = ['is_honoree' => false];
+
+    /**
+     * Evenement concerne.
+     *
+     * @return BelongsTo<Event, $this>
+     */
+    public function event(): BelongsTo
+    {
+        return $this->belongsTo(Event::class);
+    }
+
+    /**
+     * Liens prives.
+     *
+     * @return HasMany<AccessToken, $this>
+     */
+    public function accessTokens(): HasMany
+    {
+        return $this->hasMany(AccessToken::class);
+    }
+
+    /**
+     * Indique si cette fiche est celle d'un membre de l'organisation.
+     */
+    public function isOrganizer(): bool
+    {
+        return $this->user_id !== null
+            && $this->event->loadMissing('members')->members->contains('user_id', $this->user_id);
+    }
 
     /**
      * Conversions de types des attributs.
@@ -34,6 +81,7 @@ class Participant extends Model
         return [
             'status' => ParticipantStatus::class,
             'is_honoree' => 'boolean',
+            'responded_at' => 'immutable_datetime',
         ];
     }
 }

@@ -142,13 +142,17 @@ pendant une minute ; un tiers ne peut donc pas verrouiller le compte d'autrui.
 
 1. L'organisateur génère un lien `https://hote/i#<jeton>` (256 bits aléatoires).
    Après `#`, le jeton n'est transmis ni aux journaux Nginx ni dans l'en-tête `Referer`.
-2. Le frontend l'échange par `POST /api/v1/guest/session` contre un cookie de session,
-   puis l'efface de la barre d'adresse.
+2. Le frontend l'échange par `POST /api/v1/guest/session` contre un cookie chiffré et `HttpOnly`, valable autant que le
+   lien et limité à `/api/v1/guest`, puis l'efface de la barre d'adresse. Le participant peut ainsi revenir sans son lien.
 3. Seule l'empreinte SHA-256 est stockée. Le lien n'est donc affiché qu'une fois ; en créer un nouveau
    n'invalide pas les précédents, sauf révocation demandée.
-4. Révocation et expiration sont vérifiées à **chaque requête**, pas seulement à l'ouverture.
+4. Un lien expire au bout de `ACCESS_LINK_DAYS` (365 jours). Révocation et expiration sont vérifiées à **chaque requête**, pas seulement à l'ouverture.
 
-**Lien de groupe** : révocable et expirable, il permet de s'inscrire soi-même. La demande est soumise à
+**Futur marié** : aucun lien par défaut. L'organisateur peut lui en créer un après confirmation explicite, contrôlée par
+l'API. Désigner un participant comme futur marié révoque ses liens existants. Son espace ne contient que le nom et les dates
+de l'événement : lieu, description et informations pratiques pourraient trahir une surprise.
+
+**Lien de groupe** (à venir) : révocable et expirable, il permet de s'inscrire soi-même. La demande est soumise à
 validation et ne montre jamais la liste des participants.
 
 ### 5.2 Isolation des événements
