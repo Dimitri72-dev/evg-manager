@@ -77,3 +77,21 @@ export function grantAdmin(email: string): void {
   const compose = process.env.E2E_BASE_URL ? ['compose'] : ['compose', '-f', 'docker-compose.dev.yml']
   execFileSync('docker', [...compose, 'exec', '-T', 'app', 'php', 'artisan', 'evg:admin', email], { cwd: '..' })
 }
+
+/** Ajoute un participant, cree son lien et ouvre son espace dans un autre navigateur. */
+export async function openGuest(page: Page, eventUrl: string, name: string, isHonoree = false): Promise<Page> {
+  await page.goto(`${eventUrl}/participants`)
+  await page.getByLabel('Prénom ou surnom').fill(name)
+  await page.getByRole('button', { name: 'Ajouter' }).click()
+  await page.getByRole('link', { name: new RegExp(name) }).click()
+  if (isHonoree) {
+    await page.getByLabel("C'est le futur marié").check()
+    await page.getByRole('button', { name: 'Enregistrer' }).click()
+    await page.getByLabel('Je veux lui donner cet accès').check()
+  }
+  await page.getByRole('button', { name: 'Créer un lien' }).click()
+  const guest = await (await page.context().browser()!.newContext()).newPage()
+  await guest.goto(await page.getByLabel('Adresse du lien').inputValue())
+  await expect(guest.getByRole('heading', { name: 'EVG de Bob' })).toBeVisible()
+  return guest
+}

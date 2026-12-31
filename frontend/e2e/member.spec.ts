@@ -10,7 +10,7 @@ test('inviter un co-organisateur, limiter ses droits puis le retirer', async ({ 
   await page.goto(`/evenements/${event.id}`)
   await page.getByRole('link', { name: 'Gérer les organisateurs' }).click()
   await page.getByLabel('Son adresse email').fill(email)
-  await page.getByLabel('Les activités et le planning').check()
+  await page.getByLabel('Les activités, le planning et les sondages').check()
   await page.getByRole('button', { name: "Envoyer l'invitation" }).click()
   await expect(page.getByText(/Email envoyé/)).toBeVisible({ timeout: 20_000 })
 

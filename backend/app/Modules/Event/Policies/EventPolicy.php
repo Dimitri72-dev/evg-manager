@@ -39,7 +39,7 @@ final class EventPolicy
     }
 
     /**
-     * Gestion des activites et du planning.
+     * Gestion des activites, du planning et des sondages.
      */
     public function manageProgram(User $user, Event $event): bool
     {
@@ -58,6 +58,14 @@ final class EventPolicy
      * Gestion des taches : tous les membres, car la preparation se partage.
      */
     public function manageTasks(User $user, Event $event): bool
+    {
+        return $event->memberFor($user) !== null;
+    }
+
+    /**
+     * Vote aux sondages : tous les membres.
+     */
+    public function vote(User $user, Event $event): bool
     {
         return $event->memberFor($user) !== null;
     }

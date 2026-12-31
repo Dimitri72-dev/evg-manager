@@ -152,9 +152,10 @@ Les règles sont décrites dans [ARCHITECTURE.md § 6](ARCHITECTURE.md#6-règles
 **tasks** : `title`, `description`, `assignee_id` (membre, null), `due_on`, `status` (`todo`, `in_progress`, `done`),
 `priority` (`low`, `normal`, `high`). Le départ d'un organisateur vide `assignee_id`.
 
-**polls** : `question`, `is_multiple`, `is_anonymous`, `closes_at`, `visibility`.
-**poll_options** : `poll_id`, `label`, `position`. **poll_votes** : `poll_id`, `poll_option_id`, `participant_id` ;
-unique `(poll_option_id, participant_id)`. `is_anonymous` n'est plus modifiable après le premier vote.
+**polls** : `question`, `is_multiple`, `is_anonymous`, `closes_at`, `visibility`, `final_voters_count`.
+**poll_options** : `poll_id`, `label`, `position`, `final_votes_count`. **poll_votes** : `poll_id`, `poll_option_id`, `participant_id` ;
+unique `(poll_option_id, participant_id)`, sans date. Un sondage n'est plus modifiable après le premier vote. À la clôture d'un
+sondage anonyme, les totaux sont figés dans les colonnes `final_*` et ses votes sont effacés.
 
 **accommodations** : `name`, `address`, `description`, `price_cents`, `check_in_at`, `check_out_at`, `capacity`,
 `owner_contact`, `booking_notes`, `access_info`, `visibility`.
