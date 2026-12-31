@@ -536,5 +536,49 @@
       "start": "Quitter l'organisation…",
       "confirm": "Quitter définitivement"
     }
+  },
+  "task": {
+    "title": "Tâches",
+    "intro": "Répartissez ce qu'il reste à préparer.",
+    "link": "Voir les tâches",
+    "back": "Toutes les tâches",
+    "empty": "Aucune tâche pour l'instant.",
+    "allDone": "Tout est fait, bravo !",
+    "quick": {
+      "label": "Nouvelle tâche",
+      "submit": "Ajouter"
+    },
+    "edit": "Modifier la tâche",
+    "name": "Titre",
+    "description": "Description",
+    "dueOn": "Échéance",
+    "assignee": "Responsable",
+    "nobody": "Personne",
+    "me": "{name} (vous)",
+    "status": {
+      "label": "Avancement",
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "done": "Terminée"
+    },
+    "priority": {
+      "label": "Priorité",
+      "low": "Basse",
+      "normal": "Normale",
+      "high": "Haute"
+    },
+    "highPriority": "Priorité haute",
+    "overdue": "En retard, prévue le {date}",
+    "soon": "Bientôt, le {date}",
+    "due": "Pour le {date}",
+    "check": "Terminer : {title}",
+    "uncheck": "Remettre à faire : {title}",
+    "done": "Terminées ({count})",
+    "count": "{count} tâche terminée sur {total} | {count} tâches terminées sur {total}",
+    "overdueCount": "{count} tâche en retard | {count} tâches en retard",
+    "delete": {
+      "start": "Supprimer cette tâche…",
+      "confirm": "Supprimer définitivement"
+    }
   }
 }

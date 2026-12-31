@@ -7,6 +7,7 @@ import { guestRoutes } from '@/modules/guest/routes'
 import { homeRoutes } from '@/modules/home/routes'
 import { participantRoutes } from '@/modules/participant/routes'
 import { planningRoutes } from '@/modules/planning/routes'
+import { taskRoutes } from '@/modules/task/routes'
 import { userRoutes } from '@/modules/user/routes'
 import { setUnauthorizedHandler } from '@/services/http'
 import { useSessionStore } from '@/stores/session'
@@ -22,7 +23,7 @@ declare module 'vue-router' {
 export function createAppRouter(history: RouterHistory = createWebHistory()) {
   const router = createRouter({
     history,
-    routes: [...homeRoutes, ...userRoutes, ...eventRoutes, ...participantRoutes, ...activityRoutes, ...planningRoutes, ...financeRoutes, ...adminRoutes, ...guestRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
+    routes: [...homeRoutes, ...userRoutes, ...eventRoutes, ...participantRoutes, ...activityRoutes, ...planningRoutes, ...financeRoutes, ...taskRoutes, ...adminRoutes, ...guestRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
   })
 
   // Simple confort d'affichage : l'API controle elle-meme chaque acces.

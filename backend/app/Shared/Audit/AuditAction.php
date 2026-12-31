@@ -36,6 +36,7 @@ enum AuditAction: string
     case ParticipantDeleted = 'participant.deleted';
     case PasswordChanged = 'auth.password_changed';
     case ScheduleItemDeleted = 'schedule_item.deleted';
+    case TaskDeleted = 'task.deleted';
     case TransferCreated = 'transfer.created';
     case TransferDeleted = 'transfer.deleted';
 }

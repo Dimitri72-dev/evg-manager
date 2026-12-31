@@ -80,7 +80,8 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 4 | `/accounts/treasurer` | `PUT` `{participant_id}` |
 | 4 | `/accounts/close`, `/accounts/reopen` | `POST` |
 | 5 | `/members` | `GET`, `POST`, `PATCH`, `DELETE` |
-| 5 | `/tasks`, `/polls` | CRUD |
+| 5 | `/tasks` | `GET` (tâches triées avec leur urgence, et responsables possibles), `POST`, `PUT /{id}` (tâche complète), `PATCH /{id}/status`, `DELETE /{id}` ; ouvert à tous les organisateurs |
+| 5 | `/polls` | CRUD |
 | 5 | `/accommodation`, `/transport` | CRUD, affectation des chambres et des passagers |
 | 6 | `/gallery` | `GET`, `POST`, `GET /{id}/download`, `DELETE /{id}` |
 | 6 | `/export` | `GET` : export complet des données |
@@ -116,12 +117,14 @@ Tableau de bord, `GET /events/{event}/dashboard` (`days` : jours restants dans l
     "countdown": { "state": "upcoming", "days": 42 },
     "participants": { "total": 6, "invited": 2, "pending": 0, "confirmed": 3, "declined": 1 },
     "finances": { "planned_cents": 70000, "spent_cents": 12000, "contributions_due_cents": 70000, "contributions_paid_cents": 20000 },
+    "tasks": { "total": 8, "open": 3, "overdue": 1, "urgent": [{ "id": "…", "title": "Louer un van", "due_on": "2027-05-01", "urgency": "overdue" }] },
     "checklist": [{ "key": "date", "done": true }, { "key": "location", "done": false }]
   }
 }
 ```
 
-`state` vaut `undated`, `upcoming`, `ongoing` ou `past`. Tâches et échéances s'y ajouteront avec leurs modules.
+`state` vaut `undated`, `upcoming`, `ongoing` ou `past`. `tasks.urgent` contient au plus 5 tâches en retard (`overdue`) ou à échéance sous 7
+jours (`soon`), dans le calendrier du lieu.
 
 Événement, `POST /events` et `PATCH /events/{event}` :
 

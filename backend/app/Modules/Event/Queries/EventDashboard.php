@@ -8,6 +8,7 @@ use App\Modules\Event\Models\Event;
 use App\Modules\Finance\Queries\BudgetSummary;
 use App\Modules\Finance\Queries\ContributionSummary;
 use App\Modules\Participant\Queries\CountParticipants;
+use App\Modules\Task\Queries\TaskList;
 use Carbon\CarbonImmutable;
 
 /**
@@ -19,12 +20,13 @@ final readonly class EventDashboard
         private CountParticipants $countParticipants,
         private BudgetSummary $budget,
         private ContributionSummary $contributions,
+        private TaskList $tasks,
     ) {}
 
     /**
      * Rassemble les indicateurs.
      *
-     * @return array{countdown: array{state: string, days: int|null}, participants: array<string, int>, finances: array<string, int>, checklist: list<array{key: string, done: bool}>}
+     * @return array{countdown: array{state: string, days: int|null}, participants: array<string, int>, finances: array<string, int>, tasks: array<string, mixed>, checklist: list<array{key: string, done: bool}>}
      */
     public function handle(Event $event, CarbonImmutable $now): array
     {
@@ -41,6 +43,7 @@ final readonly class EventDashboard
                 'contributions_due_cents' => $contributions['due_cents'],
                 'contributions_paid_cents' => $contributions['paid_cents'],
             ],
+            'tasks' => $this->tasks->summary($event, $now),
             'checklist' => [
                 ['key' => 'date', 'done' => $event->starts_at !== null],
                 ['key' => 'location', 'done' => $event->location !== null],

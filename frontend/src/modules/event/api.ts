@@ -43,6 +43,13 @@ export interface Dashboard {
     'planned_cents' | 'spent_cents' | 'contributions_due_cents' | 'contributions_paid_cents',
     number
   >
+  /** Taches qui pressent : les premieres seulement. */
+  tasks: {
+    total: number
+    open: number
+    overdue: number
+    urgent: { id: string; title: string; due_on: string; urgency: 'overdue' | 'soon' }[]
+  }
   checklist: { key: 'date' | 'location' | 'participants' | 'planning' | 'practical_info'; done: boolean }[]
 }
 

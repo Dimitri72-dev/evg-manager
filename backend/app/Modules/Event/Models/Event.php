@@ -11,6 +11,7 @@ use App\Modules\Finance\Models\Expense;
 use App\Modules\Finance\Models\Transfer;
 use App\Modules\Participant\Models\Participant;
 use App\Modules\Planning\Models\ScheduleItem;
+use App\Modules\Task\Models\Task;
 use App\Modules\User\Models\User;
 use Carbon\CarbonImmutable;
 use Database\Factories\EventFactory;
@@ -93,6 +94,16 @@ class Event extends Model
     public function scheduleItems(): HasMany
     {
         return $this->hasMany(ScheduleItem::class);
+    }
+
+    /**
+     * Taches de preparation.
+     *
+     * @return HasMany<Task, $this>
+     */
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(Task::class);
     }
 
     /**
