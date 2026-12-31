@@ -1,0 +1,18 @@
+# Seul le necessaire entre dans les images : ni secrets, ni donnees locales.
+*
+!backend
+!docker
+!frontend
+**/.env*
+**/node_modules
+**/vendor
+backend/bootstrap/cache/*.php
+backend/storage/app/**
+backend/storage/framework/**
+backend/storage/logs/**
+!backend/storage/**/.gitignore
+backend/tests
+frontend/dist
+frontend/e2e
+frontend/playwright-report
+frontend/test-results

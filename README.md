@@ -5,11 +5,16 @@
 Application web libre et auto-hébergeable pour organiser un enterrement de vie de garçon : invitations, activités,
 planning, budget et remboursements. Les participants y accèdent par un lien privé, sans créer de compte.
 
-> **État : début du développement.** Les comptes et les événements existent ; l'application n'est pas encore utilisable.
+> **État : première version en préparation.** Tout le périmètre du MVP est écrit, mais il n'a pas encore servi à un
+> véritable événement.
 
 ## Technologies
 
 Laravel 13 (PHP 8.4+), Vue.js 3, TypeScript, Tailwind CSS, PostgreSQL 18, Docker Compose.
+
+## Installation
+
+Voir [Installer et exploiter EVG Manager](docs/DEPLOYMENT.md) : Docker Compose, HTTPS, sauvegardes et mises à jour.
 
 ## Développement
 
@@ -42,6 +47,7 @@ Les commandes de test sont décrites dans [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Architecture](docs/ARCHITECTURE.md)
 - [Modèle de données](docs/DATABASE.md)
 - [API](docs/API.md)
+- [Installation et exploitation](docs/DEPLOYMENT.md)
 - [Roadmap et périmètre du MVP](docs/ROADMAP.md)
 - [Contribuer](CONTRIBUTING.md)
 

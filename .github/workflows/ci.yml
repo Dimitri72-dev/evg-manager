@@ -20,7 +20,7 @@ jobs:
       matrix:
         php: ['8.4', '8.5']
     services:
-      postgres: &postgres
+      postgres:
         image: postgres:18-alpine
         env:
           POSTGRES_DB: evg_test
@@ -66,38 +66,37 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  e2e:
+  # Construit les images de production et y deroule les parcours, puis une sauvegarde et une restauration.
+  production:
     runs-on: ubuntu-latest
-    services:
-      postgres: *postgres
-      mailpit:
-        image: axllent/mailpit:v1
-        ports: ['1025:1025', '8025:8025']
     env:
-      DB_HOST: 127.0.0.1
-      DB_DATABASE: evg_test
-      MAIL_HOST: 127.0.0.1
-      QUEUE_CONNECTION: sync
+      COMPOSE_FILE: docker-compose.yml:docker/compose.e2e.yml
+      E2E_BASE_URL: http://localhost:8080
     steps:
       - uses: actions/checkout@v7
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.5'
-          extensions: intl, pdo_pgsql, zip
-          coverage: none
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - working-directory: backend
+      - name: Configurer
         run: |
-          cp .env.example .env
-          composer install --no-interaction --prefer-dist
-          php artisan key:generate
-          php artisan migrate --force
+          sed -e "s|^APP_URL=.*|APP_URL=$E2E_BASE_URL|" \
+              -e "s|^APP_KEY=.*|APP_KEY=base64:$(openssl rand -base64 32)|" \
+              -e "s|^DB_PASSWORD=.*|DB_PASSWORD=$(openssl rand -hex 32)|" \
+              -e "s|^MAIL_HOST=.*|MAIL_HOST=mailpit|" \
+              -e "s|^MAIL_PORT=.*|MAIL_PORT=1025|" \
+              -e "s|^MAIL_FROM_ADDRESS=.*|MAIL_FROM_ADDRESS=evg@example.com|" \
+              .env.production.example > .env
+      - run: docker compose build
+      - run: docker compose run --rm app php artisan migrate --force
+      - run: docker compose up -d --wait
       - working-directory: frontend
         run: |
           npm ci
           npx playwright install --with-deps chromium
           npm run test:e2e
+      - name: Sauvegarder puis restaurer
+        run: docker/test-restore.sh
+      - if: failure()
+        run: docker compose logs --tail=100

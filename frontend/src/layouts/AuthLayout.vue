@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import SourceLink from '@/components/SourceLink.vue'
 
 defineProps<{ title: string; intro?: string }>()
 
@@ -17,5 +18,6 @@ const { t } = useI18n()
       </header>
       <slot />
     </main>
+    <SourceLink class="text-violet-100" />
   </div>
 </template>

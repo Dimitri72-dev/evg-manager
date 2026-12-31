@@ -3,7 +3,10 @@ name: evg-manager-dev
 
 x-php: &php
   image: evg-manager-php:dev
-  build: ./docker/php
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+    target: dev
   user: "${APP_UID:-1000}:${APP_GID:-1000}"
   volumes:
     - ./backend:/var/www/backend

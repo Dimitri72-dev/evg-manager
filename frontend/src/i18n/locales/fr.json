@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "EVG Manager",
-    "tagline": "Un enterrement de vie de garçon réussi, sans tableur ni calculs."
+    "tagline": "Un enterrement de vie de garçon réussi, sans tableur ni calculs.",
+    "source": "Logiciel libre : voir le code source"
   },
   "health": {
     "loading": "Connexion au serveur…",
