@@ -234,7 +234,8 @@ toujours pénaliser la même personne. Clôturer les comptes fige toutes les par
 ### 6.3 Remboursements
 
 `n` soldes non nuls se règlent en `n − k` transferts, où `k` est le nombre maximal de groupes dont la somme
-est nulle. Jusqu'à 15 soldes, `k` est calculé exactement ; au-delà, un algorithme glouton garantit au plus
+est nulle. Les dettes égales à une créance sont réglées d'abord, ce qui préserve l'optimum. Jusqu'à 15 soldes
+restants, `k` est calculé exactement ; au-delà, un algorithme glouton garantit au plus
 `n − 1` transferts. L'API indique si le résultat est optimal. Les propositions sont calculées à la demande ;
 seul un remboursement déclaré effectué est enregistré.
 
