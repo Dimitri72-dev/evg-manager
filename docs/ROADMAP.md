@@ -1,7 +1,7 @@
 # Roadmap et backlog
 
 > Statut : **validé le 31/12/2026**.
-> Avancement : épic 1 écrit ; reste à valider l'environnement Docker (1.1) et la première exécution de la CI (1.4).
+> Avancement : épic 1 terminé (environnement Docker rootless et CI validés le 31/12/2026). Prochaine étape : épic 2.
 
 ## 1. Périmètre du MVP
 

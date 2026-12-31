@@ -217,7 +217,7 @@ seul un remboursement déclaré effectué est enregistré.
 
 | Service | Production | Développement |
 |---|---|---|
-| `nginx` | Frontend compilé et relais PHP-FPM | Relais PHP-FPM, port 8080 |
+| `nginx` | Frontend compilé et relais PHP-FPM | Relais PHP-FPM, port 8081 |
 | `app` | PHP-FPM, utilisateur non root | Idem, sources montées |
 | `worker` | `queue:work` | Idem |
 | `scheduler` | `schedule:work` (rappels, purges) | À la demande |

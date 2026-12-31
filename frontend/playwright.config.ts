@@ -14,9 +14,9 @@ export default defineConfig({
   // Reutilise l'environnement Docker s'il tourne deja, sinon demarre les serveurs.
   webServer: [
     {
-      command: 'php artisan serve --host=127.0.0.1 --port=8080',
+      command: 'php artisan serve --host=127.0.0.1 --port=8081',
       cwd: '../backend',
-      url: 'http://127.0.0.1:8080/api/v1/health',
+      url: 'http://127.0.0.1:8081/api/v1/health',
       reuseExistingServer: !process.env.CI,
     },
     {

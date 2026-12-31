@@ -25,7 +25,7 @@ Le premier démarrage installe les dépendances et prend quelques minutes (`dock
 | Service | Adresse |
 |---|---|
 | Application | http://localhost:5173 |
-| API | http://localhost:8080/api/v1/health |
+| API | http://localhost:8081/api/v1/health |
 | Emails envoyés | http://localhost:8025 |
 
 Les commandes de test sont décrites dans [CONTRIBUTING.md](CONTRIBUTING.md).
