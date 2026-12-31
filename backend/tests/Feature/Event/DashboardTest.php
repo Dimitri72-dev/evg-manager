@@ -27,6 +27,7 @@ it('affiche un evenement vide sans erreur', function (): void {
     $this->getJson("/api/v1/events/$id/dashboard")->assertOk()->assertExactJson(['data' => [
         'countdown' => ['state' => 'undated', 'days' => null],
         'participants' => ['total' => 1, 'invited' => 0, 'pending' => 0, 'confirmed' => 1, 'declined' => 0],
+        'join_requests' => 0,
         'finances' => ['planned_cents' => 0, 'spent_cents' => 0, 'contributions_due_cents' => 0, 'contributions_paid_cents' => 0],
         'tasks' => ['total' => 0, 'open' => 0, 'overdue' => 0, 'urgent' => []],
         'checklist' => [

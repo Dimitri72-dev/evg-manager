@@ -11,6 +11,11 @@ return [
     'cannot_invite' => 'Un participant de la liste ne peut pas être invité par email. Rechargez la page et vérifiez les adresses.',
     'too_many_invitations' => 'La limite d\'invitations par jour est atteinte. Réessayez demain ou transmettez un lien privé.',
 
+    'join' => [
+        'too_many_links' => 'Vous avez déjà cinq liens de groupe actifs. Révoquez-en un avant d\'en créer un autre.',
+        'cannot_approve' => 'Cette adresse est celle d\'un organisateur ou du futur marié : la demande ne peut pas être acceptée.',
+    ],
+
     'mail' => [
         'subject' => 'Invitation : :event',
         'greeting' => 'Salut :name !',

@@ -158,8 +158,10 @@ d'attente. Après trois essais infructueux, le lien est révoqué et l'échec af
 acceptée par le serveur d'envoi : un rejet ultérieur (adresse inexistante chez un autre fournisseur) n'est pas détecté.
 Le futur marié n'est jamais invité par email. Les envois sont limités par jour, par organisateur et par destinataire.
 
-**Lien de groupe** (à venir) : révocable et expirable, il permet de s'inscrire soi-même. La demande est soumise à
-validation et ne montre jamais la liste des participants.
+**Lien de groupe** : `/rejoindre#<jeton>`, révocable, valable `JOIN_LINK_DAYS` (30 jours) et 100 demandes. Il ne montre que le nom
+de l'événement et permet de demander à participer. La réponse est la même que l'adresse soit connue ou non, pour ne révéler
+aucun participant. Une fois la demande acceptée, le lien privé part par email : seul le titulaire de l'adresse le reçoit.
+Une demande portant l'adresse du futur marié ou d'un organisateur ne peut pas être acceptée.
 
 ### 5.2 Isolation des événements
 

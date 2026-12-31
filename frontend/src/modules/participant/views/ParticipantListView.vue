@@ -11,6 +11,8 @@ import { eventApi } from '@/modules/event/api'
 import { participantApi } from '../api'
 import AddParticipantForm from '../components/AddParticipantForm.vue'
 import InviteByEmail from '../components/InviteByEmail.vue'
+import JoinLinks from '../components/JoinLinks.vue'
+import JoinRequests from '../components/JoinRequests.vue'
 
 const props = defineProps<{ eventId: string }>()
 
@@ -31,6 +33,7 @@ const {
 <template>
   <AppLayout :title="t('participant.title')">
     <p v-if="event" class="text-lg break-words">{{ event.name }}</p>
+    <JoinRequests v-if="event?.can.manage_participants" :event-id="eventId" @approved="refresh" />
     <AsyncState :state="state" @retry="load">
       <ul class="grid gap-3">
         <li v-for="participant in participants" :key="participant.id">
@@ -61,6 +64,7 @@ const {
       <template v-if="event?.can.manage_participants">
         <AddParticipantForm :event-id="eventId" @added="refresh" />
         <InviteByEmail :event-id="eventId" :participants="participants" @refresh="refresh" />
+        <JoinLinks :event-id="eventId" :event-name="event.name" />
       </template>
     </AsyncState>
     <RouterLink :to="{ name: 'event', params: { id: eventId } }" class="font-semibold text-violet-800 underline">

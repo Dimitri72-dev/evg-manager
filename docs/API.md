@@ -68,8 +68,8 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 3 | `/participants/{p}/access-tokens` | `GET`, `POST` (lien affiché une seule fois ; `confirm_honoree: true` exigé pour le futur marié), `DELETE /{id}` |
 | 3 | `/invitations` | `POST` `{participant_ids}` : met les emails en file d'attente (202) ; le résultat se lit dans `invitation_status` de chaque participant |
 | 3 | `/date-options` | `GET` (réponses par date, meilleure date, réponses attendues), `POST` `{starts_on, ends_on}`, `DELETE /{id}` ; `PUT /{id}/answer` `{answer: yes\|maybe\|no}`, ouvert à tous les organisateurs |
-| 3 | `/join-links` | `GET`, `POST`, `DELETE /{id}` |
-| 3 | `/join-requests` | `GET`, `POST /{id}/approve`, `POST /{id}/reject` |
+| 3 | `/join-links` | `GET`, `POST` (adresse renvoyée une seule fois), `DELETE /{id}` |
+| 3 | `/join-requests` | `GET`, `POST /{id}/approve` (envoie le lien privé par email), `DELETE /{id}` (refus) ; permission `participants`, lecture comprise |
 | 3 | `/date-options` | CRUD, avec le résumé des réponses |
 | 3 | `/activities` | `GET`, `POST`, `PUT /{id}` (fiche complète), `DELETE /{id}` (409 si au planning), `PUT /order` `{ids}` |
 | 3 | `/planning` | `GET`, `POST`, `PUT /{id}` (étape complète), `DELETE /{id}` ; exports `ics` et `pdf` prévus en 0.2 |
@@ -121,6 +121,7 @@ Tableau de bord, `GET /events/{event}/dashboard` (`days` : jours restants dans l
     "countdown": { "state": "upcoming", "days": 42 },
     "participants": { "total": 6, "invited": 2, "pending": 0, "confirmed": 3, "declined": 1 },
     "finances": { "planned_cents": 70000, "spent_cents": 12000, "contributions_due_cents": 70000, "contributions_paid_cents": 20000 },
+    "join_requests": 1,
     "tasks": { "total": 8, "open": 3, "overdue": 1, "urgent": [{ "id": "…", "title": "Louer un van", "due_on": "2027-05-01", "urgency": "overdue" }] },
     "checklist": [{ "key": "date", "done": true }, { "key": "location", "done": false }]
   }
@@ -160,8 +161,9 @@ PUT    /guest/trips/{trip}/seat       prend une place (409 : complet, parti ou v
 GET    /guest/polls                   sondages qui lui sont destines ; totaux apres son vote, jamais les votants
 PUT    /guest/polls/{poll}/vote       {option_ids} : remplace son vote, liste vide pour le retirer
 GET    /guest/gallery                 POST /guest/gallery (phase 6)
-POST   /join                          demande via un lien de groupe
+POST   /join/preview                  {token} -> nom de l'evenement seulement
+POST   /join                          {token, display_name, email} : demande soumise a validation, toujours 202
 ```
 
-Les routes sans phase indiquée existent, sauf `/join`, prévue en phase 3. Pour le futur marié,
+Les routes sans phase indiquée existent. Pour le futur marié,
 `location`, `description` et `practical_info` sont absents de la réponse.

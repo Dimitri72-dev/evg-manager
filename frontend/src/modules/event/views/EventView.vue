@@ -30,7 +30,7 @@ const event = computed(() => data.value?.event)
       <template v-if="data && event">
         <EventFacts :event="event" class="text-lg" />
         <EventCountdown :countdown="data.dashboard.countdown" />
-        <ParticipantSummary :event-id="event.id" :participants="data.dashboard.participants" />
+        <ParticipantSummary :event-id="event.id" :participants="data.dashboard.participants" :join-requests="data.dashboard.join_requests" />
         <LinksCard
           v-if="!event.starts_at"
           :event-id="event.id"
