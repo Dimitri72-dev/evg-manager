@@ -10,6 +10,7 @@ import AppLayout from '@/layouts/AppLayout.vue'
 import { eventApi } from '@/modules/event/api'
 import { participantApi } from '../api'
 import AddParticipantForm from '../components/AddParticipantForm.vue'
+import InviteByEmail from '../components/InviteByEmail.vue'
 
 const props = defineProps<{ eventId: string }>()
 
@@ -57,7 +58,10 @@ const {
       <AppButton v-if="hasMore" variant="secondary" :pending="pending" @click="loadMore">
         {{ t('common.more') }}
       </AppButton>
-      <AddParticipantForm v-if="event?.can.manage_participants" :event-id="eventId" @added="refresh" />
+      <template v-if="event?.can.manage_participants">
+        <AddParticipantForm :event-id="eventId" @added="refresh" />
+        <InviteByEmail :event-id="eventId" :participants="participants" @refresh="refresh" />
+      </template>
     </AsyncState>
     <RouterLink :to="{ name: 'event', params: { id: eventId } }" class="font-semibold text-violet-800 underline">
       {{ t('participant.back') }}

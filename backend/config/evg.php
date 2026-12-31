@@ -14,4 +14,10 @@ return [
     */
     'access_link_days' => (int) env('ACCESS_LINK_DAYS', 365),
 
+    /*
+    | Invitations par email permises par jour, pour un organisateur puis pour une meme adresse.
+    */
+    'invitations_per_day' => (int) env('INVITATIONS_PER_DAY', 200),
+    'invitations_per_recipient_per_day' => (int) env('INVITATIONS_PER_RECIPIENT_PER_DAY', 5),
+
 ];

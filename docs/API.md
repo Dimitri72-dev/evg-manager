@@ -60,7 +60,7 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 2 | `/dashboard` | `GET` |
 | 3 | `/participants` | CRUD |
 | 3 | `/participants/{p}/access-tokens` | `GET`, `POST` (lien affiché une seule fois ; `confirm_honoree: true` exigé pour le futur marié), `DELETE /{id}` |
-| 3 | `/invitations` | `POST` : envoi des emails à une liste de participants |
+| 3 | `/invitations` | `POST` `{participant_ids}` : met les emails en file d'attente (202) ; le résultat se lit dans `invitation_status` de chaque participant |
 | 3 | `/join-links` | `GET`, `POST`, `DELETE /{id}` |
 | 3 | `/join-requests` | `GET`, `POST /{id}/approve`, `POST /{id}/reject` |
 | 3 | `/date-options` | CRUD, avec le résumé des réponses |

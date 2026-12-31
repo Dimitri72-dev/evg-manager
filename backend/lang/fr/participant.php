@@ -8,4 +8,16 @@ return [
     'confirm_honoree' => 'Confirmez que vous voulez donner un accès au futur marié.',
     'organizer_required' => 'La fiche d\'un organisateur ne peut pas être supprimée.',
     'invalid_link' => 'Ce lien n\'est plus valable. Demandez-en un nouveau à l\'organisateur.',
+    'cannot_invite' => 'Un participant de la liste ne peut pas être invité par email. Rechargez la page et vérifiez les adresses.',
+    'too_many_invitations' => 'La limite d\'invitations par jour est atteinte. Réessayez demain ou transmettez un lien privé.',
+
+    'mail' => [
+        'subject' => 'Invitation : :event',
+        'greeting' => 'Salut :name !',
+        'intro' => ':organizer t\'invite à « :event ». Dis-nous si tu viens, sans créer de compte.',
+        'action' => 'Voir l\'invitation et répondre',
+        'personal' => 'Ce lien est personnel : ne le transfère pas.',
+        'ignore' => 'Si cette invitation ne te concerne pas, ignore cet email.',
+        'salutation' => 'À bientôt !',
+    ],
 ];

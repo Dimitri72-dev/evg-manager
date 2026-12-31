@@ -4,8 +4,8 @@ import { expect, type APIRequestContext, type Page } from '@playwright/test'
 
 const MAILPIT = 'http://127.0.0.1:8025/api/v1'
 
-/** Attend l'email adresse a ce destinataire et renvoie le lien vers l'application. */
-export async function readLink(request: APIRequestContext, email: string): Promise<string> {
+/** Attend l'email adresse a ce destinataire et renvoie son lien vers cette page de l'application. */
+export async function readLink(request: APIRequestContext, email: string, path = '/mot-de-passe'): Promise<string> {
   let link = ''
   await expect(async () => {
     const search = await request.get(`${MAILPIT}/search`, { params: { query: `to:${email}` } })
@@ -13,7 +13,7 @@ export async function readLink(request: APIRequestContext, email: string): Promi
     expect(messages).toHaveLength(1)
     const message = await request.get(`${MAILPIT}/message/${messages[0]!.ID}`)
     const { Text } = (await message.json()) as { Text: string }
-    link = /http:\/\/localhost:5173\/mot-de-passe#[^\s)\]]+/.exec(Text)?.[0] ?? ''
+    link = new RegExp(`http://localhost:5173${path}#[^\\s)\\]]+`).exec(Text)?.[0] ?? ''
     expect(link).not.toBe('')
   }).toPass({ timeout: 20_000 })
   return link

@@ -40,6 +40,11 @@ final readonly class SaveParticipant
                 $participant->responded_at = $participant->status->isAnswer() ? now()->toImmutable() : null;
             }
 
+            // Le suivi concerne l'ancienne adresse : la nouvelle n'a encore rien recu.
+            if ($participant->exists && $participant->isDirty('email')) {
+                $participant->fill(['invitation_status' => null, 'invitation_sent_at' => null]);
+            }
+
             $becomesHonoree = $participant->exists && $participant->is_honoree && $participant->isDirty('is_honoree');
             $participant->save();
 

@@ -16,6 +16,9 @@ export interface Participant {
   responded_at: string | null
   is_honoree: boolean
   is_organizer: boolean
+  can_be_invited: boolean
+  invitation_status: 'sending' | 'sent' | 'failed' | null
+  invitation_sent_at: string | null
   guest_notes: string | null
   internal_notes: string | null
 }
@@ -46,6 +49,8 @@ export const participantApi = {
   update: (eventId: string, id: string, input: ParticipantInput) =>
     http.patch<{ data: Participant }>(one(eventId, id), input).then(unwrap),
   remove: (eventId: string, id: string) => http.delete<void>(one(eventId, id)),
+  invite: (eventId: string, ids: string[]) =>
+    http.post<void>(`/events/${encodeURIComponent(eventId)}/invitations`, { participant_ids: ids }),
   links: (eventId: string, id: string) =>
     http.get<{ data: AccessLink[] }>(`${one(eventId, id)}/access-tokens`).then(unwrap),
   createLink: (eventId: string, id: string, confirmHonoree: boolean) =>

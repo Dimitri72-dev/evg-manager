@@ -207,6 +207,17 @@
       "start": "Retirer ce participant…",
       "intro": "Sa fiche et ses liens seront effacés.",
       "confirm": "Retirer définitivement"
+    },
+    "invite": {
+      "title": "Inviter par email",
+      "intro": "Chaque personne reçoit son lien privé. Le futur marié n'est jamais dans cette liste : son lien se crée depuis sa fiche.",
+      "empty": "Ajoutez une adresse email à un participant pour pouvoir l'inviter ici.",
+      "none": "Pas encore invité",
+      "sending": "Envoi en cours…",
+      "sent": "Envoyée le {date}",
+      "failed": "Échec de l'envoi : vérifiez l'adresse",
+      "submit": "Envoyer l'invitation | Envoyer {count} invitations",
+      "requested": "Envoi demandé. Le résultat s'affiche ci-dessus."
     }
   },
   "guest": {

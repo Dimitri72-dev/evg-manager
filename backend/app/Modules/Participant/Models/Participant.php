@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Participant\Models;
 
 use App\Modules\Event\Models\Event;
+use App\Modules\Participant\Enums\InvitationStatus;
 use App\Modules\Participant\Enums\ParticipantStatus;
 use Carbon\CarbonImmutable;
 use Database\Factories\ParticipantFactory;
@@ -28,11 +29,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property ParticipantStatus $status
  * @property CarbonImmutable|null $responded_at
  * @property bool $is_honoree futur marie
+ * @property InvitationStatus|null $invitation_status derniere invitation par email
+ * @property CarbonImmutable|null $invitation_sent_at
  * @property string|null $guest_notes saisies par le participant
  * @property string|null $internal_notes reservees aux organisateurs, jamais montrees au participant
  * @property-read Event $event
  */
-#[Fillable(['event_id', 'user_id', 'display_name', 'email', 'phone', 'status', 'responded_at', 'is_honoree', 'guest_notes', 'internal_notes'])]
+#[Fillable(['event_id', 'user_id', 'display_name', 'email', 'phone', 'status', 'responded_at', 'is_honoree', 'guest_notes', 'internal_notes', 'invitation_status', 'invitation_sent_at'])]
 #[UseFactory(ParticipantFactory::class)]
 class Participant extends Model
 {
@@ -72,6 +75,16 @@ class Participant extends Model
     }
 
     /**
+     * Indique si un lien peut lui etre envoye par email.
+     *
+     * Le lien du futur marie exige un accord explicite : il n'est jamais envoye avec les autres.
+     */
+    public function canBeInvitedByEmail(): bool
+    {
+        return $this->email !== null && ! $this->is_honoree && ! $this->isOrganizer();
+    }
+
+    /**
      * Conversions de types des attributs.
      *
      * @return array<string, string>
@@ -82,6 +95,8 @@ class Participant extends Model
             'status' => ParticipantStatus::class,
             'is_honoree' => 'boolean',
             'responded_at' => 'immutable_datetime',
+            'invitation_status' => InvitationStatus::class,
+            'invitation_sent_at' => 'immutable_datetime',
         ];
     }
 }
