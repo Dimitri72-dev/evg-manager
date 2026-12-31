@@ -181,6 +181,8 @@ une route ajoutée sans protection casse donc l'intégration continue.
 | `co_organizer` | Événement | Consultation de tout l'événement ; modification selon ses permissions : `details`, `participants`, `program`, `finances`. |
 | Participant | Événement | Lecture des contenus publiés, réponses, ses propres finances. |
 
+Les tâches sont ouvertes à tous les organisateurs, et invisibles des participants.
+
 Seul l'`owner` gère les co-organisateurs. Une invitation vise une adresse email et ne contient aucun jeton : elle n'apparaît
 que dans le compte qui a confirmé cette adresse, pendant 30 jours. Celle du futur marié est refusée. Un test vérifie que
 chaque route d'écriture d'un événement exige un droit précis. Retirer un co-organisateur coupe son accès dès la requête

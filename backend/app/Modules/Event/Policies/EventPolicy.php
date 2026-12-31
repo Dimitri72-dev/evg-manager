@@ -55,6 +55,14 @@ final class EventPolicy
     }
 
     /**
+     * Gestion des taches : tous les membres, car la preparation se partage.
+     */
+    public function manageTasks(User $user, Event $event): bool
+    {
+        return $event->memberFor($user) !== null;
+    }
+
+    /**
      * Gestion des co-organisateurs : organisateur principal, sans delegation possible.
      */
     public function manageMembers(User $user, Event $event): bool

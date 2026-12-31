@@ -12,6 +12,7 @@ import FinanceFacts from '../components/FinanceFacts.vue'
 import LeaveEvent from '../components/LeaveEvent.vue'
 import LinksCard from '../components/LinksCard.vue'
 import ParticipantSummary from '../components/ParticipantSummary.vue'
+import TaskFacts from '../components/TaskFacts.vue'
 
 const props = defineProps<{ id: string }>()
 
@@ -30,6 +31,14 @@ const event = computed(() => data.value?.event)
         <EventFacts :event="event" class="text-lg" />
         <EventCountdown :countdown="data.dashboard.countdown" />
         <ParticipantSummary :event-id="event.id" :participants="data.dashboard.participants" />
+        <LinksCard
+          :event-id="event.id"
+          :title="t('task.title')"
+          :intro="t('task.intro')"
+          :links="[{ name: 'tasks', label: t('task.link') }]"
+        >
+          <TaskFacts :event-id="event.id" :tasks="data.dashboard.tasks" />
+        </LinksCard>
         <LinksCard
           :event-id="event.id"
           :title="t('program.title')"
