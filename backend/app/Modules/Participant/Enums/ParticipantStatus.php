@@ -18,4 +18,12 @@ enum ParticipantStatus: string
     case Confirmed = 'confirmed';
 
     case Declined = 'declined';
+
+    /**
+     * Indique si le participant a tranche.
+     */
+    public function isAnswer(): bool
+    {
+        return $this === self::Confirmed || $this === self::Declined;
+    }
 }

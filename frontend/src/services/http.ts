@@ -74,7 +74,8 @@ async function request<T>(method: Method, path: string, body?: unknown): Promise
 
   const payload: unknown = response.status === 204 ? undefined : await response.json().catch(() => undefined)
 
-  if (response.status === 401) {
+  // Un lien prive refuse ne concerne pas la session de l'utilisateur connecte.
+  if (response.status === 401 && !path.startsWith('/guest/')) {
     onUnauthorized()
   }
 

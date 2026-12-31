@@ -30,6 +30,14 @@ final class EventPolicy
     }
 
     /**
+     * Gestion des participants et de leurs liens : organisateur principal, puis permissions en phase 5.
+     */
+    public function manageParticipants(User $user, Event $event): bool
+    {
+        return $event->roleOf($user) === EventRole::Owner;
+    }
+
+    /**
      * Suppression : organisateur principal.
      */
     public function delete(User $user, Event $event): bool

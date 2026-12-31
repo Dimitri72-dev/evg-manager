@@ -59,7 +59,7 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 2 | `/events` | CRUD (liste : mes événements) |
 | 2 | `/dashboard` | `GET` |
 | 3 | `/participants` | CRUD |
-| 3 | `/participants/{p}/access-tokens` | `GET`, `POST` (lien affiché une seule fois), `DELETE /{id}` |
+| 3 | `/participants/{p}/access-tokens` | `GET`, `POST` (lien affiché une seule fois ; `confirm_honoree: true` exigé pour le futur marié), `DELETE /{id}` |
 | 3 | `/invitations` | `POST` : envoi des emails à une liste de participants |
 | 3 | `/join-links` | `GET`, `POST`, `DELETE /{id}` |
 | 3 | `/join-requests` | `GET`, `POST /{id}/approve`, `POST /{id}/reject` |
@@ -126,14 +126,17 @@ Supprimer son compte renvoie 409 tant que l'on est organisateur principal d'un �
 L'événement et le participant viennent de la session, **jamais de l'URL** : il n'y a aucun identifiant à falsifier.
 
 ```text
-POST   /guest/session                 echange du jeton contre un cookie
-DELETE /guest/session
-GET    /guest/event                   infos, programme, activites selon la visibilite
-GET    /guest/me                      PATCH /guest/me (coordonnees, remarques)
-PUT    /guest/rsvp                    presence
+POST   /guest/session                 {token} -> espace, depose le cookie
+GET    /guest/session                 espace : sa fiche et l'evenement
+DELETE /guest/session                 oublie le participant sur cet appareil
+PUT    /guest/rsvp                    {status: confirmed|pending|declined}
+PATCH  /guest/me                      {email, phone, guest_notes}
 PUT    /guest/date-answers            disponibilites
 GET    /guest/finances                ses cotisations, ses parts, son solde (phase 4)
 GET    /guest/polls                   PUT /guest/polls/{poll}/vote (phase 5)
 GET    /guest/gallery                 POST /guest/gallery (phase 6)
 POST   /join                          demande via un lien de groupe
 ```
+
+Les routes sans phase indiquée existent, sauf `/guest/date-answers` et `/join`, prévues en phase 3. Pour le futur marié,
+`location`, `description` et `practical_info` sont absents de la réponse.

@@ -9,6 +9,8 @@ namespace App\Shared\Audit;
  */
 enum AuditAction: string
 {
+    case AccessLinkCreated = 'access_link.created';
+    case AccessLinkRevoked = 'access_link.revoked';
     case AccountCreated = 'account.created';
     case AccountDeleted = 'account.deleted';
     case AccountDisabled = 'account.disabled';
@@ -20,5 +22,6 @@ enum AuditAction: string
     case LoginSucceeded = 'auth.login_succeeded';
     case LoginFailed = 'auth.login_failed';
     case LoggedOut = 'auth.logged_out';
+    case ParticipantDeleted = 'participant.deleted';
     case PasswordChanged = 'auth.password_changed';
 }

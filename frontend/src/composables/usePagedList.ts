@@ -33,6 +33,8 @@ export function usePagedList<T>(fetchPage: (page: number) => Promise<Page<T>>) {
     items,
     state,
     load,
+    /** Recharge la premiere page sans masquer la liste ni les formulaires affiches. */
+    refresh: () => submit(() => loadPage(1)),
     hasMore: computed(() => page.value < lastPage.value),
     loadMore: () => submit(() => loadPage(page.value + 1)),
     pending,

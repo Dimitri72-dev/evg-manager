@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import AppButton from '@/components/AppButton.vue'
 import FormMessage from '@/components/FormMessage.vue'
 import TextField from '@/components/TextField.vue'
 import { useForm } from '@/composables/useForm'
+import { useSecretFragment } from '@/composables/useSecretFragment'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import { useSessionStore } from '@/stores/session'
 import { userApi } from '../api'
@@ -15,11 +16,9 @@ const router = useRouter()
 const session = useSessionStore()
 const { pending, errors, failure, submit } = useForm()
 
-// Le jeton est lu une fois, puis retire de la barre d'adresse et de l'historique.
-const fragment = new URLSearchParams(useRoute().hash.slice(1))
+const fragment = new URLSearchParams(useSecretFragment())
 const token = fragment.get('token') ?? ''
 const email = fragment.get('email') ?? ''
-window.history.replaceState(window.history.state, '', window.location.pathname)
 
 const password = ref('')
 const linkError = computed(() =>

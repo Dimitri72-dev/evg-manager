@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, http } from './http'
+import { ApiError, http, setUnauthorizedHandler } from './http'
 
 /** Remplace fetch par une suite de reponses predefinies. */
 function mockFetch(...responses: Response[]) {
@@ -53,6 +53,17 @@ describe('http', () => {
 
     await expect(http.post('/events')).rejects.toMatchObject({ status: 419 })
     expect(mock).toHaveBeenCalledTimes(3)
+  })
+
+  it('ne ferme pas la session de l\'organisateur quand un lien prive est refuse', async () => {
+    const handler = vi.fn()
+    setUnauthorizedHandler(handler)
+    mockFetch(json({}, 401), json({}, 401))
+
+    await http.get('/guest/session').catch(() => undefined)
+    expect(handler).not.toHaveBeenCalled()
+    await http.get('/events').catch(() => undefined)
+    expect(handler).toHaveBeenCalledOnce()
   })
 
   it('transmet les erreurs de validation', async () => {

@@ -73,6 +73,7 @@ async function send(): Promise<void> {
     <TextArea
       v-model="fields.description"
       :label="t('event.description')"
+      :hint="t('event.descriptionHint')"
       :error="errors.description"
     />
     <TextArea
