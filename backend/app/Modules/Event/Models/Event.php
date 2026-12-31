@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Event\Models;
 
+use App\Modules\Accommodation\Models\Accommodation;
 use App\Modules\Activity\Models\Activity;
 use App\Modules\Event\Enums\EventRole;
 use App\Modules\Finance\Models\BudgetLine;
@@ -115,6 +116,16 @@ class Event extends Model
     public function polls(): HasMany
     {
         return $this->hasMany(Poll::class);
+    }
+
+    /**
+     * Logements.
+     *
+     * @return HasMany<Accommodation, $this>
+     */
+    public function accommodations(): HasMany
+    {
+        return $this->hasMany(Accommodation::class);
     }
 
     /**

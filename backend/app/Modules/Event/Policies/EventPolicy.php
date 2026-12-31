@@ -47,6 +47,14 @@ final class EventPolicy
     }
 
     /**
+     * Gestion des logements et des chambres.
+     */
+    public function manageLogistics(User $user, Event $event): bool
+    {
+        return $this->allows($user, $event, EventPermission::Logistics);
+    }
+
+    /**
      * Gestion du budget, des depenses, des remboursements et de la cloture.
      */
     public function manageFinances(User $user, Event $event): bool

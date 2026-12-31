@@ -502,6 +502,7 @@
       "details": "Les informations de l'événement",
       "participants": "Les participants et leurs invitations",
       "program": "Les activités, le planning et les sondages",
+      "logistics": "L'hébergement",
       "finances": "Le budget et les comptes"
     },
     "remove": {
@@ -630,5 +631,61 @@
     "anonymousResults": "Les résultats s'afficheront à la clôture.",
     "tooFew": "Moins de 3 votants : le détail reste caché pour protéger l'anonymat.",
     "failed": "Les sondages n'ont pas pu être chargés."
+  },
+  "accommodation": {
+    "title": "Hébergement",
+    "intro": "Qui dort où, et comment entrer.",
+    "link": "Voir l'hébergement",
+    "back": "Retour à l'hébergement",
+    "empty": "Aucun logement pour l'instant.",
+    "add": "Ajouter un logement",
+    "new": "Nouveau logement",
+    "edit": "Modifier le logement",
+    "name": "Nom",
+    "address": "Adresse",
+    "description": "Description",
+    "checkIn": "Arrivée",
+    "checkOut": "Départ",
+    "dateHint": "À l'heure du lieu.",
+    "capacity": "Nombre de couchages",
+    "capacityHint": "Facultatif. Les chambres ne pourront pas en totaliser davantage.",
+    "beds": "{count} couchage | {count} couchages",
+    "access": "Informations d'accès",
+    "accessHint": "Code, boîte à clés… Visibles des seuls participants qui ont confirmé leur venue.",
+    "organizersOnly": "Réservé aux organisateurs",
+    "price": "Prix total, en euros",
+    "invalidAmount": "Indiquez un montant, par exemple 450.",
+    "owner": "Coordonnées du propriétaire",
+    "booking": "Informations de réservation",
+    "withoutBed": "Ont confirmé, mais n'ont pas de lit ici : {names}",
+    "everyoneHoused": "Tous les confirmés ont un lit.",
+    "delete": {
+      "start": "Supprimer ce logement…",
+      "confirm": "Supprimer avec ses chambres"
+    },
+    "room": {
+      "add": "Ajouter une chambre",
+      "new": "Nouvelle chambre",
+      "edit": "Modifier la chambre",
+      "editNamed": "Modifier {name}",
+      "name": "Nom de la chambre",
+      "beds": "Couchages",
+      "bedsHint": "Un lit double compte pour deux.",
+      "occupants": "Occupants",
+      "taken": "{count} sur {beds}",
+      "free": "Libre",
+      "elsewhere": "dort dans : {room}",
+      "declined": "ne vient pas",
+      "nobody": "Ajoutez d'abord des participants.",
+      "delete": {
+        "start": "Supprimer cette chambre…",
+        "confirm": "Supprimer définitivement"
+      }
+    },
+    "guest": {
+      "title": "Où dormir",
+      "room": "Ta chambre : {name}",
+      "failed": "L'hébergement n'a pas pu être chargé."
+    }
   }
 }

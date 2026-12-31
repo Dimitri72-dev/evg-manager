@@ -47,7 +47,7 @@ describe('invitation', function (): void {
 
         $this->getJson($this->url)->assertOk()->assertJsonPath('data.can', [
             'update' => false, 'manage_participants' => false, 'manage_program' => true,
-            'manage_finances' => false, 'manage_members' => false, 'delete' => false,
+            'manage_logistics' => false, 'manage_finances' => false, 'manage_members' => false, 'delete' => false,
         ]);
         expect(MemberInvitation::count())->toBe(0)
             ->and(Participant::where('user_id', $this->helper->id)->sole()->status)->toBe(ParticipantStatus::Confirmed);
@@ -129,7 +129,7 @@ describe('permissions', function (): void {
         ($this->join)([$permission]);
         $can = $this->actingAs($this->helper)->getJson($this->url)->json('data.can');
         expect(array_keys(array_filter($can)))->toBe([$right]);
-    })->with([['details', 'update'], ['participants', 'manage_participants'], ['program', 'manage_program'], ['finances', 'manage_finances']]);
+    })->with([['details', 'update'], ['participants', 'manage_participants'], ['program', 'manage_program'], ['logistics', 'manage_logistics'], ['finances', 'manage_finances']]);
 
     it('s\'applique reellement aux requetes', function (): void {
         ($this->join)(['participants', 'details']);
@@ -142,7 +142,7 @@ describe('permissions', function (): void {
     });
 
     it('exige un droit precis sur chaque route d\'ecriture', function (): void {
-        $rights = ['update', 'delete', 'manageMembers', 'manageParticipants', 'manageProgram', 'manageFinances', 'manageTasks', 'vote'];
+        $rights = ['update', 'delete', 'manageMembers', 'manageParticipants', 'manageProgram', 'manageLogistics', 'manageFinances', 'manageTasks', 'vote'];
         $open = collect(Route::getRoutes()->getRoutes())
             ->filter(fn (LaravelRoute $route): bool => str_contains($route->uri(), '{event}') && array_diff($route->methods(), ['GET', 'HEAD']) !== [])
             ->reject(fn (LaravelRoute $route): bool => array_intersect($route->gatherMiddleware(), array_map(fn (string $right): string => "can:$right,event", $rights)) !== [])
