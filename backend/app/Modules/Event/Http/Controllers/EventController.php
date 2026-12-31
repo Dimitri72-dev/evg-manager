@@ -15,6 +15,7 @@ use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Evenements de l'utilisateur connecte.
@@ -54,7 +55,8 @@ final class EventController
      */
     public function update(EventRequest $request, Event $event): EventResource
     {
-        $event->update($request->eventData());
+        // Un changement de fuseau modifie aussi le planning : tout ou rien.
+        DB::transaction(fn (): bool => $event->update($request->eventData()));
 
         return new EventResource($event);
     }

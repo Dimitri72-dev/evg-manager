@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Event\Http\Requests;
 
 use App\Modules\Event\Models\Event;
+use App\Shared\Http\LocalTime;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Arr;
@@ -17,8 +18,6 @@ use Illuminate\Validation\Validator;
  */
 final class EventRequest extends FormRequest
 {
-    private const LOCAL_FORMAT = 'Y-m-d\TH:i';
-
     /**
      * Regles de validation.
      *
@@ -26,7 +25,7 @@ final class EventRequest extends FormRequest
      */
     public function rules(): array
     {
-        $date = ['nullable', 'date_format:'.self::LOCAL_FORMAT, 'after_or_equal:2000-01-01', 'before:2100-01-01'];
+        $date = ['nullable', ...LocalTime::RULES];
 
         return [
             'name' => [$this->isMethod('POST') ? 'required' : 'filled', 'string', 'max:120'],
@@ -84,12 +83,9 @@ final class EventRequest extends FormRequest
      */
     private function instant(string $field): ?CarbonImmutable
     {
-        $value = $this->input($field);
         $event = $this->route('event');
         $timezone = $this->input('timezone') ?? ($event instanceof Event ? $event->timezone : 'Europe/Paris');
 
-        return is_string($value) && $value !== '' && is_string($timezone)
-            ? CarbonImmutable::createFromFormat('!'.self::LOCAL_FORMAT, $value, $timezone)?->utc()
-            : null;
+        return LocalTime::toUtc($this->input($field), $timezone);
     }
 }

@@ -31,6 +31,7 @@ it('affiche un evenement vide sans erreur', function (): void {
             ['key' => 'date', 'done' => false],
             ['key' => 'location', 'done' => false],
             ['key' => 'participants', 'done' => false],
+            ['key' => 'planning', 'done' => false],
             ['key' => 'practical_info', 'done' => false],
         ],
     ]]);

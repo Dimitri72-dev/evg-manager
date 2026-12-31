@@ -1,9 +1,8 @@
 # Roadmap et backlog
 
 > Statut : **validé le 31/12/2026**.
-> Avancement : épic 1 terminé (environnement Docker rootless et CI validés le 31/12/2026). Épic 2 terminé. Épic 3 :
-> participants (3.1), liens privés (3.2), invitations (3.3) et page participant (3.4) écrits, le programme arrivant avec le planning ;
-> prochaine étape, les activités et le planning (3.5, 3.6).
+> Avancement : épic 1 terminé (environnement Docker rootless et CI validés le 31/12/2026). Épic 2 terminé. Épic 3 : tout
+> le périmètre du MVP est écrit (3.1 à 3.6). Prochaine étape : épic 4, les finances.
 
 ## 1. Périmètre du MVP
 

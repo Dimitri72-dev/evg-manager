@@ -38,6 +38,14 @@ final class EventPolicy
     }
 
     /**
+     * Gestion des activites et du planning : organisateur principal, puis permissions en phase 5.
+     */
+    public function manageProgram(User $user, Event $event): bool
+    {
+        return $event->roleOf($user) === EventRole::Owner;
+    }
+
+    /**
      * Suppression : organisateur principal.
      */
     public function delete(User $user, Event $event): bool

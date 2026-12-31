@@ -45,3 +45,8 @@ export function formatPeriod(startsAt: string, endsAt: string | null, timeZone: 
 export function formatDay(iso: string): string {
   return new Date(iso).toLocaleDateString('fr-FR', { dateStyle: 'long' })
 }
+
+/** Presente une heure dans le fuseau de l'evenement, par exemple "09:00". */
+export function formatTime(iso: string, timeZone: string): string {
+  return new Date(iso).toLocaleTimeString('fr-FR', { timeZone, hour: '2-digit', minute: '2-digit' })
+}

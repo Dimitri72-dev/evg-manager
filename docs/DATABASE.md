@@ -110,15 +110,16 @@ S'y ajoutent les tables standard de Laravel (sessions, jobs, cache, réinitialis
 
 ## 5. Activités et planning (phase 3)
 
-**activities** : `name`, `description`, `category`, `duration_minutes`, `address`, `latitude`, `longitude`,
-`price_per_person_cents`, `price_total_cents`, `min_participants`, `max_participants`, `contact`, `website`,
-`booking_status` (`idea`, `to_book`, `booked`, `cancelled`), `booking_notes`, `position`, `visibility`.
+**activities** : `name`, `description`, `duration_minutes`, `address`, `price_per_person_cents`,
+`price_total_cents`, `min_participants`, `max_participants`, `contact`, `website`, `booking_status` (`idea`, `to_book`, `booked`, `cancelled`),
+`booking_notes`, `position`, `visibility`.
 
 **schedule_items** : `activity_id` (null), `title`, `starts_at`, `ends_at`, `travel_minutes` (trajet avant l'étape),
 `address`, `notes`, `visibility`.
 
-`visibility` vaut `organizers`, `participants` (tous sauf le futur marié, par défaut) ou `everyone`. Un créneau ne peut
-pas être plus visible que son activité.
+`visibility` vaut `organizers`, `participants` (tous sauf le futur marié, par défaut) ou `everyone`. La plus
+restrictive des visibilités de l'étape et de son activité s'applique. Les étapes d'une activité annulée sont masquées aux
+participants. Une activité présente au planning ne peut pas être supprimée. Les coordonnées GPS arriveront avec la carte (0.2).
 
 ## 6. Finances (phase 4)
 

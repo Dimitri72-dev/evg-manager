@@ -22,12 +22,26 @@ export interface GuestSpace {
   }
 }
 
+/** Etape du programme visible du participant ; les dates sont en UTC. */
+export interface GuestStep {
+  id: string
+  label: string
+  starts_at: string
+  ends_at: string | null
+  travel_minutes: number | null
+  place: string | null
+  notes: string | null
+  description: string | null
+  website: string | null
+}
+
 const unwrap = ({ data }: { data: GuestSpace }): GuestSpace => data
 
 /** Appels API de l'espace participant ; l'identite vient du cookie, jamais de l'URL. */
 export const guestApi = {
   open: (token: string) => http.post<{ data: GuestSpace }>('/guest/session', { token }).then(unwrap),
   get: () => http.get<{ data: GuestSpace }>('/guest/session').then(unwrap),
+  program: () => http.get<{ data: GuestStep[] }>('/guest/planning').then(({ data }) => data),
   leave: () => http.delete<void>('/guest/session'),
   answer: (status: Exclude<GuestStatus, 'invited'>) =>
     http.put<{ data: GuestSpace }>('/guest/rsvp', { status }).then(unwrap),

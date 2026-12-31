@@ -136,7 +136,8 @@
       "date": "Fixer la date",
       "location": "Choisir le lieu",
       "participants": "Ajouter des participants",
-      "practical_info": "Rédiger les informations pratiques"
+      "practical_info": "Rédiger les informations pratiques",
+      "planning": "Commencer le planning"
     }
   },
   "admin": {
@@ -244,6 +245,90 @@
       "body": "Ce lien a expiré ou a été désactivé. Demandes-en un nouveau à l'organisateur."
     },
     "leave": "Quitter cet espace",
-    "leaveHint": "Utile sur un appareil partagé. Ton lien restera valable."
+    "leaveHint": "Utile sur un appareil partagé. Ton lien restera valable.",
+    "program": {
+      "title": "Le programme",
+      "website": "Site internet",
+      "failed": "Le programme n'a pas pu être chargé."
+    }
+  },
+  "program": {
+    "title": "Programme",
+    "intro": "Repérez des activités, puis placez-les dans le planning.",
+    "planning": "Voir le planning",
+    "activities": "Voir les activités"
+  },
+  "visibility": {
+    "label": "Visible par",
+    "organizers": "Organisateurs seulement",
+    "participants": "Tous, sauf le futur marié",
+    "everyone": "Tout le monde, futur marié compris",
+    "hint": "Les surprises restent cachées au futur marié, même s'il a un lien."
+  },
+  "activity": {
+    "title": "Activités",
+    "empty": "Aucune activité pour l'instant.",
+    "back": "Toutes les activités",
+    "new": "Nouvelle activité",
+    "add": "Ajouter une activité",
+    "name": "Nom",
+    "description": "Description",
+    "descriptionHint": "Visible des participants dans le programme.",
+    "duration": "Durée, en minutes",
+    "address": "Adresse",
+    "pricePerPerson": "Prix par personne, en euros",
+    "priceTotal": "Prix global, en euros",
+    "invalidAmount": "Indiquez un montant, par exemple 25,50.",
+    "min": "Participants minimum",
+    "max": "Participants maximum",
+    "website": "Site internet",
+    "websiteHint": "Adresse complète, commençant par https://",
+    "organizersOnly": "Réservé aux organisateurs",
+    "contact": "Contact",
+    "bookingNotes": "Informations de réservation",
+    "booking": {
+      "label": "Réservation",
+      "idea": "Idée",
+      "to_book": "À réserver",
+      "booked": "Réservée",
+      "cancelled": "Annulée"
+    },
+    "cancelledHint": "Annulée : ses étapes sont masquées aux participants.",
+    "perPerson": "{price} par personne",
+    "total": "{price} au total",
+    "minutes": "{count} min",
+    "moveUp": "Monter {name}",
+    "moveDown": "Descendre {name}",
+    "plan": "Ajouter au planning",
+    "delete": {
+      "start": "Supprimer cette activité…",
+      "confirm": "Supprimer définitivement"
+    }
+  },
+  "planning": {
+    "title": "Planning",
+    "empty": "Le planning est vide.",
+    "back": "Retour au planning",
+    "new": "Nouvelle étape",
+    "edit": "Modifier l'étape",
+    "add": "Ajouter une étape",
+    "activity": "Activité associée",
+    "noActivity": "Aucune",
+    "stepTitle": "Intitulé",
+    "stepTitleHint": "Facultatif si une activité est associée.",
+    "start": "Début, à l'heure du lieu",
+    "end": "Fin",
+    "travelMinutes": "Trajet avant l'étape, en minutes",
+    "address": "Adresse",
+    "addressHint": "Vide : l'adresse de l'activité.",
+    "notes": "Consignes",
+    "notesHint": "Visibles des personnes choisies ci-dessous.",
+    "travel": "{count} min de trajet, départ à {time}",
+    "conflict": "Chevauche l'étape précédente, trajet compris.",
+    "restricted": "L'activité associée est moins visible : c'est son réglage qui s'applique.",
+    "delete": {
+      "start": "Retirer cette étape…",
+      "confirm": "Retirer du planning"
+    }
   }
 }

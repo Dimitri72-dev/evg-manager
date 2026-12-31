@@ -13,7 +13,7 @@ export interface EvgEvent {
   timezone: string
   currency: string
   role: 'owner' | 'co_organizer'
-  can: { update: boolean; manage_participants: boolean; delete: boolean }
+  can: { update: boolean; manage_participants: boolean; manage_program: boolean; delete: boolean }
 }
 
 /** Saisie d'un evenement ; les dates sont en heure locale de l'evenement (AAAA-MM-JJTHH:MM). */
@@ -31,7 +31,7 @@ export interface EventInput {
 export interface Dashboard {
   countdown: { state: 'undated' | 'upcoming' | 'ongoing' | 'past'; days: number | null }
   participants: Record<'total' | 'invited' | 'pending' | 'confirmed' | 'declined', number>
-  checklist: { key: 'date' | 'location' | 'participants' | 'practical_info'; done: boolean }[]
+  checklist: { key: 'date' | 'location' | 'participants' | 'planning' | 'practical_info'; done: boolean }[]
 }
 
 const path = (id: string): string => `/events/${encodeURIComponent(id)}`
