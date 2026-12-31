@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Participant\Http\Controllers\AccessTokenController;
 use App\Modules\Participant\Http\Controllers\GuestController;
+use App\Modules\Participant\Http\Controllers\InvitationController;
 use App\Modules\Participant\Http\Controllers\ParticipantController;
 use App\Modules\Participant\Http\Middleware\AuthenticateGuest;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,9 @@ Route::middleware('auth:sanctum')->prefix('events/{event}/participants')->scopeB
         Route::delete('/{participant}/access-tokens/{accessToken}', [AccessTokenController::class, 'destroy']);
     });
 });
+
+Route::post('events/{event}/invitations', [InvitationController::class, 'store'])
+    ->middleware(['auth:sanctum', 'can:manageParticipants,event']);
 
 Route::prefix('guest')->group(function (): void {
     Route::post('/session', [GuestController::class, 'open'])->middleware('throttle:auth');

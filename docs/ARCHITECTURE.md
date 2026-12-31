@@ -152,6 +152,11 @@ pendant une minute ; un tiers ne peut donc pas verrouiller le compte d'autrui.
 l'API. Désigner un participant comme futur marié révoque ses liens existants. Son espace ne contient que le nom et les dates
 de l'événement : lieu, description et informations pratiques pourraient trahir une surprise.
 
+**Invitations par email** : le worker crée le lien au moment de l'envoi ; son jeton ne passe donc jamais par la file
+d'attente. Après trois essais infructueux, le lien est révoqué et l'échec affiché à l'organisateur. « Envoyée » signifie
+acceptée par le serveur d'envoi : un rejet ultérieur (adresse inexistante chez un autre fournisseur) n'est pas détecté.
+Le futur marié n'est jamais invité par email. Les envois sont limités par jour, par organisateur et par destinataire.
+
 **Lien de groupe** (à venir) : révocable et expirable, il permet de s'inscrire soi-même. La demande est soumise à
 validation et ne montre jamais la liste des participants.
 
@@ -186,7 +191,8 @@ ouvertes, « rester connecté » et liens de mot de passe cessent tous de foncti
 
 ### 5.4 Autres mesures
 
-- Limitation de débit sur la connexion, le mot de passe oublié et l'échange de jeton.
+- Emails : toute valeur saisie par un utilisateur passe par `App\Shared\Mail\SafeText`, car leur corps est du Markdown.
+- Limitation de débit sur les invitations, la connexion, le mot de passe oublié et l'échange de jeton.
 - Réponses identiques que le compte existe ou non.
 - Fichiers stockés hors de la racine web, renommés, contrôlés sur leur type réel, servis après vérification des droits.
 - En-têtes CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`.

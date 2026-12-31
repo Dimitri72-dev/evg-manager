@@ -89,6 +89,8 @@ S'y ajoutent les tables standard de Laravel (sessions, jobs, cache, réinitialis
 | `status` | varchar | `invited`, `pending`, `confirmed`, `declined` |
 | `responded_at` | timestamptz, null | |
 | `is_honoree` | boolean | Futur marié ; index unique partiel : un par événement |
+| `invitation_status` | varchar, null | Dernière invitation par email : `sending`, `sent`, `failed` ; remis à null si l'organisateur change l'adresse |
+| `invitation_sent_at` | timestamptz, null | |
 | `guest_notes` | text, null | Saisi par le participant (allergies, contraintes...) |
 | `internal_notes` | text, null | **Organisateurs uniquement** |
 | `contribution_due_cents` | bigint, défaut 0 | Cotisation attendue (phase 4) |

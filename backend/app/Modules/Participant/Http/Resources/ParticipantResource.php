@@ -31,6 +31,9 @@ final class ParticipantResource extends JsonResource
             'responded_at' => $this->responded_at?->toIso8601ZuluString(),
             'is_honoree' => $this->is_honoree,
             'is_organizer' => $this->resource->isOrganizer(),
+            'can_be_invited' => $this->resource->canBeInvitedByEmail(),
+            'invitation_status' => $this->invitation_status,
+            'invitation_sent_at' => $this->invitation_sent_at?->toIso8601ZuluString(),
             'guest_notes' => $this->guest_notes,
             'internal_notes' => $this->internal_notes,
         ];

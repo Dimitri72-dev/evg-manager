@@ -7,3 +7,9 @@ parameters:
         - app
         - database
         - routes
+
+    ignoreErrors:
+        # L'annotation de Laravel annonce une chaine, mais le gabarit accepte un Htmlable, comme line().
+        -
+            message: '#^Parameter \#1 \$greeting of method .+::greeting\(\) expects string, Illuminate\\Support\\HtmlString given\.$#'
+            path: app/Modules/*/Notifications/*

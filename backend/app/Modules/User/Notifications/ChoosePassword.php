@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\User\Notifications;
 
 use App\Modules\User\Models\User;
+use App\Shared\Mail\SafeText;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -37,7 +38,7 @@ final class ChoosePassword extends Notification
 
         return (new MailMessage)
             ->subject(__("$key.subject"))
-            ->greeting(__('account.mail.greeting', ['name' => $user->name]))
+            ->greeting(SafeText::trans('account.mail.greeting', ['name' => $user->name]))
             ->line(__("$key.intro"))
             ->action(__("$key.action"), $this->url($user))
             ->line(__('account.mail.expiry', ['minutes' => config()->integer('auth.passwords.users.expire')]))
