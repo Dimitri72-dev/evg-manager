@@ -6,7 +6,7 @@ defineOptions({ inheritAttrs: false })
 
 const props = defineProps<{
   label: string
-  type?: 'text' | 'email' | 'password' | 'datetime-local'
+  type?: 'text' | 'email' | 'password' | 'date' | 'datetime-local'
   hint?: string
   error?: string
 }>()

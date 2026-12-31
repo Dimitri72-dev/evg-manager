@@ -10,6 +10,7 @@ return [
     'before' => 'Cette date est trop lointaine.',
     'date_format' => 'Cette date n\'est pas valide.',
     'date' => 'Cette date n\'est pas valide.',
+    'different' => 'Choisissez deux personnes différentes.',
     'distinct' => 'Cette valeur est en double.',
     'email' => 'Cette adresse email n\'est pas valide.',
     'enum' => 'Cette valeur n\'est pas autorisée.',

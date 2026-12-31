@@ -25,6 +25,22 @@ export const PASSWORD = 'une phrase de passe e2e'
 /** Adresse unique, pour des tests independants les uns des autres. */
 export const newEmail = (): string => `e2e-${randomUUID()}@example.com`
 
+/** Appelle l'API avec la session de la page, pour preparer un test. */
+export async function callApi<T>(page: Page, method: string, path: string, body?: unknown): Promise<T> {
+  return page.evaluate(
+    async ([verb, url, input]) => {
+      const token = decodeURIComponent(/XSRF-TOKEN=([^;]*)/.exec(document.cookie)?.[1] ?? '')
+      const headers = { 'Content-Type': 'application/json', Accept: 'application/json', 'X-XSRF-TOKEN': token }
+      const response = await fetch(`/api/v1${url}`, { method: verb, headers, body: JSON.stringify(input) })
+      if (!response.ok) {
+        throw new Error(`${verb} ${url} : ${response.status}`)
+      }
+      return response.json()
+    },
+    [method, path, body] as const,
+  ) as Promise<T>
+}
+
 /** Cree un compte et ouvre sa session, sans passer par le formulaire d'inscription. Renvoie son email. */
 export async function signUp(page: Page, name: string): Promise<string> {
   const email = newEmail()

@@ -229,7 +229,12 @@ partagé en trois. Alice : 240 − 200 − 80 = −40. Bob et Chloé : 100 − 8
 | `custom` | Montants saisis ; leur total doit égaler la dépense. |
 
 Les centimes restants sont attribués un par un, dans un ordre stable propre à chaque dépense, afin de ne pas
-toujours pénaliser la même personne. Clôturer les comptes fige toutes les parts.
+toujours pénaliser la même personne. Clôturer les comptes fige les dépenses et toutes les parts ;
+seuls les remboursements restent possibles. Si personne n'est confirmé, une dépense `all` reste à la charge de son payeur.
+Une personne présente dans les comptes ne peut pas être supprimée.
+
+Un participant ne voit que ses propres comptes. Le nom des personnes à rembourser n'apparaît qu'après la clôture, et le futur
+marié ne reçoit aucun libellé de dépense.
 
 ### 6.3 Remboursements
 

@@ -13,7 +13,7 @@ export interface EvgEvent {
   timezone: string
   currency: string
   role: 'owner' | 'co_organizer'
-  can: { update: boolean; manage_participants: boolean; manage_program: boolean; delete: boolean }
+  can: { update: boolean; manage_participants: boolean; manage_program: boolean; manage_finances: boolean; delete: boolean }
 }
 
 /** Saisie d'un evenement ; les dates sont en heure locale de l'evenement (AAAA-MM-JJTHH:MM). */

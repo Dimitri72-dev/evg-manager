@@ -35,6 +35,20 @@ export interface GuestStep {
   website: string | null
 }
 
+/** Comptes du participant, en centimes ; un solde negatif signifie qu'il doit de l'argent. */
+export interface GuestFinances {
+  currency: string
+  is_closed: boolean
+  paid_cents: number
+  share_cents: number
+  sent_cents: number
+  received_cents: number
+  balance_cents: number
+  expenses: { label: string; spent_on: string; share_cents: number }[]
+  /** Vide jusqu'a la cloture des comptes. */
+  payments: { direction: 'send' | 'receive'; name: string; amount_cents: number }[]
+}
+
 const unwrap = ({ data }: { data: GuestSpace }): GuestSpace => data
 
 /** Appels API de l'espace participant ; l'identite vient du cookie, jamais de l'URL. */
@@ -42,6 +56,7 @@ export const guestApi = {
   open: (token: string) => http.post<{ data: GuestSpace }>('/guest/session', { token }).then(unwrap),
   get: () => http.get<{ data: GuestSpace }>('/guest/session').then(unwrap),
   program: () => http.get<{ data: GuestStep[] }>('/guest/planning').then(({ data }) => data),
+  finances: () => http.get<{ data: GuestFinances }>('/guest/finances').then(({ data }) => data),
   leave: () => http.delete<void>('/guest/session'),
   answer: (status: Exclude<GuestStatus, 'invited'>) =>
     http.put<{ data: GuestSpace }>('/guest/rsvp', { status }).then(unwrap),

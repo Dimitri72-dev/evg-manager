@@ -6,6 +6,8 @@ namespace App\Modules\Event\Models;
 
 use App\Modules\Activity\Models\Activity;
 use App\Modules\Event\Enums\EventRole;
+use App\Modules\Finance\Models\Expense;
+use App\Modules\Finance\Models\Transfer;
 use App\Modules\Participant\Models\Participant;
 use App\Modules\Planning\Models\ScheduleItem;
 use App\Modules\User\Models\User;
@@ -32,8 +34,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $ends_at
  * @property string $timezone
  * @property string $currency
+ * @property string|null $treasurer_id participant qui tient la cagnotte
+ * @property CarbonImmutable|null $accounts_closed_at
  */
-#[Fillable(['name', 'description', 'location', 'practical_info', 'starts_at', 'ends_at', 'timezone'])]
+#[Fillable(['name', 'description', 'location', 'practical_info', 'starts_at', 'ends_at', 'timezone', 'treasurer_id', 'accounts_closed_at'])]
 #[UseFactory(EventFactory::class)]
 class Event extends Model
 {
@@ -81,6 +85,26 @@ class Event extends Model
     }
 
     /**
+     * Depenses.
+     *
+     * @return HasMany<Expense, $this>
+     */
+    public function expenses(): HasMany
+    {
+        return $this->hasMany(Expense::class);
+    }
+
+    /**
+     * Versements entre participants.
+     *
+     * @return HasMany<Transfer, $this>
+     */
+    public function transfers(): HasMany
+    {
+        return $this->hasMany(Transfer::class);
+    }
+
+    /**
      * Role d'un utilisateur, ou null s'il n'est pas membre.
      */
     public function roleOf(User $user): ?EventRole
@@ -111,6 +135,7 @@ class Event extends Model
         return [
             'starts_at' => 'immutable_datetime',
             'ends_at' => 'immutable_datetime',
+            'accounts_closed_at' => 'immutable_datetime',
         ];
     }
 }

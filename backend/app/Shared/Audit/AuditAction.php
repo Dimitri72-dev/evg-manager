@@ -15,15 +15,22 @@ enum AuditAction: string
     case AccountDeleted = 'account.deleted';
     case AccountDisabled = 'account.disabled';
     case AccountEnabled = 'account.enabled';
+    case AccountsClosed = 'accounts.closed';
+    case AccountsReopened = 'accounts.reopened';
     case ActivityDeleted = 'activity.deleted';
     case AdminGranted = 'admin.granted';
     case AdminRevoked = 'admin.revoked';
     case EventCreated = 'event.created';
     case EventDeleted = 'event.deleted';
+    case ExpenseCreated = 'expense.created';
+    case ExpenseDeleted = 'expense.deleted';
+    case ExpenseUpdated = 'expense.updated';
     case LoginSucceeded = 'auth.login_succeeded';
     case LoginFailed = 'auth.login_failed';
     case LoggedOut = 'auth.logged_out';
     case ParticipantDeleted = 'participant.deleted';
     case PasswordChanged = 'auth.password_changed';
     case ScheduleItemDeleted = 'schedule_item.deleted';
+    case TransferCreated = 'transfer.created';
+    case TransferDeleted = 'transfer.deleted';
 }

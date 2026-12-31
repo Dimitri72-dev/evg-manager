@@ -250,6 +250,17 @@
       "title": "Le programme",
       "website": "Site internet",
       "failed": "Le programme n'a pas pu être chargé."
+    },
+    "finances": {
+      "title": "Mes comptes",
+      "owes": "Tu dois {amount}",
+      "receives": "On te doit {amount}",
+      "even": "Tu es à jour.",
+      "provisional": "Montant provisoire, jusqu'à la clôture des comptes.",
+      "send": "Rembourse {amount} à {name}",
+      "receive": "{name} te rembourse {amount}",
+      "shares": "Le détail de ta part",
+      "failed": "Tes comptes n'ont pas pu être chargés."
     }
   },
   "program": {
@@ -329,6 +340,103 @@
     "delete": {
       "start": "Retirer cette étape…",
       "confirm": "Retirer du planning"
+    }
+  },
+  "finance": {
+    "title": "Argent",
+    "intro": "Notez qui a payé quoi : l'application calcule qui doit rembourser qui.",
+    "expenses": "Voir les dépenses",
+    "accounts": "Voir les comptes",
+    "closed": "Comptes clos",
+    "unknown": "Participant inconnu"
+  },
+  "expense": {
+    "title": "Dépenses",
+    "empty": "Aucune dépense pour l'instant.",
+    "add": "Ajouter une dépense",
+    "new": "Nouvelle dépense",
+    "edit": "Modifier la dépense",
+    "back": "Toutes les dépenses",
+    "closedHint": "Les comptes sont clos : les dépenses ne peuvent plus être modifiées.",
+    "label": "Libellé",
+    "labelHint": "Visible des personnes concernées, sauf du futur marié.",
+    "amount": "Montant, en euros",
+    "amountRequired": "Indiquez un montant, par exemple 25,50.",
+    "spentOn": "Date",
+    "paidBy": "Payée par",
+    "description": "Notes",
+    "descriptionHint": "Réservées aux organisateurs.",
+    "paidByName": "Payée par {name}",
+    "category": {
+      "label": "Catégorie",
+      "accommodation": "Hébergement",
+      "activities": "Activités",
+      "restaurants": "Restaurants",
+      "drinks": "Boissons",
+      "transport": "Transport",
+      "groceries": "Courses",
+      "gifts": "Cadeaux",
+      "other": "Divers"
+    },
+    "split": {
+      "label": "Répartition",
+      "all": "Entre tous les confirmés",
+      "selected": "Entre certains",
+      "custom": "Montants personnalisés",
+      "allHint": "Le futur marié n'est pas compté. Les parts suivent la liste des confirmés jusqu'à la clôture.",
+      "people": "Personnes concernées",
+      "shareOf": "Part de {name}, en euros",
+      "remaining": "Reste à répartir : {amount}",
+      "exact": "Le compte est bon.",
+      "over": "Trop réparti : {amount}",
+      "count": "Partagée avec {count} personne | Partagée entre {count} personnes"
+    },
+    "delete": {
+      "start": "Supprimer cette dépense…",
+      "confirm": "Supprimer définitivement"
+    }
+  },
+  "accounts": {
+    "title": "Comptes",
+    "spent": "Dépensé au total",
+    "settled": "Tout le monde est à jour.",
+    "balances": {
+      "title": "Soldes",
+      "receives": "Doit recevoir {amount}",
+      "owes": "Doit {amount}",
+      "even": "À jour",
+      "detail": "A payé {paid} · Sa part {share}",
+      "transfers": "A remboursé {sent} · A reçu {received}"
+    },
+    "payments": {
+      "title": "Remboursements à faire",
+      "intro": "Le moins de versements possible pour que tout le monde soit à jour.",
+      "approximate": "Avec autant de personnes, il existe peut-être une solution avec moins de versements.",
+      "openWarning": "Clôturez d'abord les comptes : tant qu'ils sont ouverts, ces montants peuvent changer.",
+      "line": "{from} rembourse {amount} à {to}",
+      "done": "C'est fait",
+      "doneLabel": "C'est fait : {from} a remboursé {to}"
+    },
+    "transfers": {
+      "title": "Remboursements effectués",
+      "line": "{from} a remboursé {amount} à {to}",
+      "date": "Le {date}",
+      "remove": "Annuler",
+      "removeLabel": "Annuler le remboursement de {from} à {to}"
+    },
+    "treasurer": {
+      "label": "Trésorier",
+      "none": "Non désigné",
+      "hint": "Proposé par défaut comme payeur des dépenses."
+    },
+    "close": {
+      "title": "Clôture",
+      "intro": "Clôturer fige les dépenses et les parts. Chaque participant voit alors qui rembourser. Vous pourrez rouvrir les comptes.",
+      "start": "Clôturer les comptes…",
+      "confirm": "Clôturer maintenant",
+      "closedIntro": "Les dépenses et les parts sont figées. Il ne reste qu'à se rembourser.",
+      "reopen": "Rouvrir les comptes…",
+      "reopenConfirm": "Rouvrir maintenant"
     }
   }
 }
