@@ -31,6 +31,8 @@ final class TripResource extends JsonResource
             'departure_address' => $this->departure_address,
             'arrival_address' => $this->arrival_address,
             'meeting_point' => $this->meeting_point,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'visibility' => $this->visibility,
             'passenger_ids' => $this->passengers->pluck('participant_id')->all(),
         ];

@@ -30,11 +30,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $departure_address
  * @property string|null $arrival_address
  * @property string|null $meeting_point
+ * @property float|null $latitude
+ * @property float|null $longitude
  * @property Visibility $visibility
  * @property-read Participant|null $driver
  * @property-read Collection<int, TripPassenger> $passengers
  */
-#[Fillable(['driver_id', 'label', 'seats', 'departs_at', 'departure_address', 'arrival_address', 'meeting_point', 'visibility'])]
+#[Fillable(['driver_id', 'label', 'seats', 'departs_at', 'departure_address', 'arrival_address', 'meeting_point', 'latitude', 'longitude', 'visibility'])]
 #[UseFactory(TripFactory::class)]
 class Trip extends Model
 {
@@ -78,6 +80,8 @@ class Trip extends Model
      */
     protected function casts(): array
     {
-        return ['seats' => 'integer', 'departs_at' => 'immutable_datetime', 'visibility' => Visibility::class];
+        return ['seats' => 'integer', 'departs_at' => 'immutable_datetime', 'latitude' => 'float',
+            'longitude' => 'float',
+            'visibility' => Visibility::class];
     }
 }

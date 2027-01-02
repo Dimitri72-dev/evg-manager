@@ -3,11 +3,13 @@ import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/AppButton.vue'
 import FormMessage from '@/components/FormMessage.vue'
+import LocationField from '@/components/LocationField.vue'
 import TextArea from '@/components/TextArea.vue'
 import TextField from '@/components/TextField.vue'
 import VisibilityField from '@/components/VisibilityField.vue'
 import { useForm } from '@/composables/useForm'
 import { toLocalInput } from '@/utils/dates'
+import { parseCoordinates, toCoordinatesInput } from '@/utils/map'
 import { parseEuros, toEurosInput } from '@/utils/money'
 import type { Accommodation, AccommodationInput } from '../api'
 
@@ -24,6 +26,7 @@ const { accommodation } = props
 const fields = reactive({
   name: accommodation?.name ?? '',
   address: accommodation?.address ?? '',
+  location: toCoordinatesInput(accommodation),
   description: accommodation?.description ?? '',
   check_in_at: toLocalInput(accommodation?.check_in_at ?? null, props.timezone),
   check_out_at: toLocalInput(accommodation?.check_out_at ?? null, props.timezone),
@@ -38,14 +41,20 @@ const fields = reactive({
 /** Envoie la fiche ; un champ vide est transmis comme null. */
 async function send(): Promise<void> {
   const price = parseEuros(fields.price)
-  if (price === undefined) {
-    errors.value = { price_cents: t('accommodation.invalidAmount') }
+  const location = parseCoordinates(fields.location)
+  if (price === undefined || location === undefined) {
+    errors.value = {
+      ...(price === undefined && { price_cents: t('accommodation.invalidAmount') }),
+      ...(location === undefined && { latitude: t('map.invalid') }),
+    }
     return
   }
   await submit(() =>
     props.save({
       name: fields.name,
       address: fields.address || null,
+      latitude: location?.latitude ?? null,
+      longitude: location?.longitude ?? null,
       description: fields.description || null,
       check_in_at: fields.check_in_at || null,
       check_out_at: fields.check_out_at || null,
@@ -65,6 +74,7 @@ async function send(): Promise<void> {
     <TextField v-model="fields.name" :label="t('accommodation.name')" required maxlength="120" :error="errors.name" />
     <VisibilityField v-model="fields.visibility" :error="errors.visibility" />
     <TextField v-model="fields.address" :label="t('accommodation.address')" :error="errors.address" />
+    <LocationField v-model="fields.location" :error="errors.latitude || errors.longitude" />
     <TextField
       v-model="fields.check_in_at"
       :label="t('accommodation.checkIn')"

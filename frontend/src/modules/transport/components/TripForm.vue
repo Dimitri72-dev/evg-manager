@@ -3,11 +3,13 @@ import { computed, reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/AppButton.vue'
 import FormMessage from '@/components/FormMessage.vue'
+import LocationField from '@/components/LocationField.vue'
 import SelectField from '@/components/SelectField.vue'
 import TextField from '@/components/TextField.vue'
 import VisibilityField from '@/components/VisibilityField.vue'
 import { useForm } from '@/composables/useForm'
 import { toLocalInput } from '@/utils/dates'
+import { parseCoordinates, toCoordinatesInput } from '@/utils/map'
 import type { Traveller, Trip, TripInput } from '../api'
 
 const props = defineProps<{
@@ -26,6 +28,7 @@ const fields = reactive({
   driver_id: trip?.driver_id ?? '',
   seats: String(trip?.seats ?? 4),
   departs_at: toLocalInput(trip?.departs_at ?? null, props.timezone),
+  location: toCoordinatesInput(trip),
   departure_address: trip?.departure_address ?? '',
   arrival_address: trip?.arrival_address ?? '',
   meeting_point: trip?.meeting_point ?? '',
@@ -39,17 +42,26 @@ const drivers = computed(() => [
 ])
 
 /** Envoie la fiche ; un champ vide est transmis comme null. */
-const send = () =>
-  submit(() =>
+async function send(): Promise<void> {
+  const { location: input, ...values } = fields
+  const location = parseCoordinates(input)
+  if (location === undefined) {
+    errors.value = { latitude: t('map.invalid') }
+    return
+  }
+  await submit(() =>
     props.save({
-      ...fields,
+      ...values,
       driver_id: fields.driver_id || null,
       departs_at: fields.departs_at || null,
       departure_address: fields.departure_address || null,
       arrival_address: fields.arrival_address || null,
       meeting_point: fields.meeting_point || null,
+      latitude: location?.latitude ?? null,
+      longitude: location?.longitude ?? null,
     }),
   )
+}
 </script>
 
 <template>
@@ -88,6 +100,7 @@ const send = () =>
       maxlength="500"
       :error="errors.meeting_point"
     />
+    <LocationField v-model="fields.location" :label="t('map.meetingPin')" :error="errors.latitude || errors.longitude" />
     <TextField
       v-model="fields.departure_address"
       :label="t('transport.from')"

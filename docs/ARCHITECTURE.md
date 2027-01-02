@@ -67,7 +67,11 @@ Versions stables relevées le 31/12/2026.
 
 FullCalendar 7 (licence MIT, sans les plugins premium) n'est chargé qu'à l'ouverture de la vue calendrier. Il n'injecte pas de
 style : la CSP reste stricte. dompdf 3 (LGPL 2.1) produit le PDF, sans accès au réseau ni script. L'export ICS est écrit
-sans dépendance. Leaflet et Chart.js ne seront installés qu'avec la fonctionnalité qui les utilise.
+sans dépendance. Chart.js ne sera installé qu'avec la fonctionnalité qui l'utilise.
+
+Leaflet 1.9 (BSD) affiche la carte. Le serveur d'images (`MAP_TILE_URL`, OpenStreetMap par défaut) reçoit l'adresse IP du
+visiteur : rien ne lui est demandé avant un clic, et la CSP n'autorise que lui, pour les images seulement. Les repères sont posés
+à la main : aucune adresse n'est envoyée à un service de recherche.
 
 ## 3. Backend
 

@@ -4,7 +4,7 @@
 > Avancement : épic 1 terminé (environnement Docker rootless et CI validés le 31/12/2026). Épic 2 terminé. Épic 3 : tout
 > le périmètre du MVP est écrit (3.1 à 3.6). Épic 4 : tout le périmètre du MVP est écrit
 > (4.1 à 4.5). Épic 7 avancé : production, sauvegarde et restauration écrites (7.1, 7.2) ; reste l'essai sur un VPS vierge.
-> Lien de groupe et disponibilités (3.7, 3.8) écrits ; vue calendrier et exports ICS et PDF (3.9) écrits, sauf la carte. Épic 5 (5.1 à 5.5) écrit ; la carte des trajets est reportée avec celle du planning (3.9).
+> Lien de groupe et disponibilités (3.7, 3.8) écrits ; vue calendrier, carte et exports ICS et PDF (3.9) écrits. Épic 5 (5.1 à 5.5) écrit.
 
 ## 1. Périmètre du MVP
 

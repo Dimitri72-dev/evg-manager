@@ -838,5 +838,29 @@
       "sentTitle": "Demande envoyée !",
       "sent": "Dès qu'un organisateur l'aura acceptée, tu recevras ton lien personnel par email. Pense à regarder dans les indésirables."
     }
+  },
+  "map": {
+    "title": "Carte",
+    "link": "Voir la carte",
+    "show": "Afficher la carte",
+    "pick": "Placer sur la carte",
+    "privacy": "Les images de la carte viennent de {host}, qui recevra votre adresse IP et la zone affichée.",
+    "pin": "Repère sur la carte",
+    "meetingPin": "Repère du rendez-vous",
+    "pinHint": "Facultatif. Touchez la carte, ou collez des coordonnées : latitude, longitude.",
+    "stepHint": "Vide : le repère de l'activité, si l'adresse est la même.",
+    "invalid": "Indiquez une latitude et une longitude, par exemple 45.8992, 6.1294.",
+    "empty": "Aucun lieu sur la carte. Placez un repère dans une activité, une étape, un logement ou un trajet.",
+    "failed": "La carte n'a pas pu être chargée.",
+    "open": "Ouvrir dans OpenStreetMap",
+    "openNamed": "Ouvrir {name} dans OpenStreetMap",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "kind": {
+      "activity": "Activité",
+      "step": "Programme",
+      "accommodation": "Logement",
+      "trip": "Rendez-vous du trajet"
+    }
   }
 }

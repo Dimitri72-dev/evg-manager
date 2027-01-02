@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Transport\Http\Requests;
 
 use App\Modules\Event\Models\Event;
+use App\Shared\Geo\Coordinates;
 use App\Shared\Http\LocalTime;
 use App\Shared\Visibility\Visibility;
 use Illuminate\Foundation\Http\FormRequest;
@@ -30,6 +31,7 @@ final class TripRequest extends FormRequest
             'departure_address' => ['nullable', 'string', 'max:200'],
             'arrival_address' => ['nullable', 'string', 'max:200'],
             'meeting_point' => ['nullable', 'string', 'max:500'],
+            ...Coordinates::RULES,
             // Au remplacement, une visibilite oubliee ne doit pas devoiler une surprise.
             'visibility' => [$this->isMethod('POST') ? 'filled' : 'required', Rule::enum(Visibility::class)],
         ];

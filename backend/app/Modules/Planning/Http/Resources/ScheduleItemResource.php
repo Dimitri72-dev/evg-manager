@@ -36,6 +36,8 @@ final class ScheduleItemResource extends JsonResource
             'address' => $this->address,
             'place' => $this->resource->place(),
             'notes' => $this->notes,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'visibility' => $this->visibility,
             // Une etape n'est jamais plus visible que son activite.
             'effective_visibility' => $this->visibility->restrictedBy($activity?->visibility),

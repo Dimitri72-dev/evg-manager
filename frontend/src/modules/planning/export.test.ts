@@ -19,6 +19,8 @@ describe('moveStep', () => {
       address: null,
       place: 'Piste',
       notes: 'Casque',
+      latitude: 45.9,
+      longitude: 6.1,
       visibility: 'everyone',
       effective_visibility: 'participants',
     }
@@ -30,6 +32,8 @@ describe('moveStep', () => {
       travel_minutes: '0',
       address: null,
       notes: 'Casque',
+      latitude: 45.9,
+      longitude: 6.1,
       visibility: 'everyone',
     })
   })

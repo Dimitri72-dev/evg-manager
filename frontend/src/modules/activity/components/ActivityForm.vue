@@ -3,11 +3,13 @@ import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/AppButton.vue'
 import FormMessage from '@/components/FormMessage.vue'
+import LocationField from '@/components/LocationField.vue'
 import SelectField from '@/components/SelectField.vue'
 import TextArea from '@/components/TextArea.vue'
 import TextField from '@/components/TextField.vue'
 import VisibilityField from '@/components/VisibilityField.vue'
 import { useForm } from '@/composables/useForm'
+import { parseCoordinates, toCoordinatesInput } from '@/utils/map'
 import { parseEuros, toEurosInput } from '@/utils/money'
 import { BOOKING_STATUSES, type Activity, type ActivityInput } from '../api'
 
@@ -27,6 +29,7 @@ const fields = reactive({
   price_total: toEurosInput(activity?.price_total_cents ?? null),
   min_participants: text(activity?.min_participants),
   max_participants: text(activity?.max_participants),
+  location: toCoordinatesInput(activity),
   website: text(activity?.website),
   contact: text(activity?.contact),
   booking_notes: text(activity?.booking_notes),
@@ -39,11 +42,13 @@ const statuses = BOOKING_STATUSES.map((value) => ({ value, label: t(`activity.bo
 async function send(): Promise<void> {
   const perPerson = parseEuros(fields.price_per_person)
   const total = parseEuros(fields.price_total)
-  if (perPerson === undefined || total === undefined) {
+  const location = parseCoordinates(fields.location)
+  if (perPerson === undefined || total === undefined || location === undefined) {
     const message = t('activity.invalidAmount')
     errors.value = {
       ...(perPerson === undefined && { price_per_person_cents: message }),
       ...(total === undefined && { price_total_cents: message }),
+      ...(location === undefined && { latitude: t('map.invalid') }),
     }
     return
   }
@@ -57,6 +62,8 @@ async function send(): Promise<void> {
       price_total_cents: total,
       min_participants: fields.min_participants || null,
       max_participants: fields.max_participants || null,
+      latitude: location?.latitude ?? null,
+      longitude: location?.longitude ?? null,
       website: fields.website || null,
       contact: fields.contact || null,
       booking_notes: fields.booking_notes || null,
@@ -85,6 +92,7 @@ async function send(): Promise<void> {
       :error="errors.description"
     />
     <TextField v-model="fields.address" :label="t('activity.address')" :error="errors.address" />
+    <LocationField v-model="fields.location" :error="errors.latitude || errors.longitude" />
     <TextField
       v-model="fields.website"
       :label="t('activity.website')"

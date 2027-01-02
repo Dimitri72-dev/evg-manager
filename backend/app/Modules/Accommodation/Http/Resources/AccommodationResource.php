@@ -35,6 +35,8 @@ final class AccommodationResource extends JsonResource
             'owner_contact' => $this->owner_contact,
             'booking_notes' => $this->booking_notes,
             'access_info' => $this->access_info,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'visibility' => $this->visibility,
             'rooms' => $this->rooms->map(fn (Room $room): array => [
                 'id' => $room->id,

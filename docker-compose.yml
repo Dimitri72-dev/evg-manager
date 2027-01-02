@@ -60,6 +60,8 @@ services:
       target: web
       args:
         VITE_SOURCE_URL: "${SOURCE_URL:-}"
+        VITE_MAP_TILE_URL: "${MAP_TILE_URL:-}"
+        VITE_MAP_CREDIT: "${MAP_CREDIT:-}"
     ports:
       # Jamais expose directement : un proxy inverse assure le HTTPS.
       - "127.0.0.1:${WEB_PORT:-8080}:80"

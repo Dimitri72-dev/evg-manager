@@ -72,6 +72,7 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 3 | `/join-requests` | `GET`, `POST /{id}/approve` (envoie le lien privé par email), `DELETE /{id}` (refus) ; permission `participants`, lecture comprise |
 | 3 | `/activities` | `GET`, `POST`, `PUT /{id}` (fiche complète), `DELETE /{id}` (409 si au planning), `PUT /order` `{ids}` |
 | 3 | `/planning` | `GET`, `POST`, `PUT /{id}` (étape complète), `DELETE /{id}` ; `GET /export?format=ics\|pdf&audience=organizers\|participants\|everyone` (public obligatoire, 30 par minute) |
+| 3 | `/map` | `GET` : lieux repérés des activités, étapes, logements et trajets |
 | 4 | `/budget` | `GET` (prévu et dépensé par catégorie, montant par personne), `PUT` `{lines: [{category, amount_cents}]}` : remplace tout |
 | 4 | `/contributions` | `GET` (attendu, versé, reste), `PUT` `{dues: [{participant_id, amount_cents}]}`, `POST` `{participant_id, amount_cents, paid_on}` : versement au trésorier ; 409 si les comptes sont clos |
 | 4 | `/expenses` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` ; 409 si les comptes sont clos. Justificatifs prévus après le MVP |
@@ -148,6 +149,7 @@ POST   /guest/session                 {token} -> espace, depose le cookie
 GET    /guest/session                 espace : sa fiche et l'evenement
 DELETE /guest/session                 oublie le participant sur cet appareil
 GET    /guest/planning                etapes que ce participant peut voir
+GET    /guest/map                     lieux reperes des elements que ce participant peut voir
 GET    /guest/planning/export         ?format=ics|pdf : les memes etapes, en fichier
 PUT    /guest/rsvp                    {status: confirmed|pending|declined}
 PATCH  /guest/me                      {email, phone, guest_notes}

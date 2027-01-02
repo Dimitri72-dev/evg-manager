@@ -105,3 +105,9 @@ Pour revenir en arrière : `git checkout <version précédente>`, `docker compos
 
 La licence AGPL-3.0 demande d'offrir le code source **de la version en service** à ses utilisateurs. Si vous modifiez
 l'application, publiez votre code et indiquez son adresse dans `SOURCE_URL`, puis reconstruisez les images.
+
+## 9. Carte
+
+Les images de carte viennent par défaut des serveurs d'OpenStreetMap, financés par des dons : leur usage est toléré pour un petit
+trafic, sans garantie, selon leurs [conditions](https://operations.osmfoundation.org/policies/tiles/). Pour en changer,
+renseignez `MAP_TILE_URL` et `MAP_CREDIT`, puis reconstruisez les images : la CSP est mise à jour en même temps.

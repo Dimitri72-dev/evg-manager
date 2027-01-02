@@ -53,6 +53,7 @@ const event = computed(() => data.value?.event)
           :links="[
             { name: 'planning', label: t('program.planning') },
             { name: 'activities', label: t('program.activities') },
+            { name: 'map', label: t('map.link') },
           ]"
         />
         <LinksCard

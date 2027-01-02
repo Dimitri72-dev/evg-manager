@@ -44,8 +44,16 @@ RUN npm ci
 COPY frontend ./
 # Adresse du code source affichee dans l'interface (AGPL, article 13).
 ARG VITE_SOURCE_URL
+# Serveur de cartes ; vide : OpenStreetMap.
+ARG VITE_MAP_TILE_URL
+ARG VITE_MAP_CREDIT
 RUN npm run build && chmod -R u=rwX,go=rX dist
 
 FROM nginx:1.30-alpine AS web
 COPY --chmod=644 docker/nginx/production.conf /etc/nginx/conf.d/default.conf
+# La CSP n'autorise que l'origine du serveur de cartes ; une adresse non HTTPS interrompt la construction.
+ARG VITE_MAP_TILE_URL
+RUN origin=$(printf '%s' "${VITE_MAP_TILE_URL:-https://tile.openstreetmap.org/}" | sed -nE 's#^(https://[A-Za-z0-9.-]+(:[0-9]+)?)/.*$#\1#p') \
+    && test -n "$origin" \
+    && sed -i "s#@MAP_ORIGIN@;#$origin;#" /etc/nginx/conf.d/default.conf
 COPY --from=frontend /srv/frontend/dist /usr/share/nginx/html

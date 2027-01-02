@@ -3,6 +3,7 @@ import { computed, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/AppButton.vue'
 import FormMessage from '@/components/FormMessage.vue'
+import LocationField from '@/components/LocationField.vue'
 import SelectField from '@/components/SelectField.vue'
 import TextArea from '@/components/TextArea.vue'
 import TextField from '@/components/TextField.vue'
@@ -10,6 +11,7 @@ import VisibilityField, { type Visibility } from '@/components/VisibilityField.v
 import { useForm } from '@/composables/useForm'
 import type { Activity } from '@/modules/activity/api'
 import { toLocalInput } from '@/utils/dates'
+import { parseCoordinates, toCoordinatesInput } from '@/utils/map'
 import type { Step, StepInput } from '../api'
 
 const props = defineProps<{
@@ -34,6 +36,7 @@ const fields = reactive({
   ends_at: toLocalInput(step?.ends_at ?? null, props.timezone),
   travel_minutes: String(step?.travel_minutes ?? ''),
   address: step?.address ?? '',
+  location: toCoordinatesInput(step),
   notes: step?.notes ?? '',
   visibility: (step?.visibility ?? linked?.visibility ?? 'participants') as Visibility,
 })
@@ -57,6 +60,11 @@ const isRestricted = computed(
 
 /** Envoie l'etape ; un champ vide est transmis comme null. */
 async function send(): Promise<void> {
+  const location = parseCoordinates(fields.location)
+  if (location === undefined) {
+    errors.value = { latitude: t('map.invalid') }
+    return
+  }
   await submit(() =>
     props.save({
       activity_id: fields.activity_id || null,
@@ -65,6 +73,8 @@ async function send(): Promise<void> {
       ends_at: fields.ends_at || null,
       travel_minutes: fields.travel_minutes || null,
       address: fields.address || null,
+      latitude: location?.latitude ?? null,
+      longitude: location?.longitude ?? null,
       notes: fields.notes || null,
       visibility: fields.visibility,
     }),
@@ -109,6 +119,7 @@ async function send(): Promise<void> {
       :hint="t('planning.addressHint')"
       :error="errors.address"
     />
+    <LocationField v-model="fields.location" :hint="t('map.stepHint')" :error="errors.latitude || errors.longitude" />
     <TextArea
       v-model="fields.notes"
       :label="t('planning.notes')"
