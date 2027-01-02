@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 use App\Modules\Participant\Http\Middleware\AuthenticateGuest;
 use App\Modules\Planning\Http\Controllers\PlanningController;
+use App\Modules\Planning\Http\Controllers\PlanningExportController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->prefix('events/{event}/planning')->scopeBindings()->group(function (): void {
     Route::get('/', [PlanningController::class, 'index'])->middleware('can:view,event');
+    Route::get('/export', [PlanningExportController::class, 'show'])->middleware(['can:view,event', 'throttle:30,1']);
 
     Route::middleware('can:manageProgram,event')->group(function (): void {
         Route::post('/', [PlanningController::class, 'store']);
@@ -16,4 +18,5 @@ Route::middleware('auth:sanctum')->prefix('events/{event}/planning')->scopeBindi
     });
 });
 
+Route::get('guest/planning/export', [PlanningExportController::class, 'guest'])->middleware([AuthenticateGuest::class, 'throttle:30,1']);
 Route::get('guest/planning', [PlanningController::class, 'guest'])->middleware(AuthenticateGuest::class);

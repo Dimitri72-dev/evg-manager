@@ -87,6 +87,9 @@ async function request<T>(method: Method, path: string, body?: unknown): Promise
   return payload as T
 }
 
+/** Adresse complete d'un fichier a telecharger par un lien ordinaire. */
+export const downloadUrl = (path: string): string => API_PREFIX + path
+
 /** Client HTTP unique de l'application ; les chemins sont relatifs a /api/v1. */
 export const http = {
   get: <T>(path: string) => request<T>('GET', path),

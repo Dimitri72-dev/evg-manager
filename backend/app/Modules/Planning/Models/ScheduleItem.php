@@ -75,6 +75,34 @@ class ScheduleItem extends Model
     }
 
     /**
+     * Horaires a l'heure du lieu ; le jour de fin est precise s'il differe.
+     */
+    public function slotText(string $timezone): string
+    {
+        $start = $this->starts_at->setTimezone($timezone);
+        $end = $this->ends_at?->setTimezone($timezone);
+
+        return match (true) {
+            $end === null => $start->format('H:i'),
+            $end->isSameDay($start) => $start->format('H:i').' – '.$end->format('H:i'),
+            default => $start->format('H:i').' – '.$end->isoFormat('ddd HH:mm'),
+        };
+    }
+
+    /**
+     * Duree du trajet et heure de depart, s'il y en a un.
+     */
+    public function travelText(string $timezone): ?string
+    {
+        return $this->travel_minutes
+            ? (string) __('planning.export.travel', [
+                'count' => $this->travel_minutes,
+                'time' => $this->starts_at->subMinutes($this->travel_minutes)->setTimezone($timezone)->format('H:i'),
+            ])
+            : null;
+    }
+
+    /**
      * Conversions de types des attributs.
      *
      * @return array<string, string>

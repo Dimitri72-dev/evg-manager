@@ -1,6 +1,6 @@
 import type { Visibility } from '@/components/VisibilityField.vue'
 import type { BookingStatus } from '@/modules/activity/api'
-import { http } from '@/services/http'
+import { downloadUrl, http } from '@/services/http'
 
 /** Etape du planning, vue par les organisateurs ; les dates sont en UTC. */
 export interface Step {
@@ -32,6 +32,8 @@ export interface StepInput {
   visibility: Visibility
 }
 
+export type ExportFormat = 'ics' | 'pdf'
+
 const base = (eventId: string): string => `/events/${encodeURIComponent(eventId)}/planning`
 const one = (eventId: string, id: string): string => `${base(eventId)}/${encodeURIComponent(id)}`
 
@@ -39,6 +41,8 @@ const one = (eventId: string, id: string): string => `${base(eventId)}/${encodeU
 export const planningApi = {
   list: (eventId: string) => http.get<{ data: Step[] }>(base(eventId)).then(({ data }) => data),
   create: (eventId: string, input: StepInput) => http.post<void>(base(eventId), input),
-  update: (eventId: string, id: string, input: StepInput) => http.put<void>(one(eventId, id), input),
+  update: (eventId: string, id: string, input: StepInput) => http.put<{ data: Step }>(one(eventId, id), input).then(({ data }) => data),
+  exportUrl: (eventId: string, audience: Visibility, format: ExportFormat): string =>
+    downloadUrl(`${base(eventId)}/export?format=${format}&audience=${audience}`),
   remove: (eventId: string, id: string) => http.delete<void>(one(eventId, id)),
 }

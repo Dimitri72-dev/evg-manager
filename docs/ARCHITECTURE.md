@@ -65,8 +65,9 @@ Versions stables relevées le 31/12/2026.
 | Playwright | 1.x | |
 | Nginx | 1.30 (stable) | |
 
-FullCalendar, Leaflet et Chart.js ne seront installés qu'avec la fonctionnalité qui les utilise.
-Seuls les plugins FullCalendar sous licence MIT sont envisagés, pas les plugins premium.
+FullCalendar 7 (licence MIT, sans les plugins premium) n'est chargé qu'à l'ouverture de la vue calendrier. Il n'injecte pas de
+style : la CSP reste stricte. dompdf 3 (LGPL 2.1) produit le PDF, sans accès au réseau ni script. L'export ICS est écrit
+sans dépendance. Leaflet et Chart.js ne seront installés qu'avec la fonctionnalité qui les utilise.
 
 ## 3. Backend
 

@@ -346,6 +346,34 @@
     "delete": {
       "start": "Retirer cette étape…",
       "confirm": "Retirer du planning"
+    },
+    "mode": {
+      "label": "Présentation du planning",
+      "list": "Liste",
+      "calendar": "Calendrier"
+    },
+    "calendar": {
+      "title": "Calendrier",
+      "hint": "Touchez une étape pour la modifier, ou maintenez-la pour la déplacer.",
+      "moved": "« {name} » est maintenant prévu : {date}.",
+      "cancelled": "Annulée : {name}"
+    },
+    "export": {
+      "title": "Télécharger le planning",
+      "for": "Pour qui ?",
+      "audience": {
+        "participants": "Les participants",
+        "everyone": "Tout le monde, futur marié compris",
+        "organizers": "Les organisateurs"
+      },
+      "hint": {
+        "participants": "Avec les surprises : à ne pas envoyer au futur marié.",
+        "everyone": "Sans aucune surprise : ce fichier peut être montré au futur marié.",
+        "organizers": "Avec toutes les étapes, y compris celles réservées aux organisateurs."
+      },
+      "ics": "Ajouter à mon agenda",
+      "pdf": "Télécharger en PDF",
+      "snapshot": "Le fichier ne suit pas les changements : téléchargez-le de nouveau après une modification."
     }
   },
   "finance": {

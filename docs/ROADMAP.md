@@ -4,7 +4,7 @@
 > Avancement : épic 1 terminé (environnement Docker rootless et CI validés le 31/12/2026). Épic 2 terminé. Épic 3 : tout
 > le périmètre du MVP est écrit (3.1 à 3.6). Épic 4 : tout le périmètre du MVP est écrit
 > (4.1 à 4.5). Épic 7 avancé : production, sauvegarde et restauration écrites (7.1, 7.2) ; reste l'essai sur un VPS vierge.
-> Lien de groupe et disponibilités (3.7, 3.8) écrits. Épic 5 (5.1 à 5.5) écrit ; la carte des trajets est reportée avec celle du planning (3.9).
+> Lien de groupe et disponibilités (3.7, 3.8) écrits ; vue calendrier et exports ICS et PDF (3.9) écrits, sauf la carte. Épic 5 (5.1 à 5.5) écrit ; la carte des trajets est reportée avec celle du planning (3.9).
 
 ## 1. Périmètre du MVP
 
@@ -16,7 +16,7 @@ inviter, confirmer sa présence, ajouter une activité, saisir une dépense, cal
 | Comptes, événements, isolation, tableau de bord | Co-organisateurs et permissions fines (0.2) |
 | Participants, liens privés, invitations par email | Lien de groupe, disponibilités (0.2) |
 | Page participant : infos, programme, présence, finances | Tâches, sondages, hébergement, transport (0.2) |
-| Activités et planning chronologique | Vue calendrier déplaçable, carte, exports PDF et ICS (0.2) |
+| Activités et planning chronologique | Vue calendrier déplaçable, exports PDF et ICS, carte (0.2) |
 | Budget, cotisations, dépenses, remboursements | Graphiques, justificatifs (0.2) |
 | Visibilité « sauf le futur marié » | Rappels email, galerie (0.3) |
 | Suppression d'un événement et d'un compte | Export RGPD, purge automatique (0.3) ; PWA (après 1.0) |

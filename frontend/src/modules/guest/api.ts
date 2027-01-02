@@ -1,4 +1,4 @@
-import { http } from '@/services/http'
+import { downloadUrl, http } from '@/services/http'
 
 export type GuestStatus = 'invited' | 'pending' | 'confirmed' | 'declined'
 
@@ -58,6 +58,7 @@ export const guestApi = {
   open: (token: string) => http.post<{ data: GuestSpace }>('/guest/session', { token }).then(unwrap),
   get: () => http.get<{ data: GuestSpace }>('/guest/session').then(unwrap),
   program: () => http.get<{ data: GuestStep[] }>('/guest/planning').then(({ data }) => data),
+  programUrl: (format: 'ics' | 'pdf'): string => downloadUrl(`/guest/planning/export?format=${format}`),
   finances: () => http.get<{ data: GuestFinances }>('/guest/finances').then(({ data }) => data),
   leave: () => http.delete<void>('/guest/session'),
   answer: (status: Exclude<GuestStatus, 'invited'>) =>
