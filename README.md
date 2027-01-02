@@ -13,7 +13,8 @@ planning, budget et remboursements. Les participants y accèdent par un lien pri
 - **Tout au même endroit** : planning, carte, chambres, voitures, tâches, sondages et photos.
 - **Vos données chez vous** : ni publicité, ni mesure d'audience ; export et suppression automatique.
 
-> **État : première version en préparation.** L'application n'a pas encore servi à un véritable événement. L'interface est en
+> **État : première version, 0.3.0.** L'application n'a pas encore servi à un véritable événement : gardez des sauvegardes et
+> [signalez les problèmes](https://github.com/Dimitri72-dev/evg-manager/issues). L'interface est en
 > français ; ses textes sont réunis dans un seul fichier pour permettre d'autres langues.
 
 ## Technologies
