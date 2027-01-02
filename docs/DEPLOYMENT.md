@@ -10,18 +10,23 @@ Ce guide installe l'application sur un serveur Linux, derrière un proxy inverse
 
 ## 2. Installation
 
+Choisissez la dernière [version publiée](https://github.com/Dimitri72-dev/evg-manager/releases), ici `v0.3.0` :
+
 ```bash
-git clone https://github.com/Dimitri72-dev/evg-manager.git && cd evg-manager
+git clone --branch v0.3.0 https://github.com/Dimitri72-dev/evg-manager.git && cd evg-manager
 cp .env.production.example .env && chmod 600 .env
 ```
 
-Remplissez `.env` (chaque variable y est expliquée), puis :
+Remplissez `.env` (chaque variable y est expliquée), avec `EVG_VERSION=0.3.0`, puis :
 
 ```bash
-docker compose build
+docker compose pull        # images prêtes à l'emploi, pour amd64 et arm64
 docker compose run --rm app php artisan migrate --force
 docker compose up -d --wait
 ```
+
+Pour construire les images vous-même, remplacez `docker compose pull` par `docker compose build` et donnez à `EVG_VERSION` un nom
+à vous, par exemple `perso`. C'est nécessaire si vous modifiez le code, le serveur de cartes ou `SOURCE_URL`.
 
 L'application écoute sur `127.0.0.1:8080` seulement. Les migrations ne sont jamais lancées au démarrage.
 
@@ -90,16 +95,20 @@ Copiez aussi ces fichiers sur une autre machine, et essayez une restauration de 
 
 ## 6. Mise à jour
 
+Lisez d'abord le [journal des versions](../CHANGELOG.md), puis remplacez `v0.4.0` par la version voulue :
+
 ```bash
 bin/backup.sh
-git pull
-docker compose build --pull
+git fetch --tags && git checkout v0.4.0
+# Dans .env : EVG_VERSION=0.4.0, et les nouvelles variables de .env.production.example
+docker compose pull        # ou : docker compose build --pull
 docker compose run --rm app php artisan migrate --force
 docker compose up -d --wait
 docker image prune
 ```
 
-Pour revenir en arrière : `git checkout <version précédente>`, `docker compose build`, puis restaurez la sauvegarde.
+Pour revenir en arrière : `git checkout <version précédente>`, l'ancien `EVG_VERSION` dans `.env`, `docker compose pull`, puis
+restaurez la sauvegarde.
 
 ## 7. Surveillance
 

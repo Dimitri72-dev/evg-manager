@@ -12,7 +12,7 @@ x-defaults: &defaults
 
 x-app: &app
   <<: *defaults
-  image: evg-manager-app
+  image: ghcr.io/dimitri72-dev/evg-manager-app:${EVG_VERSION:-latest}
   build:
     context: .
     dockerfile: docker/Dockerfile
@@ -61,7 +61,7 @@ x-app: &app
 services:
   web:
     <<: *defaults
-    image: evg-manager-web
+    image: ghcr.io/dimitri72-dev/evg-manager-web:${EVG_VERSION:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile

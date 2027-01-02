@@ -1,0 +1,73 @@
+# Publie une version quand une etiquette "v1.2.3" est poussee : images Docker sur GHCR, puis version GitHub.
+# Aucune action tierce : seuls les outils deja presents sur la machine recoivent le jeton.
+name: Publication
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions: {}
+
+env:
+  TAG: ${{ github.ref_name }}
+
+jobs:
+  verification:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  # Chaque architecture est construite sur une machine du meme type, sans emulation.
+  images:
+    needs: verification
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-latest }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      packages: write
+    env:
+      ARCH: ${{ matrix.arch }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Construire et envoyer
+        run: |
+          for target in app web; do
+            image="ghcr.io/${GITHUB_REPOSITORY,,}-$target:${TAG#v}-$ARCH"
+            # AGPL, article 13 : le lien de l'interface mene au code de cette version exacte.
+            docker build --pull -f docker/Dockerfile --target "$target" -t "$image" \
+              --build-arg VITE_SOURCE_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$TAG" \
+              --label org.opencontainers.image.source="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+              --label org.opencontainers.image.revision="$GITHUB_SHA" \
+              --label org.opencontainers.image.version="${TAG#v}" \
+              --label org.opencontainers.image.licenses=AGPL-3.0-only .
+            docker push "$image"
+          done
+
+  version:
+    needs: images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Reunir les architectures sous une seule etiquette
+        run: |
+          for target in app web; do
+            image="ghcr.io/${GITHUB_REPOSITORY,,}-$target"
+            docker buildx imagetools create -t "$image:${TAG#v}" -t "$image:latest" "$image:${TAG#v}-amd64" "$image:${TAG#v}-arm64"
+          done
+      - name: Creer la version GitHub
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "EVG Manager ${TAG#v}" \
+            --notes "Nouveautes : [CHANGELOG]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$TAG/CHANGELOG.md). Installation et mise a jour : [guide]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$TAG/docs/DEPLOYMENT.md)."
