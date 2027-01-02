@@ -23,7 +23,7 @@ final class EventPolicy
     }
 
     /**
-     * Modification des informations de l'evenement et des dates candidates.
+     * Modification des informations de l'evenement, des dates candidates et des contacts utiles.
      */
     public function update(User $user, Event $event): bool
     {

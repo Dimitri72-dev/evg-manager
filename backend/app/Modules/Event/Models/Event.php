@@ -7,6 +7,7 @@ namespace App\Modules\Event\Models;
 use App\Modules\Accommodation\Models\Accommodation;
 use App\Modules\Activity\Models\Activity;
 use App\Modules\Availability\Models\DateOption;
+use App\Modules\Contact\Models\Contact;
 use App\Modules\Event\Enums\EventRole;
 use App\Modules\Finance\Models\BudgetLine;
 use App\Modules\Finance\Models\Expense;
@@ -150,6 +151,16 @@ class Event extends Model
     public function dateOptions(): HasMany
     {
         return $this->hasMany(DateOption::class);
+    }
+
+    /**
+     * Contacts utiles.
+     *
+     * @return HasMany<Contact, $this>
+     */
+    public function contacts(): HasMany
+    {
+        return $this->hasMany(Contact::class);
     }
 
     /**

@@ -7,6 +7,7 @@ import { useForm } from '@/composables/useForm'
 import { guestDateApi, type Answer } from '@/modules/availability/api'
 import AnswerButtons from '@/modules/availability/components/AnswerButtons.vue'
 import DateRange from '@/modules/availability/components/DateRange.vue'
+import GuestSection from './GuestSection.vue'
 
 const { t } = useI18n()
 const { pending, failure, submit } = useForm()
@@ -24,11 +25,7 @@ async function answer(id: string, value: Answer): Promise<void> {
 
 <template>
   <FormMessage v-if="state === 'failed'" kind="error" :message="t('availability.guest.failed')" />
-  <section v-else-if="options?.length" class="grid gap-4 rounded-3xl bg-white p-5 shadow-sm">
-    <header>
-      <h2 class="text-xl font-bold">{{ t('availability.guest.title') }}</h2>
-      <p class="text-slate-600">{{ t('availability.guest.intro') }}</p>
-    </header>
+  <GuestSection v-else-if="options?.length" :title="t('availability.guest.title')" :label="t('guest.nav.dates')" :intro="t('availability.guest.intro')">
     <div v-for="option in options" :key="option.id" class="grid gap-2">
       <h3 class="font-semibold first-letter:uppercase">
         <DateRange :starts-on="option.starts_on" :ends-on="option.ends_on" />
@@ -37,5 +34,5 @@ async function answer(id: string, value: Answer): Promise<void> {
     </div>
     <FormMessage kind="error" :message="failure" />
     <FormMessage kind="success" :message="saved ? t('availability.guest.saved') : ''" />
-  </section>
+  </GuestSection>
 </template>

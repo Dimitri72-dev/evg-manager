@@ -7,6 +7,7 @@ import { useAsync } from '@/composables/useAsync'
 import { useForm } from '@/composables/useForm'
 import { guestTripApi, type GuestTrip } from '@/modules/transport/api'
 import TripPlaces from '@/modules/transport/components/TripPlaces.vue'
+import GuestSection from './GuestSection.vue'
 
 defineProps<{ timezone: string; isConfirmed: boolean }>()
 
@@ -30,8 +31,7 @@ async function change(trip: GuestTrip): Promise<void> {
 
 <template>
   <FormMessage v-if="state === 'failed'" kind="error" :message="t('transport.guest.failed')" />
-  <section v-else-if="trips?.length" class="grid gap-5 rounded-3xl bg-white p-5 shadow-sm">
-    <h2 class="text-xl font-bold">{{ t('transport.guest.title') }}</h2>
+  <GuestSection v-else-if="trips?.length" :title="t('transport.guest.title')" :label="t('guest.nav.trips')">
     <article v-for="trip in trips" :key="trip.id" class="grid gap-3 rounded-2xl bg-violet-50 p-4">
       <div class="grid gap-1">
         <h3 class="font-bold break-words text-violet-900">{{ trip.label }}</h3>
@@ -65,5 +65,5 @@ async function change(trip: GuestTrip): Promise<void> {
       </template>
       <FormMessage kind="error" :message="changed === trip.id ? failure : ''" />
     </article>
-  </section>
+  </GuestSection>
 </template>

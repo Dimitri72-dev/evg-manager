@@ -4,6 +4,7 @@ import FormMessage from '@/components/FormMessage.vue'
 import { useAsync } from '@/composables/useAsync'
 import { guestAccommodations } from '@/modules/accommodation/api'
 import { formatPeriod } from '@/utils/dates'
+import GuestSection from './GuestSection.vue'
 
 defineProps<{ timezone: string }>()
 
@@ -13,8 +14,7 @@ const { data: accommodations, state } = useAsync(guestAccommodations)
 
 <template>
   <FormMessage v-if="state === 'failed'" kind="error" :message="t('accommodation.guest.failed')" />
-  <section v-else-if="accommodations?.length" class="grid gap-4 rounded-3xl bg-white p-5 shadow-sm">
-    <h2 class="text-xl font-bold">{{ t('accommodation.guest.title') }}</h2>
+  <GuestSection v-else-if="accommodations?.length" :title="t('accommodation.guest.title')" :label="t('guest.nav.accommodation')">
     <article v-for="accommodation in accommodations" :key="accommodation.id" class="grid gap-1">
       <h3 class="font-bold break-words text-violet-900">{{ accommodation.name }}</h3>
       <p v-if="accommodation.address" class="break-words">{{ accommodation.address }}</p>
@@ -32,5 +32,5 @@ const { data: accommodations, state } = useAsync(guestAccommodations)
         <p class="break-words whitespace-pre-line">{{ accommodation.access_info }}</p>
       </div>
     </article>
-  </section>
+  </GuestSection>
 </template>

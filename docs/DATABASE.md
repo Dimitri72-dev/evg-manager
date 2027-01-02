@@ -171,7 +171,9 @@ participants confirmés ; prix, propriétaire et réservation, qu'aux organisate
 **trip_passengers** : `trip_id`, `participant_id`. Places contrôlées sous le verrou du trajet, pour éviter la surréservation
 simultanée. Les passagers s'ajoutent et se retirent un par un : enregistrer la fiche n'écrase aucune inscription.
 
-## 8. Galerie (phase 6)
+## 8. Espace participant (phase 6)
+
+**contacts** : `name`, `role`, `phone`, `email` (l'un des deux au moins), `visibility`.
 
 **photos** : `uploaded_by_participant_id`, `path`, `thumbnail_path`, `mime_type`, `size_bytes`, `width`, `height`.
 

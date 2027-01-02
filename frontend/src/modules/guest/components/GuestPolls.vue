@@ -4,6 +4,7 @@ import FormMessage from '@/components/FormMessage.vue'
 import { useAsync } from '@/composables/useAsync'
 import { guestPollApi } from '@/modules/poll/api'
 import PollCard from '@/modules/poll/components/PollCard.vue'
+import GuestSection from './GuestSection.vue'
 
 defineProps<{ timezone: string }>()
 
@@ -18,8 +19,7 @@ async function cast(id: string, optionIds: string[]): Promise<void> {
 
 <template>
   <FormMessage v-if="state === 'failed'" kind="error" :message="t('poll.failed')" />
-  <section v-else-if="polls?.length" class="grid gap-3">
-    <h2 class="text-xl font-bold">{{ t('poll.title') }}</h2>
+  <GuestSection v-else-if="polls?.length" :title="t('poll.title')" :label="t('guest.nav.polls')" plain>
     <PollCard
       v-for="poll in polls"
       :key="poll.id"
@@ -27,5 +27,5 @@ async function cast(id: string, optionIds: string[]): Promise<void> {
       :timezone="timezone"
       :cast="(optionIds) => cast(poll.id, optionIds)"
     />
-  </section>
+  </GuestSection>
 </template>

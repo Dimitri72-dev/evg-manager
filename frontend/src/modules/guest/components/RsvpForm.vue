@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import FormMessage from '@/components/FormMessage.vue'
 import { useForm } from '@/composables/useForm'
 import { guestApi, type GuestSpace, type GuestStatus } from '../api'
+import GuestSection from './GuestSection.vue'
 
 defineProps<{ status: GuestStatus }>()
 const emit = defineEmits<{ change: [space: GuestSpace] }>()
@@ -22,8 +23,7 @@ async function answer(status: (typeof choices)[number]): Promise<void> {
 </script>
 
 <template>
-  <section class="grid gap-3 rounded-3xl bg-white p-5 shadow-sm">
-    <h2 class="text-xl font-bold">{{ t('guest.question') }}</h2>
+  <GuestSection :title="t('guest.question')" :label="t('guest.nav.answer')">
     <button
       v-for="choice in choices"
       :key="choice"
@@ -37,5 +37,5 @@ async function answer(status: (typeof choices)[number]): Promise<void> {
     </button>
     <FormMessage kind="error" :message="failure" />
     <FormMessage kind="success" :message="answered" />
-  </section>
+  </GuestSection>
 </template>
