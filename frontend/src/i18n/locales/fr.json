@@ -267,6 +267,21 @@
       "payTo": "Il te reste {amount} à verser à {name}.",
       "contributionDone": "Ta cotisation est réglée, merci !",
       "share": "Ta part des dépenses : {amount}"
+    },
+    "nav": {
+      "label": "Sommaire",
+      "answer": "Réponse",
+      "dates": "Dates",
+      "polls": "Sondages",
+      "program": "Programme",
+      "accommodation": "Logement",
+      "trips": "Trajets",
+      "map": "Carte",
+      "contacts": "Contacts",
+      "description": "En bref",
+      "practicalInfo": "Infos",
+      "finances": "Argent",
+      "profile": "Mes infos"
     }
   },
   "program": {
@@ -861,6 +876,29 @@
       "step": "Programme",
       "accommodation": "Logement",
       "trip": "Rendez-vous du trajet"
+    }
+  },
+  "contact": {
+    "title": "Contacts utiles",
+    "intro": "Les personnes à joindre pendant l'événement : témoin, propriétaire du gîte, prestataire.",
+    "link": "Voir les contacts",
+    "empty": "Aucun contact pour l'instant.",
+    "failed": "Les contacts n'ont pas pu être chargés.",
+    "add": "Ajouter un contact",
+    "new": "Nouveau contact",
+    "edit": "Modifier le contact",
+    "editLink": "Modifier",
+    "editNamed": "Modifier {name}",
+    "back": "Tous les contacts",
+    "name": "Nom",
+    "role": "Rôle",
+    "roleHint": "Par exemple : témoin, propriétaire du gîte.",
+    "consent": "Demandez l'accord de cette personne avant de partager ses coordonnées.",
+    "call": "Appeler {name} au {phone}",
+    "write": "Écrire à {name}, {email}",
+    "delete": {
+      "start": "Supprimer ce contact…",
+      "confirm": "Supprimer définitivement"
     }
   }
 }

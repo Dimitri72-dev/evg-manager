@@ -10,5 +10,6 @@ const { t } = useI18n()
     <header class="bg-night px-4 py-3 text-center text-xl font-extrabold text-party">{{ t('app.name') }}</header>
     <main class="mx-auto grid max-w-lg gap-5 px-4 py-6"><slot /></main>
     <SourceLink />
+    <slot name="nav" />
   </div>
 </template>

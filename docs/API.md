@@ -86,6 +86,7 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 5 | `/accommodations/{id}/rooms` | `POST`, `PUT /{room}` `{name, beds, participant_ids}` (chambre complète), `DELETE /{room}` ; 422 si les couchages sont dépassés |
 | 5 | `/trips` | `GET` (trajets, participants à transporter), `POST`, `PUT /{id}` (sans toucher aux passagers), `DELETE /{id}` |
 | 5 | `/trips/{id}/passengers/{participant}` | `PUT`, `DELETE` ; 409 si le véhicule est plein |
+| 6 | `/contacts` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` ; téléphone ou email obligatoire ; permission `details` |
 | 6 | `/gallery` | `GET`, `POST`, `GET /{id}/download`, `DELETE /{id}` |
 | 6 | `/export` | `GET` : export complet des données |
 
@@ -159,6 +160,7 @@ GET    /guest/finances                sa cotisation, ses parts, son solde ; qui 
 GET    /guest/accommodations          logements visibles et sa chambre ; acces seulement s'il a confirme
 GET    /guest/trips                   trajets visibles, places libres ; passagers nommes au seul conducteur
 PUT    /guest/trips/{trip}/seat       prend une place (409 : complet, parti ou venue non confirmee) ; DELETE la libere
+GET    /guest/contacts                contacts utiles qui lui sont destines
 GET    /guest/polls                   sondages qui lui sont destines ; totaux apres son vote, jamais les votants
 PUT    /guest/polls/{poll}/vote       {option_ids} : remplace son vote, liste vide pour le retirer
 GET    /guest/gallery                 POST /guest/gallery (phase 6)

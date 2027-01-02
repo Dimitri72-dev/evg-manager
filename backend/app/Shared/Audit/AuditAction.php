@@ -21,6 +21,7 @@ enum AuditAction: string
     case ActivityDeleted = 'activity.deleted';
     case AdminGranted = 'admin.granted';
     case AdminRevoked = 'admin.revoked';
+    case ContactDeleted = 'contact.deleted';
     case ContributionsUpdated = 'contributions.updated';
     case EventCreated = 'event.created';
     case DateOptionDeleted = 'date_option.deleted';

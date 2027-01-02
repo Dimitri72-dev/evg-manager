@@ -7,6 +7,7 @@ import TextArea from '@/components/TextArea.vue'
 import TextField from '@/components/TextField.vue'
 import { useForm } from '@/composables/useForm'
 import { guestApi, type GuestSpace } from '../api'
+import GuestSection from './GuestSection.vue'
 
 const props = defineProps<{ participant: GuestSpace['participant'] }>()
 
@@ -34,27 +35,25 @@ async function save(): Promise<void> {
 </script>
 
 <template>
-  <form class="grid gap-4 rounded-3xl bg-white p-5 shadow-sm" novalidate @submit.prevent="save">
-    <header>
-      <h2 class="text-xl font-bold">{{ t('guest.profile.title') }}</h2>
-      <p class="text-slate-600">{{ t('guest.profile.intro') }}</p>
-    </header>
-    <TextArea
-      v-model="fields.guest_notes"
-      :label="t('guest.profile.notes')"
-      :hint="t('guest.profile.notesHint')"
-      :error="errors.guest_notes"
-    />
-    <TextField
-      v-model="fields.email"
-      :label="t('participant.email')"
-      type="email"
-      autocomplete="email"
-      :error="errors.email"
-    />
-    <TextField v-model="fields.phone" :label="t('participant.phone')" autocomplete="tel" :error="errors.phone" />
-    <FormMessage kind="error" :message="failure" />
-    <AppButton type="submit" :pending="pending">{{ t('common.save') }}</AppButton>
-    <FormMessage kind="success" :message="success" />
-  </form>
+  <GuestSection :title="t('guest.profile.title')" :label="t('guest.nav.profile')" :intro="t('guest.profile.intro')">
+    <form class="grid gap-4" novalidate @submit.prevent="save">
+      <TextArea
+        v-model="fields.guest_notes"
+        :label="t('guest.profile.notes')"
+        :hint="t('guest.profile.notesHint')"
+        :error="errors.guest_notes"
+      />
+      <TextField
+        v-model="fields.email"
+        :label="t('participant.email')"
+        type="email"
+        autocomplete="email"
+        :error="errors.email"
+      />
+      <TextField v-model="fields.phone" :label="t('participant.phone')" autocomplete="tel" :error="errors.phone" />
+      <FormMessage kind="error" :message="failure" />
+      <AppButton type="submit" :pending="pending">{{ t('common.save') }}</AppButton>
+      <FormMessage kind="success" :message="success" />
+    </form>
+  </GuestSection>
 </template>

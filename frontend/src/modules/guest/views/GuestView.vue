@@ -12,19 +12,24 @@ import { ApiError } from '@/services/http'
 import { formatPeriod } from '@/utils/dates'
 import { guestApi, type GuestSpace } from '../api'
 import GuestAccommodations from '../components/GuestAccommodations.vue'
+import GuestContacts from '../components/GuestContacts.vue'
 import GuestDates from '../components/GuestDates.vue'
 import GuestFinances from '../components/GuestFinances.vue'
 import GuestMap from '../components/GuestMap.vue'
+import GuestNav from '../components/GuestNav.vue'
 import GuestPolls from '../components/GuestPolls.vue'
 import GuestProfileForm from '../components/GuestProfileForm.vue'
 import GuestProgram from '../components/GuestProgram.vue'
+import GuestSection from '../components/GuestSection.vue'
 import GuestTrips from '../components/GuestTrips.vue'
 import RsvpForm from '../components/RsvpForm.vue'
+import { provideSections } from '../sections'
 
 const { t } = useI18n()
 const { pending, failure, submit } = useForm()
 
 const token = useSecretFragment()
+const sections = provideSections()
 
 const space = shallowRef<GuestSpace | null>(null)
 const invalid = ref(false)
@@ -77,14 +82,13 @@ async function leave(): Promise<void> {
         <GuestAccommodations :key="space.participant.status" :timezone="space.event.timezone" />
         <GuestTrips :timezone="space.event.timezone" :is-confirmed="space.participant.status === 'confirmed'" />
         <GuestMap />
-        <section v-if="space.event.description" class="grid gap-2 rounded-3xl bg-white p-5 shadow-sm">
-          <h2 class="text-xl font-bold">{{ t('guest.description') }}</h2>
+        <GuestContacts />
+        <GuestSection v-if="space.event.description" :title="t('guest.description')" :label="t('guest.nav.description')">
           <p class="break-words whitespace-pre-line">{{ space.event.description }}</p>
-        </section>
-        <section v-if="space.event.practical_info" class="grid gap-2 rounded-3xl bg-white p-5 shadow-sm">
-          <h2 class="text-xl font-bold">{{ t('guest.practicalInfo') }}</h2>
+        </GuestSection>
+        <GuestSection v-if="space.event.practical_info" :title="t('guest.practicalInfo')" :label="t('guest.nav.practicalInfo')">
           <p class="break-words whitespace-pre-line">{{ space.event.practical_info }}</p>
-        </section>
+        </GuestSection>
         <GuestFinances />
         <GuestProfileForm :participant="space.participant" />
         <footer class="grid gap-2 text-center">
@@ -94,5 +98,6 @@ async function leave(): Promise<void> {
         </footer>
       </template>
     </AsyncState>
+    <template #nav><GuestNav :sections="sections" /></template>
   </GuestLayout>
 </template>

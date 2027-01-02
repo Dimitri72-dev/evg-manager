@@ -5,6 +5,7 @@ import FormMessage from '@/components/FormMessage.vue'
 import { useAsync } from '@/composables/useAsync'
 import { formatCents } from '@/utils/money'
 import { guestApi } from '../api'
+import GuestSection from './GuestSection.vue'
 
 const { t } = useI18n()
 const { data: finances, state } = useAsync(guestApi.finances)
@@ -40,8 +41,7 @@ const balance = computed(() => {
 
 <template>
   <FormMessage v-if="state === 'failed'" kind="error" :message="t('guest.finances.failed')" />
-  <section v-else-if="finances && isConcerned" class="grid gap-3 rounded-3xl bg-white p-5 shadow-sm">
-    <h2 class="text-xl font-bold">{{ t('guest.finances.title') }}</h2>
+  <GuestSection v-else-if="finances && isConcerned" :title="t('guest.finances.title')" :label="t('guest.nav.finances')">
     <!-- Apres la cloture, seul le solde compte : il tient deja compte des cotisations. -->
     <div v-if="showsShareOnly" class="grid gap-1 rounded-2xl bg-violet-50 p-3">
       <p class="font-bold break-words">{{ contribution }}</p>
@@ -79,5 +79,5 @@ const balance = computed(() => {
         </li>
       </ul>
     </details>
-  </section>
+  </GuestSection>
 </template>

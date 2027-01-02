@@ -7,6 +7,7 @@ import ExportLinks from '@/modules/planning/components/ExportLinks.vue'
 import StepTimes from '@/modules/planning/components/StepTimes.vue'
 import { groupByDay } from '@/modules/planning/schedule'
 import { guestApi } from '../api'
+import GuestSection from './GuestSection.vue'
 
 const props = defineProps<{ timezone: string }>()
 
@@ -18,8 +19,7 @@ const days = computed(() => groupByDay(steps.value ?? [], props.timezone))
 <template>
   <FormMessage v-if="state === 'failed'" kind="error" :message="t('guest.program.failed')" />
   <!-- Un programme vide ne s'affiche pas : il ne doit pas laisser deviner une surprise. -->
-  <section v-else-if="days.length" class="grid gap-4 rounded-3xl bg-white p-5 shadow-sm">
-    <h2 class="text-xl font-bold">{{ t('guest.program.title') }}</h2>
+  <GuestSection v-else-if="days.length" :title="t('guest.program.title')" :label="t('guest.nav.program')">
     <div v-for="day in days" :key="day.key" class="grid gap-3">
       <h3 class="font-bold text-violet-900 first-letter:uppercase">{{ day.title }}</h3>
       <ol class="grid gap-4 border-l-4 border-violet-200 pl-4">
@@ -42,5 +42,5 @@ const days = computed(() => groupByDay(steps.value ?? [], props.timezone))
       </ol>
     </div>
     <ExportLinks :url-of="guestApi.programUrl" />
-  </section>
+  </GuestSection>
 </template>
