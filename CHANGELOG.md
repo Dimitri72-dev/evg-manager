@@ -3,7 +3,7 @@
 Les numéros suivent le [versionnage sémantique](https://semver.org/lang/fr/). Avant la version 1.0, une version mineure peut demander
 une action, signalée ici.
 
-## 0.3.0 — à paraître
+## 0.3.0 — 2 janvier 2027
 
 Première version publiée. Elle réunit le périmètre des étapes 0.1 à 0.3 de la [roadmap](docs/ROADMAP.md).
 
