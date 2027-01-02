@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AsyncState from '@/components/AsyncState.vue'
 import { useAsync } from '@/composables/useAsync'
@@ -7,6 +8,9 @@ import { eventApi } from '@/modules/event/api'
 import { formatCents } from '@/utils/money'
 import { financeApi } from '../api'
 import BudgetForm from '../components/BudgetForm.vue'
+
+// Charge a part : Chart.js ne sert qu'ici.
+const BudgetChart = defineAsyncComponent(() => import('../components/BudgetChart.vue'))
 
 const props = defineProps<{ eventId: string }>()
 
@@ -63,6 +67,11 @@ async function refresh(): Promise<void> {
             }}
           </p>
         </section>
+        <BudgetChart
+          v-if="data.budget.planned_cents || data.budget.spent_cents"
+          :budget="data.budget"
+          :currency="data.event.currency"
+        />
         <BudgetForm
           :event-id="eventId"
           :budget="data.budget"

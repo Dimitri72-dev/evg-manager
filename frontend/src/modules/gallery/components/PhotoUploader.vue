@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import CheckField from '@/components/CheckField.vue'
 import FormMessage from '@/components/FormMessage.vue'
 import { ApiError } from '@/services/http'
-import { shrink } from '../shrink'
+import { shrink } from '@/utils/shrink'
 
 const props = defineProps<{
   /** Propose de montrer les photos au futur marie ; sans objet pour lui-meme. */

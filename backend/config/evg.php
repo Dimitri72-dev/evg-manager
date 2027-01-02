@@ -42,4 +42,9 @@ return [
     'gallery_max_photos' => (int) env('GALLERY_MAX_PHOTOS', 500),
     'gallery_max_photos_per_person' => (int) env('GALLERY_MAX_PHOTOS_PER_PERSON', 100),
 
+    /*
+    | Place permise pour les justificatifs de depenses d'un evenement, en Mo.
+    */
+    'receipts_max_mb' => (int) env('RECEIPTS_MAX_MB', 200),
+
 ];

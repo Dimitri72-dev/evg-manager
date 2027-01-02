@@ -9,6 +9,7 @@ import { eventApi } from '@/modules/event/api'
 import { formatCalendarDay } from '@/utils/dates'
 import { formatCents } from '@/utils/money'
 import { financeApi } from '../api'
+import ReceiptLink from '../components/ReceiptLink.vue'
 
 const props = defineProps<{ eventId: string }>()
 
@@ -68,6 +69,7 @@ const canEdit = computed(() => data.value?.event.can.manage_finances && !data.va
                 {{ formatCents(expense.amount_cents, data.event.currency) }}
               </span>
             </component>
+            <ReceiptLink v-if="expense.receipt" :event-id="eventId" :expense="expense" class="px-4" />
           </li>
         </ul>
       </template>

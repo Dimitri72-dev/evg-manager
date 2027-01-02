@@ -7,10 +7,13 @@ namespace App\Modules\Finance\Models;
 use App\Modules\Finance\Enums\ExpenseCategory;
 use App\Modules\Finance\Enums\SplitMode;
 use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Filesystem\FilesystemAdapter;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Depense payee par un participant pour plusieurs.
@@ -24,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $paid_by_id
  * @property SplitMode $split_mode
  * @property string|null $description reservee aux organisateurs
+ * @property string|null $receipt nom du fichier justificatif, reserve aux organisateurs
  * @property string|null $created_by_user_id
  */
 #[Fillable(['label', 'category', 'amount_cents', 'spent_on', 'paid_by_id', 'split_mode', 'description'])]
@@ -55,6 +59,38 @@ class Expense extends Model
             $shares,
         ));
         $this->unsetRelation('shares');
+    }
+
+    /**
+     * Espace de stockage des justificatifs : celui de la galerie, deja sauvegarde et efface avec l'evenement.
+     */
+    public static function receiptDisk(): Filesystem&FilesystemAdapter
+    {
+        return Storage::disk('gallery');
+    }
+
+    /**
+     * Dossier des justificatifs d'un evenement.
+     */
+    public static function receiptDirectory(string $eventId): string
+    {
+        return "$eventId/receipts";
+    }
+
+    /**
+     * Chemin du justificatif, null s'il n'y en a pas.
+     */
+    public function receiptPath(): ?string
+    {
+        return $this->receipt === null ? null : self::receiptDirectory($this->event_id)."/$this->receipt";
+    }
+
+    /**
+     * Type du justificatif : "jpg", "pdf" ou null.
+     */
+    public function receiptType(): ?string
+    {
+        return $this->receipt === null ? null : pathinfo($this->receipt, PATHINFO_EXTENSION);
     }
 
     /**

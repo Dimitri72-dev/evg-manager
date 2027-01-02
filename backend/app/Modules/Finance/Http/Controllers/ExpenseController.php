@@ -37,6 +37,7 @@ final class ExpenseController
             'spent_on' => $expense->spent_on->toDateString(),
             'paid_by_id' => $expense->paid_by_id,
             'description' => $expense->description,
+            'receipt' => $expense->receiptType(),
             'split_mode' => $expense->split_mode,
             'shares' => array_map(
                 fn (string $id, int $amount): array => ['participant_id' => $id, 'amount_cents' => $amount],
@@ -75,6 +76,11 @@ final class ExpenseController
             $expense->delete();
             $audit->record(AuditAction::ExpenseDeleted, $user, $expense, ['amount_cents' => $expense->amount_cents], $event->id);
         });
+        $receipt = $expense->receiptPath();
+
+        if ($receipt !== null) {
+            Expense::receiptDisk()->delete($receipt);
+        }
 
         return response()->noContent();
     }

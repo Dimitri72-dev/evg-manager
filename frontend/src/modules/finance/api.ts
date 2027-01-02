@@ -1,5 +1,5 @@
 import type { ParticipantStatus } from '@/modules/participant/api'
-import { http } from '@/services/http'
+import { downloadUrl, http } from '@/services/http'
 
 /** Categories de depenses, dans l'ordre d'affichage. */
 export const EXPENSE_CATEGORIES = [
@@ -33,12 +33,14 @@ export interface Expense {
   spent_on: string
   paid_by_id: string
   description: string | null
+  /** Type du justificatif, null s'il n'y en a pas. */
+  receipt: 'jpg' | 'pdf' | null
   split_mode: SplitMode
   shares: Share[]
 }
 
 /** Depense a enregistrer. */
-export type ExpenseInput = Omit<Expense, 'id' | 'shares'> & { participant_ids?: string[]; shares?: Share[] }
+export type ExpenseInput = Omit<Expense, 'id' | 'shares' | 'receipt'> & { participant_ids?: string[]; shares?: Share[] }
 
 /** Versement propose ou declare, en centimes. */
 export interface Payment {
@@ -107,9 +109,17 @@ const expense = (eventId: string, id: string): string => path(eventId, `expenses
 export const financeApi = {
   expenses: (eventId: string) =>
     http.get<{ data: Expense[] }>(path(eventId, 'expenses')).then(({ data }) => data),
-  createExpense: (eventId: string, input: ExpenseInput) => http.post<void>(path(eventId, 'expenses'), input),
+  createExpense: (eventId: string, input: ExpenseInput) =>
+    http.post<{ data: { id: string } }>(path(eventId, 'expenses'), input).then(({ data }) => data.id),
   updateExpense: (eventId: string, id: string, input: ExpenseInput) => http.put<void>(expense(eventId, id), input),
   removeExpense: (eventId: string, id: string) => http.delete<void>(expense(eventId, id)),
+  receiptUrl: (eventId: string, id: string): string => downloadUrl(`${expense(eventId, id)}/receipt`),
+  saveReceipt: (eventId: string, id: string, file: Blob) => {
+    const form = new FormData()
+    form.append('receipt', file, 'justificatif')
+    return http.post<void>(`${expense(eventId, id)}/receipt`, form)
+  },
+  removeReceipt: (eventId: string, id: string) => http.delete<void>(`${expense(eventId, id)}/receipt`),
   accounts: (eventId: string) =>
     http.get<{ data: Accounts }>(path(eventId, 'settlement')).then(({ data }) => data),
   budget: (eventId: string) => http.get<{ data: Budget }>(path(eventId, 'budget')).then(({ data }) => data),

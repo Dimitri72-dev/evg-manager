@@ -66,13 +66,14 @@ docker compose exec app php artisan evg:admin vous@example.com
 ## 5. Sauvegarde et restauration
 
 ```bash
-bin/backup.sh                                    # écrit backups/evg-<date>.dump (base) et .photos.tar (photos)
+bin/backup.sh                                    # écrit backups/evg-<date>.dump (base) et .photos.tar (photos et justificatifs)
 bin/restore.sh backups/evg-20270101-030000.dump  # remplace toutes les données et remet les photos
 ```
 
 - Les sauvegardes de plus de 14 jours sont supprimées (`BACKUP_KEEP_DAYS`). `BACKUP_DIR` change leur dossier.
 - Les photos sont copiées **en entier** à chaque sauvegarde, et gardées 3 jours seulement (`BACKUP_KEEP_PHOTOS_DAYS`). Prévoyez la
   place : une galerie pleine (500 photos) pèse environ 0,5 Go, donc jusqu'à 2 Go avec ses copies.
+  Les justificatifs de dépenses s'y ajoutent : 200 Mo au plus par événement (`RECEIPTS_MAX_MB`).
 - Gardez le `.photos.tar` à côté du `.dump` de même date : la restauration le cherche là, et avertit s'il manque.
 - Elles contiennent des données personnelles **non chiffrées** : limitez leur accès et chiffrez les copies.
 - Une donnée supprimée dans l'application subsiste dans les sauvegardes jusqu'à leur expiration.

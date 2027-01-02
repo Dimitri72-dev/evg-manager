@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Event\Models\MemberInvitation;
+use App\Modules\Finance\Actions\CleanReceipts;
 use App\Modules\Gallery\Actions\CleanGallery;
 use App\Modules\Participant\Actions\SendReminders;
 use App\Modules\Participant\Models\JoinLink;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Schedule;
 
 Schedule::command('model:prune', ['--model' => [AuditLog::class, MemberInvitation::class, JoinLink::class, JoinRequest::class]])->daily();
 Schedule::call(fn () => app(CleanGallery::class)->handle())->daily()->name('clean-gallery');
+Schedule::call(fn () => app(CleanReceipts::class)->handle())->daily()->name('clean-receipts');
 // En journee : cette tache envoie des emails d'avertissement.
 Schedule::call(fn () => app(PurgeExpiredData::class)->handle())->dailyAt('10:00')->name('purge-expired-data')->withoutOverlapping();
 Schedule::command('auth:clear-resets')->daily();

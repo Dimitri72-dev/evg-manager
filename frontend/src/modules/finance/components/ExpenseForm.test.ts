@@ -41,7 +41,7 @@ describe('ExpenseForm', () => {
     expect((payer.element as HTMLSelectElement).value).toBe('bob')
     await amount.setValue('25,5')
     await wrapper.get('form').trigger('submit')
-    expect(save).toHaveBeenCalledWith(expect.objectContaining({ amount_cents: 2550, split_mode: 'all' }))
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ amount_cents: 2550, split_mode: 'all' }), null)
   })
 
   it('refuse un montant illisible sans appeler l\'API', async () => {
@@ -69,6 +69,27 @@ describe('ExpenseForm', () => {
     await wrapper.get('form').trigger('submit')
     expect(save).toHaveBeenCalledWith(
       expect.objectContaining({ shares: [{ participant_id: 'alice', amount_cents: 1000 }] }),
+      null,
     )
+  })
+
+  it('joint un justificatif, sauf un PDF trop lourd', async () => {
+    const { wrapper, save, amount } = render()
+    const input = wrapper.get<HTMLInputElement>('input[type=file]')
+    const choose = async (file: File): Promise<void> => {
+      Object.defineProperty(input.element, 'files', { value: [file], configurable: true })
+      await input.trigger('change')
+    }
+    const large = new File(['x'], 'gros.pdf', { type: 'application/pdf' })
+    Object.defineProperty(large, 'size', { value: 11 * 1024 * 1024 })
+    await amount.setValue('5')
+    await choose(large)
+    expect(wrapper.text()).toContain('dépasse 10 Mo')
+
+    const receipt = new File(['x'], 'recu.pdf', { type: 'application/pdf' })
+    await choose(receipt)
+    expect(wrapper.text()).not.toContain('dépasse 10 Mo')
+    await wrapper.get('form').trigger('submit')
+    expect(save).toHaveBeenCalledWith(expect.anything(), receipt)
   })
 })
