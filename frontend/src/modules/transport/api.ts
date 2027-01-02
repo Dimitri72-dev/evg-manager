@@ -12,6 +12,8 @@ export interface Trip {
   departure_address: string | null
   arrival_address: string | null
   meeting_point: string | null
+  latitude: number | null
+  longitude: number | null
   visibility: Visibility
   passenger_ids: string[]
 }

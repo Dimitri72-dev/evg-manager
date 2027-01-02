@@ -9,12 +9,23 @@ use App\Modules\Accommodation\Models\Room;
 use App\Modules\Participant\Enums\ParticipantStatus;
 use App\Modules\Participant\Models\Participant;
 use App\Shared\Visibility\Visibility;
+use Illuminate\Database\Eloquent\Builder;
 
 /**
  * Logements qu'un participant a le droit de voir.
  */
 final readonly class GuestAccommodations
 {
+    /**
+     * Logements visibles. Un logement cache n'existe pas pour lui.
+     *
+     * @return Builder<Accommodation>
+     */
+    public function query(Participant $participant): Builder
+    {
+        return Accommodation::where('event_id', $participant->event_id)->whereIn('visibility', Visibility::visibleTo($participant->is_honoree));
+    }
+
     /**
      * Liste blanche : ni prix, ni reservation, ni proprietaire, ni autres occupants.
      *
@@ -24,8 +35,7 @@ final readonly class GuestAccommodations
     {
         $isConfirmed = $participant->status === ParticipantStatus::Confirmed;
 
-        return array_values(Accommodation::where('event_id', $participant->event_id)
-            ->whereIn('visibility', Visibility::visibleTo($participant->is_honoree))
+        return array_values($this->query($participant)
             ->with('rooms.assignments')
             ->orderBy('check_in_at')->orderBy('id')->get()
             ->map(fn (Accommodation $accommodation): array => [

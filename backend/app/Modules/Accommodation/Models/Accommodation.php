@@ -32,12 +32,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $owner_contact reserve aux organisateurs
  * @property string|null $booking_notes reservees aux organisateurs
  * @property string|null $access_info reservees aux participants confirmes
+ * @property float|null $latitude
+ * @property float|null $longitude
  * @property Visibility $visibility
  * @property-read Collection<int, Room> $rooms
  */
 #[Fillable([
     'name', 'address', 'description', 'price_cents', 'check_in_at', 'check_out_at', 'capacity', 'owner_contact',
-    'booking_notes', 'access_info', 'visibility',
+    'booking_notes', 'access_info', 'latitude', 'longitude', 'visibility',
 ])]
 #[UseFactory(AccommodationFactory::class)]
 class Accommodation extends Model
@@ -77,6 +79,8 @@ class Accommodation extends Model
             'check_in_at' => 'immutable_datetime',
             'check_out_at' => 'immutable_datetime',
             'capacity' => 'integer',
+            'latitude' => 'float',
+            'longitude' => 'float',
             'visibility' => Visibility::class,
         ];
     }

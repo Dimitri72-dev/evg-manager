@@ -28,10 +28,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $travel_minutes trajet avant l'etape
  * @property string|null $address a defaut, l'adresse de l'activite
  * @property string|null $notes
+ * @property float|null $latitude
+ * @property float|null $longitude
  * @property Visibility $visibility
  * @property-read Activity|null $activity
  */
-#[Fillable(['activity_id', 'title', 'starts_at', 'ends_at', 'travel_minutes', 'address', 'notes', 'visibility'])]
+#[Fillable(['activity_id', 'title', 'starts_at', 'ends_at', 'travel_minutes', 'address', 'notes', 'latitude', 'longitude', 'visibility'])]
 #[UseFactory(ScheduleItemFactory::class)]
 class ScheduleItem extends Model
 {
@@ -75,6 +77,20 @@ class ScheduleItem extends Model
     }
 
     /**
+     * Repere affiche. Celui de l'activite ne vaut que si l'etape a lieu a la meme adresse.
+     *
+     * @return array{latitude: float, longitude: float}|null
+     */
+    public function pin(): ?array
+    {
+        $source = $this->latitude === null && $this->address === null ? $this->activity : $this;
+
+        return $source?->latitude === null || $source->longitude === null
+            ? null
+            : ['latitude' => $source->latitude, 'longitude' => $source->longitude];
+    }
+
+    /**
      * Horaires a l'heure du lieu ; le jour de fin est precise s'il differe.
      */
     public function slotText(string $timezone): string
@@ -113,6 +129,8 @@ class ScheduleItem extends Model
             'starts_at' => 'immutable_datetime',
             'ends_at' => 'immutable_datetime',
             'travel_minutes' => 'integer',
+            'latitude' => 'float',
+            'longitude' => 'float',
             'visibility' => Visibility::class,
         ];
     }

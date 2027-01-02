@@ -93,6 +93,8 @@ export function moveStep(step: Step, startsAt: string, endsAt: string | null): S
     travel_minutes: step.travel_minutes === null ? null : String(step.travel_minutes),
     address: step.address,
     notes: step.notes,
+    latitude: step.latitude,
+    longitude: step.longitude,
     visibility: step.visibility,
   }
 }

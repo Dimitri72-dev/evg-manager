@@ -22,6 +22,8 @@ export interface Accommodation {
   owner_contact: string | null
   booking_notes: string | null
   access_info: string | null
+  latitude: number | null
+  longitude: number | null
   visibility: Visibility
   rooms: Room[]
 }

@@ -15,6 +15,8 @@ export interface Step {
   address: string | null
   place: string | null
   notes: string | null
+  latitude: number | null
+  longitude: number | null
   visibility: Visibility
   /** Visibilite reelle : une etape n'est jamais plus visible que son activite. */
   effective_visibility: Visibility
@@ -29,6 +31,8 @@ export interface StepInput {
   travel_minutes: string | null
   address: string | null
   notes: string | null
+  latitude: number | null
+  longitude: number | null
   visibility: Visibility
 }
 

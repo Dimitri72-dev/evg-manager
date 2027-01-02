@@ -19,6 +19,8 @@ export interface Activity {
   max_participants: number | null
   contact: string | null
   website: string | null
+  latitude: number | null
+  longitude: number | null
   booking_status: BookingStatus
   booking_notes: string | null
   visibility: Visibility

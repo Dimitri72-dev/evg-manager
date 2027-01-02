@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Planning\Http\Requests;
 
 use App\Modules\Event\Models\Event;
+use App\Shared\Geo\Coordinates;
 use App\Shared\Http\LocalTime;
 use App\Shared\Visibility\Visibility;
 use Illuminate\Foundation\Http\FormRequest;
@@ -32,6 +33,7 @@ final class ScheduleItemRequest extends FormRequest
             'travel_minutes' => ['nullable', 'integer', 'min:1', 'max:1440'],
             'address' => ['nullable', 'string', 'max:200'],
             'notes' => ['nullable', 'string', 'max:2000'],
+            ...Coordinates::RULES,
             // Au remplacement, une visibilite oubliee ne doit pas devoiler une surprise.
             'visibility' => [$this->isMethod('POST') ? 'filled' : 'required', Rule::enum(Visibility::class)],
         ];

@@ -54,6 +54,8 @@ final class IcsPlanning
             $item->activity?->website,
         ]));
 
+        $pin = $item->pin();
+
         return array_values(array_filter([
             'BEGIN:VEVENT',
             "UID:$item->id",
@@ -62,6 +64,7 @@ final class IcsPlanning
             $item->ends_at?->greaterThan($item->starts_at) ? 'DTEND:'.$this->instant($item->ends_at) : null,
             'SUMMARY:'.$this->text($item->label()),
             $item->place() === null ? null : 'LOCATION:'.$this->text($item->place()),
+            $pin === null ? null : sprintf('GEO:%.6F;%.6F', $pin['latitude'], $pin['longitude']),
             $description === '' ? null : 'DESCRIPTION:'.$this->text($description),
             'END:VEVENT',
         ]));

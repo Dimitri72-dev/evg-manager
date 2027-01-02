@@ -14,6 +14,7 @@ import { guestApi, type GuestSpace } from '../api'
 import GuestAccommodations from '../components/GuestAccommodations.vue'
 import GuestDates from '../components/GuestDates.vue'
 import GuestFinances from '../components/GuestFinances.vue'
+import GuestMap from '../components/GuestMap.vue'
 import GuestPolls from '../components/GuestPolls.vue'
 import GuestProfileForm from '../components/GuestProfileForm.vue'
 import GuestProgram from '../components/GuestProgram.vue'
@@ -75,6 +76,7 @@ async function leave(): Promise<void> {
         <!-- Recharge quand la reponse change : l'acces est reserve a ceux qui viennent. -->
         <GuestAccommodations :key="space.participant.status" :timezone="space.event.timezone" />
         <GuestTrips :timezone="space.event.timezone" :is-confirmed="space.participant.status === 'confirmed'" />
+        <GuestMap />
         <section v-if="space.event.description" class="grid gap-2 rounded-3xl bg-white p-5 shadow-sm">
           <h2 class="text-xl font-bold">{{ t('guest.description') }}</h2>
           <p class="break-words whitespace-pre-line">{{ space.event.description }}</p>

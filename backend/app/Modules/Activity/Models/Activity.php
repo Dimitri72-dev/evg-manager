@@ -32,12 +32,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $website
  * @property BookingStatus $booking_status
  * @property string|null $booking_notes reservees aux organisateurs
+ * @property float|null $latitude
+ * @property float|null $longitude
  * @property Visibility $visibility
  * @property int $position
  */
 #[Fillable([
     'name', 'description', 'duration_minutes', 'address', 'price_per_person_cents', 'price_total_cents', 'min_participants',
-    'max_participants', 'contact', 'website', 'booking_status', 'booking_notes', 'visibility', 'position',
+    'max_participants', 'contact', 'website', 'booking_status', 'booking_notes', 'latitude', 'longitude', 'visibility', 'position',
 ])]
 #[UseFactory(ActivityFactory::class)]
 class Activity extends Model
@@ -69,6 +71,8 @@ class Activity extends Model
             'min_participants' => 'integer',
             'max_participants' => 'integer',
             'booking_status' => BookingStatus::class,
+            'latitude' => 'float',
+            'longitude' => 'float',
             'visibility' => Visibility::class,
         ];
     }

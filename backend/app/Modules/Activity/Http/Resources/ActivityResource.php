@@ -36,6 +36,8 @@ final class ActivityResource extends JsonResource
             'website' => $this->website,
             'booking_status' => $this->booking_status,
             'booking_notes' => $this->booking_notes,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'visibility' => $this->visibility,
         ];
     }

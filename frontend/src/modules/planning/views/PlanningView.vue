@@ -111,6 +111,7 @@ async function move(step: Step, startsAt: string, endsAt: string | null): Promis
     </AsyncState>
     <nav class="flex flex-wrap gap-x-6 gap-y-3 font-semibold text-violet-800 underline">
       <RouterLink :to="{ name: 'activities', params: { eventId } }">{{ t('program.activities') }}</RouterLink>
+      <RouterLink :to="{ name: 'map', params: { eventId } }">{{ t('map.link') }}</RouterLink>
       <RouterLink :to="{ name: 'event', params: { id: eventId } }">{{ t('participant.back') }}</RouterLink>
     </nav>
   </AppLayout>

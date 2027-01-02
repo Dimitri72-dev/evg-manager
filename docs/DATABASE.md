@@ -125,7 +125,8 @@ Meilleure date : le plus de « oui », puis de « peut-être », hors participan
 
 `visibility` vaut `organizers`, `participants` (tous sauf le futur marié, par défaut) ou `everyone`. La plus
 restrictive des visibilités de l'étape et de son activité s'applique. Les étapes d'une activité annulée sont masquées aux
-participants. Une activité présente au planning ne peut pas être supprimée. Les coordonnées GPS arriveront avec la carte (0.2).
+participants. Une activité présente au planning ne peut pas être supprimée. `activities`, `schedule_items`, `accommodations` et `trips`
+(point de rendez-vous) ont un repère facultatif : `latitude` et `longitude`, toutes deux renseignées ou toutes deux vides.
 
 ## 6. Finances (phase 4)
 
@@ -166,7 +167,7 @@ unique `(accommodation_id, participant_id)`. Couchages contrôlés sous le verro
 participants confirmés ; prix, propriétaire et réservation, qu'aux organisateurs.
 
 **trips** : un véhicule sur un trajet : `label`, `driver_id` (null), `seats` (hors conducteur), `departure_address`,
-`arrival_address`, `meeting_point`, `departs_at`, `visibility`. Les coordonnées arriveront avec la carte (3.9).
+`arrival_address`, `meeting_point`, `departs_at`, `visibility`.
 **trip_passengers** : `trip_id`, `participant_id`. Places contrôlées sous le verrou du trajet, pour éviter la surréservation
 simultanée. Les passagers s'ajoutent et se retirent un par un : enregistrer la fiche n'écrase aucune inscription.
 

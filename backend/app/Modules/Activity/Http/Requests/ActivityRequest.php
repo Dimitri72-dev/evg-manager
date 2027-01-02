@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Activity\Http\Requests;
 
 use App\Modules\Activity\Enums\BookingStatus;
+use App\Shared\Geo\Coordinates;
 use App\Shared\Visibility\Visibility;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -41,6 +42,7 @@ final class ActivityRequest extends FormRequest
             'website' => ['nullable', 'string', 'url:http,https', 'max:2000'],
             'booking_status' => [$choice, Rule::enum(BookingStatus::class)],
             'booking_notes' => ['nullable', 'string', 'max:5000'],
+            ...Coordinates::RULES,
             'visibility' => [$choice, Rule::enum(Visibility::class)],
         ];
     }

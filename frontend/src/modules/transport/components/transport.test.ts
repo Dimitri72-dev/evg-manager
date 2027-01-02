@@ -22,6 +22,8 @@ const trip: Trip = {
   departure_address: 'Gare & parvis',
   arrival_address: null,
   meeting_point: null,
+  latitude: null,
+  longitude: null,
   visibility: 'participants',
   passenger_ids: ['b'],
 }

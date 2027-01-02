@@ -24,6 +24,8 @@ const accommodation: Accommodation = {
   owner_contact: null,
   booking_notes: null,
   access_info: null,
+  latitude: null,
+  longitude: null,
   visibility: 'participants',
   rooms: [
     { id: 'r1', name: 'Bleue', beds: 2, participant_ids: ['a', 'c'] },
