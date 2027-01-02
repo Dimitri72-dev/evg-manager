@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import AsyncState from '@/components/AsyncState.vue'
@@ -9,8 +10,10 @@ import { useForm } from '@/composables/useForm'
 import AppLayout from '@/layouts/AppLayout.vue'
 import { eventApi } from '@/modules/event/api'
 import { ApiError } from '@/services/http'
+import { shrink } from '@/utils/shrink'
 import { financeApi, type ExpenseInput } from '../api'
 import ExpenseForm from '../components/ExpenseForm.vue'
+import ReceiptLink from '../components/ReceiptLink.vue'
 
 const props = defineProps<{ eventId: string; id?: string }>()
 
@@ -32,12 +35,29 @@ const { data, state, load } = useAsync(async () => {
 
 const backToList = () => router.push({ name: 'expenses', params: { eventId: props.eventId } })
 
-/** Cree ou remplace la depense, puis revient a la liste. */
-async function save(input: ExpenseInput): Promise<void> {
-  await (props.id
-    ? financeApi.updateExpense(props.eventId, props.id, input)
-    : financeApi.createExpense(props.eventId, input))
+// Depense deja creee dont le justificatif a ete refuse : un nouvel essai ne doit pas la creer deux fois.
+const createdId = ref<string>()
+
+/** Cree ou remplace la depense, envoie son justificatif, puis revient a la liste. */
+async function save(input: ExpenseInput, receipt: File | null): Promise<void> {
+  const known = props.id ?? createdId.value
+  if (known) {
+    await financeApi.updateExpense(props.eventId, known, input)
+  } else {
+    createdId.value = await financeApi.createExpense(props.eventId, input)
+  }
+  const id = known ?? createdId.value
+  if (receipt && id) {
+    await financeApi.saveReceipt(props.eventId, id, await shrink(receipt))
+  }
   await backToList()
+}
+
+/** Retire le justificatif, sans perdre la saisie en cours. */
+async function removeReceipt(id: string): Promise<void> {
+  if ((await submit(() => financeApi.removeReceipt(props.eventId, id))) && data.value?.expense) {
+    data.value = { ...data.value, expense: { ...data.value.expense, receipt: null } }
+  }
 }
 
 /** Supprime la depense. */
@@ -52,6 +72,16 @@ async function remove(id: string): Promise<void> {
   <AppLayout :title="id ? t('expense.edit') : t('expense.new')">
     <AsyncState :state="state" @retry="load">
       <template v-if="data">
+        <section v-if="data.expense?.receipt" class="grid gap-3 rounded-3xl bg-white p-5 shadow-sm">
+          <h2 class="text-xl font-bold">{{ t('receipt.label') }}</h2>
+          <ReceiptLink :event-id="eventId" :expense="data.expense" />
+          <ConfirmButton
+            :start-label="t('receipt.remove.start')"
+            :confirm-label="t('receipt.remove.confirm')"
+            :pending="pending"
+            @confirm="removeReceipt(data.expense.id)"
+          />
+        </section>
         <ExpenseForm
           :expense="data.expense"
           :accounts="data.accounts"

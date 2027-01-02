@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/AppButton.vue'
 import FormMessage from '@/components/FormMessage.vue'
@@ -18,17 +18,19 @@ import {
   type ExpenseInput,
   type SplitMode,
 } from '../api'
+import ReceiptField from './ReceiptField.vue'
 
 const props = defineProps<{
   expense?: Expense
   accounts: Accounts
   currency: string
-  save: (input: ExpenseInput) => Promise<void>
+  save: (input: ExpenseInput, receipt: File | null) => Promise<void>
 }>()
 
 const { t } = useI18n()
 const { pending, errors, failure, submit } = useForm()
 
+const receipt = ref<File | null>(null)
 const { expense, accounts } = props
 const people = accounts.participants
 const isConcerned = (id: string): boolean => expense?.shares.some((share) => share.participant_id === id) ?? false
@@ -87,7 +89,8 @@ async function send(): Promise<void> {
     return
   }
   await submit(() =>
-    props.save({
+    props.save(
+{
       label: fields.label,
       category: fields.category,
       amount_cents: amount,
@@ -101,7 +104,7 @@ async function send(): Promise<void> {
           amount_cents ? [{ participant_id, amount_cents }] : [],
         ),
       }),
-    }),
+    }, receipt.value),
   )
 }
 </script>
@@ -176,6 +179,7 @@ async function send(): Promise<void> {
       :hint="t('expense.descriptionHint')"
       :error="errors.description"
     />
+    <ReceiptField v-model="receipt" :error="errors.receipt" />
     <FormMessage kind="error" :message="failure" />
     <AppButton type="submit" :pending="pending">{{ t('common.save') }}</AppButton>
   </form>

@@ -504,7 +504,13 @@
     "form": "Prévisions par catégorie",
     "planned": "{category}, montant prévu en euros",
     "spent": "Dépensé : {amount}",
-    "invalid": "Un montant n'est pas valide. Écrivez par exemple 25,50."
+    "invalid": "Un montant n'est pas valide. Écrivez par exemple 25,50.",
+    "chart": {
+      "title": "Prévu et dépensé",
+      "planned": "Prévu",
+      "spent": "Dépensé",
+      "description": "Graphique des montants prévus et dépensés par catégorie. Les mêmes montants figurent dans la liste qui suit."
+    }
   },
   "contribution": {
     "title": "Cotisations",
@@ -964,7 +970,7 @@
       "items": [
         "Compte d'organisateur : nom, adresse email et mot de passe (enregistré sous une forme illisible), pour se connecter.",
         "Participant : prénom ou surnom, réponse à l'invitation, et si vous ou l'organisateur les indiquez, email, téléphone et remarques (allergies, horaires).",
-        "Organisation : disponibilités, votes, chambre, trajets, dépenses partagées, remboursements et photos.",
+        "Organisation : disponibilités, votes, chambre, trajets, dépenses partagées et leurs justificatifs, remboursements et photos.",
         "Contacts utiles ajoutés par l'organisateur : nom, rôle, téléphone ou email.",
         "Sécurité : adresse IP et type de navigateur des sessions ouvertes, et journal des actions sensibles.",
         "Ces données servent uniquement à organiser l'événement. Aucune publicité, aucune mesure d'audience, aucune revente."
@@ -1018,7 +1024,7 @@
     },
     "event": {
       "title": "Données de l'événement",
-      "intro": "Téléchargez une copie complète : participants, planning, comptes, sondages et photos. Elle contient des données personnelles : gardez-la en lieu sûr.",
+      "intro": "Téléchargez une copie complète : participants, planning, comptes, sondages, photos et justificatifs. Elle contient des données personnelles : gardez-la en lieu sûr.",
       "export": "Télécharger toutes les données",
       "until": "Cet événement sera supprimé automatiquement à partir du {date}. Vous serez averti par email au moins 30 jours avant.",
       "keep": "Conserver plus longtemps",
@@ -1028,6 +1034,18 @@
       "title": "Mes données",
       "account": "Votre compte, vos participations et vos connexions, dans un fichier. Pour un événement entier, ouvrez « Modifier l'événement ».",
       "export": "Télécharger mes données"
+    }
+  },
+  "receipt": {
+    "label": "Justificatif",
+    "hint": "Photo ou PDF, facultatif, 10 Mo au maximum. Visible des organisateurs seulement.",
+    "tooHeavy": "Ce fichier dépasse 10 Mo.",
+    "view": "Voir le justificatif",
+    "download": "Télécharger le justificatif",
+    "of": "Justificatif de « {label} »",
+    "remove": {
+      "start": "Retirer le justificatif…",
+      "confirm": "Retirer définitivement"
     }
   }
 }

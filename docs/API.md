@@ -75,7 +75,8 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 3 | `/map` | `GET` : lieux repérés des activités, étapes, logements et trajets |
 | 4 | `/budget` | `GET` (prévu et dépensé par catégorie, montant par personne), `PUT` `{lines: [{category, amount_cents}]}` : remplace tout |
 | 4 | `/contributions` | `GET` (attendu, versé, reste), `PUT` `{dues: [{participant_id, amount_cents}]}`, `POST` `{participant_id, amount_cents, paid_on}` : versement au trésorier ; 409 si les comptes sont clos |
-| 4 | `/expenses` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` ; 409 si les comptes sont clos. Justificatifs prévus après le MVP |
+| 4 | `/expenses` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` ; 409 si les comptes sont clos |
+| 4 | `/expenses/{id}/receipt` | `GET` (image affichée, PDF téléchargé), `POST` fichier `receipt` (JPEG, PNG, WebP ou PDF, 10 Mo ; remplace le précédent), `DELETE` ; organisateurs seulement ; 409 si les comptes sont clos ou la place épuisée |
 | 4 | `/transfers` | `POST` (remboursement déjà effectué), `DELETE /{id}` ; permis après la clôture, sauf pour une cotisation |
 | 4 | `/settlement` | `GET` : soldes, remboursements proposés et déclarés, trésorier, date de clôture |
 | 4 | `/accounts/treasurer` | `PUT` `{participant_id}` |

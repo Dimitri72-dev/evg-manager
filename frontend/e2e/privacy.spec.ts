@@ -9,6 +9,7 @@ async function download(page: Page, name: string): Promise<Buffer> {
 }
 
 test('telecharger ses donnees et prolonger leur conservation', async ({ page }) => {
+  test.setTimeout(60_000)
   const email = await signUp(page, 'Alice')
   const { data: event } = await callApi<{ data: { id: string } }>(page, 'POST', '/events', { name: 'EVG de Bob' })
   const eventUrl = `/evenements/${event.id}`

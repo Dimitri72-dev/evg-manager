@@ -139,7 +139,8 @@ participants. Une activité présente au planning ne peut pas être supprimée. 
 Catégories : `accommodation`, `activities`, `restaurants`, `drinks`, `transport`, `groceries`, `gifts`, `other`.
 
 **expenses** : `label`, `category`, `amount_cents` (> 0), `spent_on`, `paid_by_id`, `split_mode` (`all`, `selected`,
-`custom`), `description`, `created_by_user_id` ; `receipt_path` viendra avec les justificatifs.
+`custom`), `description`, `created_by_user_id`, `receipt` (nom du fichier
+justificatif, rangé avec les photos dans `<événement>/receipts/`).
 
 **expense_shares** : `event_id`, `expense_id`, `participant_id`, `amount_cents` (≥ 0) ; unique `(expense_id, participant_id)`.
 La somme des parts égale le montant de la dépense : règle garantie par l'Action, en transaction, et par les tests.

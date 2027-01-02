@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Privacy\Actions;
 
 use App\Modules\Event\Models\Event;
+use App\Modules\Finance\Models\Expense;
 use App\Modules\Gallery\Enums\PhotoSize;
 use App\Modules\Gallery\Models\Photo;
 use App\Modules\Privacy\Queries\EventData;
@@ -12,7 +13,7 @@ use RuntimeException;
 use ZipArchive;
 
 /**
- * Reunit les donnees et les photos d'un evenement dans une archive.
+ * Reunit les donnees, les photos et les justificatifs d'un evenement dans une archive.
  */
 final readonly class BuildEventArchive
 {
@@ -38,6 +39,14 @@ final readonly class BuildEventArchive
                 $zip->addFile(Photo::disk()->path($file), "photos/$photo->id.jpg");
                 // Un JPEG ne se comprime plus : gagne du temps.
                 $zip->setCompressionName("photos/$photo->id.jpg", ZipArchive::CM_STORE);
+            }
+        }
+
+        foreach ($event->expenses()->whereNotNull('receipt')->get() as $expense) {
+            $file = (string) $expense->receiptPath();
+
+            if (Expense::receiptDisk()->exists($file)) {
+                $zip->addFile(Expense::receiptDisk()->path($file), "justificatifs/$expense->receipt");
             }
         }
 
