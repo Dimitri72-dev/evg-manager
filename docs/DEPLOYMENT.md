@@ -50,6 +50,8 @@ location / {
 }
 ```
 
+Nginx refuse par défaut les envois de plus de 1 Mo : ajoutez `client_max_body_size 12m;` pour les photos. Caddy n'a pas cette limite.
+
 L'application retient la **dernière** adresse de `X-Forwarded-For`, celle qu'ajoute votre proxy. Elle sert à limiter les
 tentatives de connexion : avec un second proxy en amont (CDN), tous les visiteurs partageraient la même limite.
 
@@ -64,11 +66,14 @@ docker compose exec app php artisan evg:admin vous@example.com
 ## 5. Sauvegarde et restauration
 
 ```bash
-bin/backup.sh                                    # écrit backups/evg-<date>.dump
-bin/restore.sh backups/evg-20270101-030000.dump  # remplace toutes les données
+bin/backup.sh                                    # écrit backups/evg-<date>.dump (base) et .photos.tar (photos)
+bin/restore.sh backups/evg-20270101-030000.dump  # remplace toutes les données et remet les photos
 ```
 
 - Les sauvegardes de plus de 14 jours sont supprimées (`BACKUP_KEEP_DAYS`). `BACKUP_DIR` change leur dossier.
+- Les photos sont copiées **en entier** à chaque sauvegarde, et gardées 3 jours seulement (`BACKUP_KEEP_PHOTOS_DAYS`). Prévoyez la
+  place : une galerie pleine (500 photos) pèse environ 0,5 Go, donc jusqu'à 2 Go avec ses copies.
+- Gardez le `.photos.tar` à côté du `.dump` de même date : la restauration le cherche là, et avertit s'il manque.
 - Elles contiennent des données personnelles **non chiffrées** : limitez leur accès et chiffrez les copies.
 - Une donnée supprimée dans l'application subsiste dans les sauvegardes jusqu'à leur expiration.
 - La restauration charge d'abord l'archive à part : si elle est illisible, la base actuelle reste intacte. Elle sauvegarde

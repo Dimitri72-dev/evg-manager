@@ -90,6 +90,8 @@ export async function openGuest(page: Page, eventUrl: string, name: string, isHo
   await page.getByLabel('Prénom ou surnom').fill(name)
   await page.getByRole('button', { name: 'Ajouter' }).click()
   await page.getByRole('link', { name: new RegExp(name) }).click()
+  // La liste a aussi un bouton "Creer un lien", pour le groupe : attend la fiche.
+  await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
   if (isHonoree) {
     await page.getByLabel("C'est le futur marié").check()
     await page.getByRole('button', { name: 'Enregistrer' }).click()

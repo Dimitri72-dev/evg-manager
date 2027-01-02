@@ -79,6 +79,14 @@ final class EventPolicy
     }
 
     /**
+     * Ajout de photos et gestion des siennes : tous les membres.
+     */
+    public function sharePhotos(User $user, Event $event): bool
+    {
+        return $event->memberFor($user) !== null;
+    }
+
+    /**
      * Gestion des co-organisateurs : organisateur principal, sans delegation possible.
      */
     public function manageMembers(User $user, Event $event): bool

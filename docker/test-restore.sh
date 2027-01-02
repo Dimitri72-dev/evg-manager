@@ -15,11 +15,17 @@ expect() {
 BACKUP_DIR=$(mktemp -d)
 export BACKUP_DIR
 query "INSERT INTO users (id, name, email, password, created_at) VALUES (gen_random_uuid(), 'Temoin', 'temoin@example.com', '', now()) ON CONFLICT DO NOTHING"
+# Ecrit ou lit un fichier temoin dans le volume des photos.
+photo() {
+    docker compose exec -T app php -r "$1"
+}
+photo 'file_put_contents("storage/app/private/gallery/temoin.txt", "avant");'
 before=$(query 'SELECT count(*) FROM users')
 bin/backup.sh
 dump=$(ls "$BACKUP_DIR"/evg-*.dump)
 expect 'droits du fichier' 600 "$(stat -c %a "$dump")"
 
+photo 'file_put_contents("storage/app/private/gallery/temoin.txt", "apres");'
 query 'DELETE FROM event_members; DELETE FROM events; DELETE FROM users'
 # Une archive abimee est refusee sans toucher a la base.
 head -c 2000 "$dump" > "$BACKUP_DIR/abimee"
@@ -29,5 +35,6 @@ expect 'base intacte' 0 "$(query 'SELECT count(*) FROM users')"
 echo restaurer | bin/restore.sh "$dump"
 expect 'comptes restaures' "$before" "$(query 'SELECT count(*) FROM users')"
 docker compose up -d --wait
+expect 'photos restaurees' avant "$(photo 'readfile("storage/app/private/gallery/temoin.txt");')"
 rm -r "$BACKUP_DIR"
 echo 'Sauvegarde et restauration : OK'

@@ -4,10 +4,12 @@
 #   web : Nginx et frontend compile en production
 
 FROM php:8.5-fpm-alpine AS php
-RUN apk add --no-cache icu-libs libpq libzip \
-    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS icu-dev libpq-dev libzip-dev \
-    && docker-php-ext-install -j"$(nproc)" intl pcntl pdo_pgsql zip \
+RUN apk add --no-cache icu-libs libjpeg-turbo libpng libpq libwebp libzip \
+    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS icu-dev libjpeg-turbo-dev libpng-dev libpq-dev libwebp-dev libzip-dev \
+    && docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install -j"$(nproc)" exif gd intl pcntl pdo_pgsql zip \
     && apk del .build-deps
+COPY --chmod=644 docker/php/uploads.ini /usr/local/etc/php/conf.d/zz-uploads.ini
 WORKDIR /var/www/backend
 
 FROM php AS dev
@@ -34,7 +36,8 @@ COPY --chmod=644 docker/php/production.ini /usr/local/etc/php/conf.d/zz-producti
 COPY --chmod=644 docker/php/fpm-production.conf /usr/local/etc/php-fpm.d/zz-production.conf
 # Le code appartient a root : le processus PHP ne peut ecrire que dans storage.
 COPY --from=vendor /var/www/backend ./
-RUN chown -R www-data:www-data storage
+# Le volume des photos reprend le proprietaire de ce dossier a sa creation.
+RUN mkdir -p storage/app/private/gallery && chown -R www-data:www-data storage
 USER www-data
 
 FROM node:24-slim AS frontend

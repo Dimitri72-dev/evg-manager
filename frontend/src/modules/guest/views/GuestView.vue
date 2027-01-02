@@ -15,6 +15,7 @@ import GuestAccommodations from '../components/GuestAccommodations.vue'
 import GuestContacts from '../components/GuestContacts.vue'
 import GuestDates from '../components/GuestDates.vue'
 import GuestFinances from '../components/GuestFinances.vue'
+import GuestGallery from '../components/GuestGallery.vue'
 import GuestMap from '../components/GuestMap.vue'
 import GuestNav from '../components/GuestNav.vue'
 import GuestPolls from '../components/GuestPolls.vue'
@@ -77,6 +78,11 @@ async function leave(): Promise<void> {
         <RsvpForm :status="space.participant.status" @change="space = $event" />
         <GuestDates v-if="space.participant.status !== 'declined'" />
         <GuestPolls :timezone="space.event.timezone" />
+        <!-- Seul le futur marie n'a pas de reglage des rappels. -->
+        <GuestGallery
+          :key="`photos-${space.participant.status}`"
+          :is-honoree="space.participant.accepts_reminders === undefined"
+        />
         <GuestProgram :timezone="space.event.timezone" />
         <!-- Recharge quand la reponse change : l'acces est reserve a ceux qui viennent. -->
         <GuestAccommodations :key="space.participant.status" :timezone="space.event.timezone" />

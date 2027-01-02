@@ -12,6 +12,7 @@ use App\Modules\Event\Enums\EventRole;
 use App\Modules\Finance\Models\BudgetLine;
 use App\Modules\Finance\Models\Expense;
 use App\Modules\Finance\Models\Transfer;
+use App\Modules\Gallery\Models\Photo;
 use App\Modules\Participant\Models\JoinLink;
 use App\Modules\Participant\Models\JoinRequest;
 use App\Modules\Participant\Models\Participant;
@@ -162,6 +163,16 @@ class Event extends Model
     public function contacts(): HasMany
     {
         return $this->hasMany(Contact::class);
+    }
+
+    /**
+     * Photos.
+     *
+     * @return HasMany<Photo, $this>
+     */
+    public function photos(): HasMany
+    {
+        return $this->hasMany(Photo::class);
     }
 
     /**

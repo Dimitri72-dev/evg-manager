@@ -88,7 +88,8 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 5 | `/trips/{id}/passengers/{participant}` | `PUT`, `DELETE` ; 409 si le véhicule est plein |
 | 6 | `/contacts` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` ; téléphone ou email obligatoire ; permission `details` |
 | 6 | `/reminders` | `PUT` `{enabled}` ; permission `participants`. L'état se lit dans `reminders_enabled` de l'événement |
-| 6 | `/gallery` | `GET`, `POST`, `GET /{id}/download`, `DELETE /{id}` |
+| 6 | `/gallery` | `GET`, `POST` (formulaire : `photo`, `show_honoree`), `GET /{id}/{full\|thumb}`, `PUT /{id}` `{show_honoree}`, `DELETE /{id}` ; chacun gère ses photos, la permission `details` les gère toutes |
+| 6 | `/gallery/visibility` | `PUT` `{show_honoree}` : toutes les photos ; permission `details` |
 | 6 | `/export` | `GET` : export complet des données |
 
 Exemple, `GET /events/{event}/settlement` :
@@ -165,7 +166,10 @@ GET    /guest/contacts                contacts utiles qui lui sont destines
 GET    /guest/polls                   sondages qui lui sont destines ; totaux apres son vote, jamais les votants
 PUT    /guest/polls/{poll}/vote       {option_ids} : remplace son vote, liste vide pour le retirer
 POST   /reminders/unsubscribe/{token} desinscription des rappels, sans cookie ni connexion
-GET    /guest/gallery                 POST /guest/gallery (phase 6)
+GET    /guest/gallery                 photos visibles ; vide s'il ne vient pas. Auteurs jamais nommes
+POST   /guest/gallery                 formulaire photo, show_honoree ; une fois l'evenement commence
+GET    /guest/gallery/{id}/{full|thumb} image JPEG
+DELETE /guest/gallery/{id}            une de ses photos
 POST   /join/preview                  {token} -> nom de l'evenement seulement
 POST   /join                          {token, display_name, email} : demande soumise a validation, toujours 202
 ```

@@ -225,7 +225,11 @@ ouvertes, « rester connecté » et liens de mot de passe cessent tous de foncti
   (RFC 8058). Il figure dans l'URL de cet appel, donc dans les journaux du serveur web. Changer `APP_KEY` invalide ces liens.
 - Limitation de débit sur les invitations, la connexion, le mot de passe oublié et l'échange de jeton.
 - Réponses identiques que le compte existe ou non.
-- Fichiers stockés hors de la racine web, renommés, contrôlés sur leur type réel, servis après vérification des droits.
+- Photos stockées hors de la racine web, renommées, contrôlées sur leur type réel et leurs dimensions, servies après vérification
+  des droits. Seuls les pixels sont repris (`ConvertPhoto`) : ni GPS, ni date, ni contenu caché. Le navigateur les réduit et les
+  recompresse déjà avant l'envoi. 16 millions de pixels au plus : leur conversion demande
+  jusqu'à 130 Mo, d'où la limite de 256 Mo de PHP (`uploads.ini`).
+- Les fichiers d'un événement supprimé sont effacés par une tâche ; `CleanGallery` supprime chaque jour les fichiers orphelins.
 - En-têtes CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`.
 - Seules les URL `http(s)` sont acceptées pour les sites d'activités (pas de `javascript:`).
 - Journal d'audit : connexions, rôles, liens, finances, exports, suppressions. Jamais de jeton ni de mot de passe.

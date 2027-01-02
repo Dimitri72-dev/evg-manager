@@ -281,7 +281,8 @@
       "description": "En bref",
       "practicalInfo": "Infos",
       "finances": "Argent",
-      "profile": "Mes infos"
+      "profile": "Mes infos",
+      "gallery": "Photos"
     }
   },
   "program": {
@@ -916,6 +917,39 @@
       "submit": "Me désinscrire",
       "done": "C'est fait : tu ne recevras plus de rappels pour cet événement.",
       "invalid": "Ce lien de désinscription n'est pas valable. Ouvre-le directement depuis l'email reçu."
+    }
+  },
+  "gallery": {
+    "title": "Photos",
+    "intro": "Les souvenirs de chacun, réunis au même endroit. Les participants peuvent en ajouter dès le début de l'événement.",
+    "link": "Voir les photos",
+    "empty": "Aucune photo pour l'instant.",
+    "failed": "Les photos n'ont pas pu être chargées.",
+    "add": "Ajouter des photos",
+    "hint": "JPEG, PNG ou WebP. La position GPS et la date de prise de vue sont effacées.",
+    "showHonoree": "Montrer aussi ces photos au futur marié",
+    "progress": "Envoi de la photo {current} sur {total}…",
+    "added": "Photo ajoutée. | {n} photos ajoutées.",
+    "refused": "{name} : {reason}",
+    "tooHeavy": "Cette photo dépasse 10 Mo.",
+    "photo": "Photo {number} sur {total}",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "download": "Télécharger",
+    "close": "Fermer",
+    "by": "Ajoutée par {name}",
+    "unknownAuthor": "Auteur supprimé",
+    "shown": "Visible de tous, futur marié compris",
+    "hidden": "Cachée au futur marié",
+    "show": "Montrer au futur marié",
+    "hide": "Cacher au futur marié",
+    "showAll": {
+      "start": "Tout montrer au futur marié…",
+      "confirm": "Confirmer : tout montrer"
+    },
+    "delete": {
+      "start": "Supprimer cette photo…",
+      "confirm": "Supprimer définitivement"
     }
   }
 }

@@ -40,6 +40,7 @@ enum AuditAction: string
     case JoinLinkRevoked = 'join_link.revoked';
     case ParticipantDeleted = 'participant.deleted';
     case PasswordChanged = 'auth.password_changed';
+    case PhotoDeleted = 'photo.deleted';
     case PollDeleted = 'poll.deleted';
     case ScheduleItemDeleted = 'schedule_item.deleted';
     case TaskDeleted = 'task.deleted';

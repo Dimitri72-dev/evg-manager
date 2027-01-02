@@ -142,7 +142,7 @@ describe('permissions', function (): void {
     });
 
     it('exige un droit precis sur chaque route d\'ecriture', function (): void {
-        $rights = ['update', 'delete', 'manageMembers', 'manageParticipants', 'manageProgram', 'manageLogistics', 'manageFinances', 'manageTasks', 'vote'];
+        $rights = ['update', 'delete', 'manageMembers', 'manageParticipants', 'manageProgram', 'manageLogistics', 'manageFinances', 'manageTasks', 'vote', 'sharePhotos'];
         $open = collect(Route::getRoutes()->getRoutes())
             ->filter(fn (LaravelRoute $route): bool => str_contains($route->uri(), '{event}') && array_diff($route->methods(), ['GET', 'HEAD']) !== [])
             ->reject(fn (LaravelRoute $route): bool => array_intersect($route->gatherMiddleware(), array_map(fn (string $right): string => "can:$right,event", $rights)) !== [])

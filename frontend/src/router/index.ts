@@ -6,6 +6,7 @@ import { availabilityRoutes } from '@/modules/availability/routes'
 import { contactRoutes } from '@/modules/contact/routes'
 import { eventRoutes } from '@/modules/event/routes'
 import { financeRoutes } from '@/modules/finance/routes'
+import { galleryRoutes } from '@/modules/gallery/routes'
 import { guestRoutes } from '@/modules/guest/routes'
 import { homeRoutes } from '@/modules/home/routes'
 import { participantRoutes } from '@/modules/participant/routes'
@@ -29,7 +30,7 @@ declare module 'vue-router' {
 export function createAppRouter(history: RouterHistory = createWebHistory()) {
   const router = createRouter({
     history,
-    routes: [...homeRoutes, ...userRoutes, ...contactRoutes, ...eventRoutes, ...availabilityRoutes, ...participantRoutes, ...activityRoutes, ...mapRoutes, ...planningRoutes, ...financeRoutes, ...taskRoutes, ...pollRoutes, ...accommodationRoutes, ...transportRoutes, ...adminRoutes, ...guestRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
+    routes: [...homeRoutes, ...userRoutes, ...contactRoutes, ...eventRoutes, ...availabilityRoutes, ...participantRoutes, ...activityRoutes, ...mapRoutes, ...planningRoutes, ...financeRoutes, ...taskRoutes, ...pollRoutes, ...accommodationRoutes, ...transportRoutes, ...adminRoutes, ...galleryRoutes, ...guestRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
   })
 
   // Simple confort d'affichage : l'API controle elle-meme chaque acces.
