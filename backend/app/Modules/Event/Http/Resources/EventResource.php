@@ -36,6 +36,7 @@ final class EventResource extends JsonResource
             'ends_at' => $this->ends_at?->toIso8601ZuluString(),
             'timezone' => $this->timezone,
             'currency' => $this->currency,
+            'reminders_enabled' => $this->reminders_enabled,
             'role' => $this->resource->roleOf($user),
             'can' => [
                 'update' => $user->can('update', $this->resource),

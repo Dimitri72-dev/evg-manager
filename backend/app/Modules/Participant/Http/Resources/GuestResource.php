@@ -33,6 +33,8 @@ final class GuestResource extends JsonResource
                 'phone' => $this->phone,
                 'status' => $this->status,
                 'guest_notes' => $this->guest_notes,
+                // Le futur marie ne recoit jamais de rappel.
+                ...$this->is_honoree ? [] : ['accepts_reminders' => $this->accepts_reminders],
             ],
             'event' => [
                 'name' => $event->name,

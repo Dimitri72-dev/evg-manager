@@ -51,6 +51,8 @@ export const participantApi = {
   remove: (eventId: string, id: string) => http.delete<void>(one(eventId, id)),
   invite: (eventId: string, ids: string[]) =>
     http.post<void>(`/events/${encodeURIComponent(eventId)}/invitations`, { participant_ids: ids }),
+  setReminders: (eventId: string, enabled: boolean) =>
+    http.put<void>(`/events/${encodeURIComponent(eventId)}/reminders`, { enabled }),
   links: (eventId: string, id: string) =>
     http.get<{ data: AccessLink[] }>(`${one(eventId, id)}/access-tokens`).then(unwrap),
   createLink: (eventId: string, id: string, confirmHonoree: boolean) =>

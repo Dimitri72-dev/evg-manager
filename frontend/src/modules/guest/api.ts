@@ -10,6 +10,8 @@ export interface GuestSpace {
     phone: string | null
     status: GuestStatus
     guest_notes: string | null
+    /** Absent si aucun rappel ne peut lui etre envoye. */
+    accepts_reminders?: boolean
   }
   event: {
     name: string
@@ -63,6 +65,8 @@ export const guestApi = {
   leave: () => http.delete<void>('/guest/session'),
   answer: (status: Exclude<GuestStatus, 'invited'>) =>
     http.put<{ data: GuestSpace }>('/guest/rsvp', { status }).then(unwrap),
-  update: (input: Pick<GuestSpace['participant'], 'email' | 'phone' | 'guest_notes'>) =>
+  update: (input: Pick<GuestSpace['participant'], 'email' | 'phone' | 'guest_notes' | 'accepts_reminders'>) =>
     http.patch<{ data: GuestSpace }>('/guest/me', input).then(unwrap),
+  /** Seul appel sans cookie : le jeton vient de l'email. */
+  unsubscribe: (token: string) => http.post<void>(`/reminders/unsubscribe/${encodeURIComponent(token)}`),
 }

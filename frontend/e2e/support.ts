@@ -72,11 +72,17 @@ export async function signUp(page: Page, name: string): Promise<string> {
   return email
 }
 
-/** Accorde le role d'administrateur, en ligne de commande comme le ferait l'hebergeur. */
-export function grantAdmin(email: string): void {
+/** Lance une commande de l'application, comme le ferait l'hebergeur. */
+function artisan(...args: string[]): void {
   const compose = process.env.E2E_BASE_URL ? ['compose'] : ['compose', '-f', 'docker-compose.dev.yml']
-  execFileSync('docker', [...compose, 'exec', '-T', 'app', 'php', 'artisan', 'evg:admin', email], { cwd: '..' })
+  execFileSync('docker', [...compose, 'exec', '-T', 'app', 'php', 'artisan', ...args], { cwd: '..' })
 }
+
+/** Accorde le role d'administrateur. */
+export const grantAdmin = (email: string): void => artisan('evg:admin', email)
+
+/** Envoie les rappels dus, sans attendre le planificateur. */
+export const runReminders = (): void => artisan('evg:reminders')
 
 /** Ajoute un participant, cree son lien et ouvre son espace dans un autre navigateur. */
 export async function openGuest(page: Page, eventUrl: string, name: string, isHonoree = false): Promise<Page> {

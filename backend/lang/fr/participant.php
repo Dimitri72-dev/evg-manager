@@ -16,6 +16,21 @@ return [
         'cannot_approve' => 'Cette adresse est celle d\'un organisateur ou du futur marié : la demande ne peut pas être acceptée.',
     ],
 
+    'reminder' => [
+        'rsvp' => [
+            'subject' => 'Tu viens ? :event',
+            'intro' => 'Tu n\'as pas encore répondu à l\'invitation « :event », le :date. Dis-nous si tu viens.',
+            'action' => 'Répondre',
+        ],
+        'event' => [
+            'subject' => 'C\'est bientôt : :event',
+            'intro' => '« :event » commence le :date. Retrouve le programme et les infos pratiques dans ton espace.',
+            'action' => 'Ouvrir mon espace',
+        ],
+        'usual_link' => 'Pour ouvrir ton espace, utilise le lien privé que l\'organisateur t\'a transmis.',
+        'unsubscribe' => '[Ne plus recevoir de rappels pour cet événement](:url)',
+    ],
+
     'mail' => [
         'subject' => 'Invitation : :event',
         'greeting' => 'Salut :name !',

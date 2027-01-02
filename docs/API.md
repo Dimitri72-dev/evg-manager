@@ -87,6 +87,7 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 5 | `/trips` | `GET` (trajets, participants à transporter), `POST`, `PUT /{id}` (sans toucher aux passagers), `DELETE /{id}` |
 | 5 | `/trips/{id}/passengers/{participant}` | `PUT`, `DELETE` ; 409 si le véhicule est plein |
 | 6 | `/contacts` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` ; téléphone ou email obligatoire ; permission `details` |
+| 6 | `/reminders` | `PUT` `{enabled}` ; permission `participants`. L'état se lit dans `reminders_enabled` de l'événement |
 | 6 | `/gallery` | `GET`, `POST`, `GET /{id}/download`, `DELETE /{id}` |
 | 6 | `/export` | `GET` : export complet des données |
 
@@ -153,7 +154,7 @@ GET    /guest/planning                etapes que ce participant peut voir
 GET    /guest/map                     lieux reperes des elements que ce participant peut voir
 GET    /guest/planning/export         ?format=ics|pdf : les memes etapes, en fichier
 PUT    /guest/rsvp                    {status: confirmed|pending|declined}
-PATCH  /guest/me                      {email, phone, guest_notes}
+PATCH  /guest/me                      {email, phone, guest_notes, accepts_reminders}
 GET    /guest/date-options            dates candidates et ses reponses ; vide une fois la date fixee
 PUT    /guest/date-options/{id}/answer {answer: yes|maybe|no}
 GET    /guest/finances                sa cotisation, ses parts, son solde ; qui rembourser, une fois les comptes clos
@@ -163,6 +164,7 @@ PUT    /guest/trips/{trip}/seat       prend une place (409 : complet, parti ou v
 GET    /guest/contacts                contacts utiles qui lui sont destines
 GET    /guest/polls                   sondages qui lui sont destines ; totaux apres son vote, jamais les votants
 PUT    /guest/polls/{poll}/vote       {option_ids} : remplace son vote, liste vide pour le retirer
+POST   /reminders/unsubscribe/{token} desinscription des rappels, sans cookie ni connexion
 GET    /guest/gallery                 POST /guest/gallery (phase 6)
 POST   /join/preview                  {token} -> nom de l'evenement seulement
 POST   /join                          {token, display_name, email} : demande soumise a validation, toujours 202

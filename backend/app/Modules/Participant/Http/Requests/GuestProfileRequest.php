@@ -21,6 +21,7 @@ final class GuestProfileRequest extends FormRequest
         return [
             'email' => ['nullable', 'string', 'email:rfc', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
+            'accepts_reminders' => ['sometimes', 'boolean'],
             'guest_notes' => ['nullable', 'string', 'max:2000'],
         ];
     }

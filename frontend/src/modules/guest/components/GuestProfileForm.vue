@@ -2,6 +2,7 @@
 import { reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/AppButton.vue'
+import CheckField from '@/components/CheckField.vue'
 import FormMessage from '@/components/FormMessage.vue'
 import TextArea from '@/components/TextArea.vue'
 import TextField from '@/components/TextField.vue'
@@ -14,10 +15,12 @@ const props = defineProps<{ participant: GuestSpace['participant'] }>()
 const { t } = useI18n()
 const { pending, errors, failure, submit } = useForm()
 const success = ref('')
+const hasReminders = props.participant.accepts_reminders !== undefined
 const fields = reactive({
   email: props.participant.email ?? '',
   phone: props.participant.phone ?? '',
   guest_notes: props.participant.guest_notes ?? '',
+  accepts_reminders: props.participant.accepts_reminders ?? false,
 })
 
 /** Enregistre les coordonnees et remarques. */
@@ -28,6 +31,7 @@ async function save(): Promise<void> {
       email: fields.email || null,
       phone: fields.phone || null,
       guest_notes: fields.guest_notes || null,
+      ...(hasReminders && { accepts_reminders: fields.accepts_reminders }),
     })
   })
   success.value = ok ? t('common.saved') : ''
@@ -51,6 +55,12 @@ async function save(): Promise<void> {
         :error="errors.email"
       />
       <TextField v-model="fields.phone" :label="t('participant.phone')" autocomplete="tel" :error="errors.phone" />
+      <CheckField
+        v-if="hasReminders"
+        v-model="fields.accepts_reminders"
+        :label="t('reminder.accept')"
+        :hint="t('reminder.acceptHint')"
+      />
       <FormMessage kind="error" :message="failure" />
       <AppButton type="submit" :pending="pending">{{ t('common.save') }}</AppButton>
       <FormMessage kind="success" :message="success" />
