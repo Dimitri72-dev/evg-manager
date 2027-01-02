@@ -9,6 +9,7 @@ use App\Modules\Participant\Http\Controllers\JoinController;
 use App\Modules\Participant\Http\Controllers\JoinLinkController;
 use App\Modules\Participant\Http\Controllers\JoinRequestController;
 use App\Modules\Participant\Http\Controllers\ParticipantController;
+use App\Modules\Participant\Http\Controllers\ReminderController;
 use App\Modules\Participant\Http\Middleware\AuthenticateGuest;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,11 @@ Route::middleware('auth:sanctum')->prefix('events/{event}/participants')->scopeB
 
 Route::post('events/{event}/invitations', [InvitationController::class, 'store'])
     ->middleware(['auth:sanctum', 'can:manageParticipants,event']);
+
+Route::put('events/{event}/reminders', [ReminderController::class, 'update'])
+    ->middleware(['auth:sanctum', 'can:manageParticipants,event']);
+// POST seulement : les antivirus et messageries ouvrent d'eux-memes les liens recus.
+Route::post('reminders/unsubscribe/{token}', [ReminderController::class, 'unsubscribe'])->middleware('throttle:auth');
 
 // Lecture comprise : une demande contient l'adresse email d'un tiers.
 Route::middleware(['auth:sanctum', 'can:manageParticipants,event'])->prefix('events/{event}')->scopeBindings()->group(function (): void {

@@ -20,9 +20,10 @@ final readonly class CreateAccessLink
     /**
      * Enregistre l'empreinte du jeton et renvoie l'adresse a transmettre.
      *
+     * @param  User|null  $author  null pour un rappel automatique
      * @return array{token: AccessToken, url: string}
      */
-    public function handle(Participant $participant, User $author): array
+    public function handle(Participant $participant, ?User $author = null): array
     {
         $secret = bin2hex(random_bytes(32));
         $token = $participant->accessTokens()->create([

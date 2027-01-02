@@ -43,10 +43,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $ends_at
  * @property string $timezone
  * @property string $currency
+ * @property bool $reminders_enabled rappels par email aux participants
  * @property string|null $treasurer_id participant qui tient la cagnotte
  * @property CarbonImmutable|null $accounts_closed_at
  */
-#[Fillable(['name', 'description', 'location', 'practical_info', 'starts_at', 'ends_at', 'timezone', 'treasurer_id', 'accounts_closed_at'])]
+#[Fillable(['name', 'description', 'location', 'practical_info', 'starts_at', 'ends_at', 'timezone', 'treasurer_id', 'accounts_closed_at', 'reminders_enabled'])]
 #[UseFactory(EventFactory::class)]
 class Event extends Model
 {
@@ -253,6 +254,7 @@ class Event extends Model
             'starts_at' => 'immutable_datetime',
             'ends_at' => 'immutable_datetime',
             'accounts_closed_at' => 'immutable_datetime',
+            'reminders_enabled' => 'boolean',
         ];
     }
 }

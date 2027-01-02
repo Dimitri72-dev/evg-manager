@@ -77,7 +77,13 @@ final class GuestController
     public function update(GuestProfileRequest $request): GuestResource
     {
         $participant = AuthenticateGuest::participant($request);
-        $participant->update($request->validated());
+        $participant->fill($request->validated());
+
+        // Aucun lien n'a ete envoye a la nouvelle adresse, et un rappel ne doit pas en envoyer un.
+        if ($participant->isDirty('email')) {
+            $participant->fill(['invitation_status' => null, 'invitation_sent_at' => null]);
+        }
+        $participant->save();
 
         return new GuestResource($participant);
     }

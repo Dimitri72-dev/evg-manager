@@ -66,6 +66,7 @@ erDiagram
 | `practical_info` | text, null | Visible des participants |
 | `treasurer_id` | FK participant, null | Reçoit les cotisations (phase 4) |
 | `accounts_closed_at` | timestamptz, null | Fige les parts et bloque les écritures (phase 4) |
+| `reminders_enabled` | boolean | Rappels par email ; faux par défaut |
 | `retention_until` | date, null | Purge automatique (phase 6) |
 
 **event_members** : `event_id`, `user_id`, `role` (`owner`, `co_organizer`), `permissions` (jsonb, vide pour l'`owner`).
@@ -92,6 +93,8 @@ S'y ajoutent les tables standard de Laravel (sessions, jobs, cache, réinitialis
 | `email`, `phone` | varchar, null | Visibles des organisateurs seulement |
 | `status` | varchar | `invited`, `pending`, `confirmed`, `declined` |
 | `responded_at` | timestamptz, null | |
+| `accepts_reminders` | boolean | Choix du participant ; l'organisateur ne peut pas le changer |
+| `rsvp_reminders_count`, `last_reminder_at`, `event_reminded_for` | | Fréquence des rappels |
 | `is_honoree` | boolean | Futur marié ; index unique partiel : un par événement |
 | `invitation_status` | varchar, null | Dernière invitation par email : `sending`, `sent`, `failed` ; remis à null si l'organisateur change l'adresse |
 | `invitation_sent_at` | timestamptz, null | |

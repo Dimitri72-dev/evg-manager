@@ -217,6 +217,12 @@ ouvertes, « rester connecté » et liens de mot de passe cessent tous de foncti
 ### 5.4 Autres mesures
 
 - Emails : toute valeur saisie par un utilisateur passe par `App\Shared\Mail\SafeText`, car leur corps est du Markdown.
+- Rappels par email (`FindReminders`) : désactivés par défaut ; au plus 2 relances à 7 jours d'intervalle, puis 1 rappel dans les
+  3 jours avant l'événement ; 1 par jour et par adresse, tous événements confondus ; entre 9 h et 19 h au lieu de l'événement.
+  Jamais au futur marié, ni à une personne dont l'accès est révoqué, ni si le compte de l'organisateur principal est désactivé.
+  Un lien privé ne part que vers l'adresse invitée par l'organisateur, pas vers celle saisie par le participant.
+- Désinscription par un jeton signé qui ne permet rien d'autre, en `POST` seulement, compatible avec le bouton des messageries
+  (RFC 8058). Il figure dans l'URL de cet appel, donc dans les journaux du serveur web. Changer `APP_KEY` invalide ces liens.
 - Limitation de débit sur les invitations, la connexion, le mot de passe oublié et l'échange de jeton.
 - Réponses identiques que le compte existe ou non.
 - Fichiers stockés hors de la racine web, renommés, contrôlés sur leur type réel, servis après vérification des droits.

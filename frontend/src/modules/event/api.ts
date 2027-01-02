@@ -12,6 +12,7 @@ export interface EvgEvent {
   ends_at: string | null
   timezone: string
   currency: string
+  reminders_enabled: boolean
   role: 'owner' | 'co_organizer'
   can: {
     update: boolean

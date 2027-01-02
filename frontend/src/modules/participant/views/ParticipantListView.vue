@@ -13,6 +13,7 @@ import AddParticipantForm from '../components/AddParticipantForm.vue'
 import InviteByEmail from '../components/InviteByEmail.vue'
 import JoinLinks from '../components/JoinLinks.vue'
 import JoinRequests from '../components/JoinRequests.vue'
+import ReminderSettings from '../components/ReminderSettings.vue'
 
 const props = defineProps<{ eventId: string }>()
 
@@ -64,6 +65,7 @@ const {
       <template v-if="event?.can.manage_participants">
         <AddParticipantForm :event-id="eventId" @added="refresh" />
         <InviteByEmail :event-id="eventId" :participants="participants" @refresh="refresh" />
+        <ReminderSettings :event="event" />
         <JoinLinks :event-id="eventId" :event-name="event.name" />
       </template>
     </AsyncState>

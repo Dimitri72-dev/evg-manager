@@ -900,5 +900,22 @@
       "start": "Supprimer ce contact…",
       "confirm": "Supprimer définitivement"
     }
+  },
+  "reminder": {
+    "title": "Rappels par email",
+    "rsvp": "Sans réponse : deux rappels au plus, une semaine puis deux semaines après l'invitation par email.",
+    "event": "Avant l'événement : un rappel aux confirmés, dans les trois derniers jours.",
+    "limits": "Le futur marié n'en reçoit jamais. Chacun peut se désinscrire.",
+    "undated": "Fixez une date : les rappels ne partent pas avant.",
+    "enable": "Envoyer les rappels automatiques",
+    "accept": "Recevoir les rappels par email",
+    "acceptHint": "Seulement si l'organisateur les active et si ton adresse est renseignée.",
+    "unsubscribe": {
+      "title": "Ne plus recevoir de rappels",
+      "intro": "Tu ne recevras plus de rappels par email pour cet événement. Ta réponse et ton accès ne changent pas.",
+      "submit": "Me désinscrire",
+      "done": "C'est fait : tu ne recevras plus de rappels pour cet événement.",
+      "invalid": "Ce lien de désinscription n'est pas valable. Ouvre-le directement depuis l'email reçu."
+    }
   }
 }

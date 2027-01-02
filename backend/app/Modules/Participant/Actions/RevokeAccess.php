@@ -20,7 +20,7 @@ final readonly class RevokeAccess
     /**
      * Revoque un lien.
      */
-    public function one(AccessToken $token, User $author): void
+    public function one(AccessToken $token, ?User $author = null): void
     {
         if ($token->revoked_at === null) {
             $token->update(['revoked_at' => now()]);
