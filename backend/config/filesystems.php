@@ -40,6 +40,14 @@ return [
             'report' => false,
         ],
 
+        // Photos : dossier prive, dans un volume a part en production.
+        'gallery' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/gallery'),
+            'serve' => false,
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

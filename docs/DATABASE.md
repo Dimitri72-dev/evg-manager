@@ -178,7 +178,8 @@ simultanée. Les passagers s'ajoutent et se retirent un par un : enregistrer la 
 
 **contacts** : `name`, `role`, `phone`, `email` (l'un des deux au moins), `visibility`.
 
-**photos** : `uploaded_by_participant_id`, `path`, `thumbnail_path`, `mime_type`, `size_bytes`, `width`, `height`.
+**photos** : `participant_id` (auteur ; null si sa fiche est supprimée), `width`, `height`, `visibility` (`participants` ou `everyone`).
+Fichiers : `<event_id>/<id>-full.jpg` (2048 px) et `<id>-thumb.jpg` (480 px), toujours en JPEG.
 
 ## 9. Suppression
 

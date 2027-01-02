@@ -25,4 +25,10 @@ return [
     'invitations_per_day' => (int) env('INVITATIONS_PER_DAY', 200),
     'invitations_per_recipient_per_day' => (int) env('INVITATIONS_PER_RECIPIENT_PER_DAY', 5),
 
+    /*
+    | Photos permises par evenement, puis par personne. Une photo occupe environ 0,5 a 1 Mo, et 3 Mo au plus.
+    */
+    'gallery_max_photos' => (int) env('GALLERY_MAX_PHOTOS', 500),
+    'gallery_max_photos_per_person' => (int) env('GALLERY_MAX_PHOTOS_PER_PERSON', 100),
+
 ];
