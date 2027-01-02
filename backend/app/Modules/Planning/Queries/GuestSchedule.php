@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Planning\Queries;
 
-use App\Modules\Activity\Enums\BookingStatus;
 use App\Modules\Participant\Models\Participant;
 use App\Modules\Planning\Models\ScheduleItem;
 use App\Shared\Visibility\Visibility;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
@@ -16,27 +14,15 @@ use Illuminate\Database\Eloquent\Collection;
  */
 final readonly class GuestSchedule
 {
+    public function __construct(private VisibleSchedule $schedule) {}
+
     /**
-     * Exige que l'etape et son activite soient toutes deux visibles : la plus restrictive l'emporte.
-     *
-     * Le filtre est dans la requete : une surprise n'est jamais chargee pour le futur marie.
+     * Liste les etapes, dans l'ordre chronologique.
      *
      * @return Collection<int, ScheduleItem>
      */
     public function handle(Participant $participant): Collection
     {
-        $visibilities = Visibility::visibleTo($participant->is_honoree);
-
-        return ScheduleItem::where('event_id', $participant->event_id)
-            ->whereIn('visibility', $visibilities)
-            ->where(fn (Builder $query) => $query
-                ->whereNull('activity_id')
-                ->orWhereHas('activity', fn (Builder $activity) => $activity
-                    ->whereIn('visibility', $visibilities)
-                    ->where('booking_status', '!=', BookingStatus::Cancelled)))
-            ->with('activity')
-            ->orderBy('starts_at')
-            ->orderBy('id')
-            ->get();
+        return $this->schedule->handle($participant->event_id, Visibility::visibleTo($participant->is_honoree));
     }
 }

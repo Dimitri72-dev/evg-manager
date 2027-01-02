@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormMessage from '@/components/FormMessage.vue'
 import { useAsync } from '@/composables/useAsync'
+import ExportLinks from '@/modules/planning/components/ExportLinks.vue'
 import StepTimes from '@/modules/planning/components/StepTimes.vue'
 import { groupByDay } from '@/modules/planning/schedule'
 import { guestApi } from '../api'
@@ -40,5 +41,6 @@ const days = computed(() => groupByDay(steps.value ?? [], props.timezone))
         </li>
       </ol>
     </div>
+    <ExportLinks :url-of="guestApi.programUrl" />
   </section>
 </template>

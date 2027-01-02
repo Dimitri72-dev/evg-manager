@@ -25,6 +25,20 @@ enum Visibility: string
     }
 
     /**
+     * Cette visibilite et celles qui touchent un public plus large.
+     *
+     * @return list<self>
+     */
+    public function andWider(): array
+    {
+        return match ($this) {
+            self::Organizers => self::cases(),
+            self::Participants => self::visibleTo(false),
+            self::Everyone => self::visibleTo(true),
+        };
+    }
+
+    /**
      * Renvoie la plus restrictive de deux visibilites.
      */
     public function restrictedBy(?self $other): self

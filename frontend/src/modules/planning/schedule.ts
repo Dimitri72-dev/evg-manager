@@ -1,4 +1,9 @@
+import { ref } from 'vue'
 import { formatTime, toLocalInput } from '@/utils/dates'
+import type { Step, StepInput } from './api'
+
+/** Presentation choisie, conservee le temps de modifier une etape. */
+export const planningMode = ref<'list' | 'calendar'>('list')
 
 /** Horaires d'une etape ; les dates sont en UTC. */
 export interface Timed {
@@ -74,4 +79,20 @@ export function findConflicts<T extends Timed>(items: T[]): Set<T> {
   }
 
   return conflicts
+}
+
+/**
+ * Reprend une etape a l'identique, avec de nouveaux horaires locaux (AAAA-MM-JJTHH:MM).
+ */
+export function moveStep(step: Step, startsAt: string, endsAt: string | null): StepInput {
+  return {
+    activity_id: step.activity_id,
+    title: step.title,
+    starts_at: startsAt,
+    ends_at: endsAt,
+    travel_minutes: step.travel_minutes === null ? null : String(step.travel_minutes),
+    address: step.address,
+    notes: step.notes,
+    visibility: step.visibility,
+  }
 }

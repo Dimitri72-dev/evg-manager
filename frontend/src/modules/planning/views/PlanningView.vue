@@ -1,18 +1,24 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import AsyncState from '@/components/AsyncState.vue'
 import { useAsync } from '@/composables/useAsync'
 import AppLayout from '@/layouts/AppLayout.vue'
 import { eventApi } from '@/modules/event/api'
-import { planningApi } from '../api'
+import { planningApi, type Step } from '../api'
+import PlanningExport from '../components/PlanningExport.vue'
 import StepTimes from '../components/StepTimes.vue'
-import { findConflicts, groupByDay } from '../schedule'
+import { findConflicts, groupByDay, moveStep, planningMode } from '../schedule'
+
+// Charge a la demande : la liste, seule utile a la plupart, n'attend pas la bibliotheque de calendrier.
+const PlanningCalendar = defineAsyncComponent(() => import('../components/PlanningCalendar.vue'))
 
 const props = defineProps<{ eventId: string }>()
 
 const { t } = useI18n()
+const router = useRouter()
+const modes = ['list', 'calendar'] as const
 const { data, state, load } = useAsync(async () => {
   const [event, steps] = await Promise.all([eventApi.get(props.eventId), planningApi.list(props.eventId)])
   return { event, steps }
@@ -21,6 +27,16 @@ const days = computed(() => (data.value ? groupByDay(data.value.steps, data.valu
 const conflicts = computed(() =>
   findConflicts((data.value?.steps ?? []).filter(({ booking_status: status }) => status !== 'cancelled')),
 )
+
+/** Enregistre de nouveaux horaires et remet les etapes dans l'ordre. */
+async function move(step: Step, startsAt: string, endsAt: string | null): Promise<Step> {
+  const saved = await planningApi.update(props.eventId, step.id, moveStep(step, startsAt, endsAt))
+  if (data.value) {
+    const steps = data.value.steps.map((other) => (other.id === saved.id ? saved : other))
+    data.value = { ...data.value, steps: steps.sort((a, b) => a.starts_at.localeCompare(b.starts_at)) }
+  }
+  return saved
+}
 </script>
 
 <template>
@@ -35,8 +51,30 @@ const conflicts = computed(() =>
         >
           {{ t('planning.add') }}
         </RouterLink>
-        <p v-if="!days.length" class="text-slate-600">{{ t('planning.empty') }}</p>
-        <section v-for="day in days" :key="day.key" class="grid gap-3">
+        <div class="grid grid-cols-2 gap-1 rounded-full bg-violet-100 p-1" role="group" :aria-label="t('planning.mode.label')">
+          <button
+            v-for="mode in modes"
+            :key="mode"
+            type="button"
+            class="min-h-11 rounded-full font-semibold"
+            :class="planningMode === mode ? 'bg-white text-violet-900 shadow-sm' : 'text-slate-700'"
+            :aria-pressed="planningMode === mode"
+            @click="planningMode = mode"
+          >
+            {{ t(`planning.mode.${mode}`) }}
+          </button>
+        </div>
+        <PlanningCalendar
+          v-if="planningMode === 'calendar'"
+          :steps="data.steps"
+          :timezone="data.event.timezone"
+          :starts-at="data.event.starts_at"
+          :editable="data.event.can.manage_program"
+          :move="move"
+          @open="router.push({ name: 'step', params: { eventId, id: $event } })"
+        />
+        <p v-else-if="!days.length" class="text-slate-600">{{ t('planning.empty') }}</p>
+        <section v-for="day in planningMode === 'list' ? days : []" :key="day.key" class="grid gap-3">
           <h2 class="text-xl font-bold first-letter:uppercase">{{ day.title }}</h2>
           <ol class="grid gap-3">
             <li v-for="step in day.items" :key="step.id">
@@ -68,6 +106,7 @@ const conflicts = computed(() =>
             </li>
           </ol>
         </section>
+        <PlanningExport v-if="days.length" :event-id="eventId" />
       </template>
     </AsyncState>
     <nav class="flex flex-wrap gap-x-6 gap-y-3 font-semibold text-violet-800 underline">

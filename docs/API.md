@@ -70,9 +70,8 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 3 | `/date-options` | `GET` (réponses par date, meilleure date, réponses attendues), `POST` `{starts_on, ends_on}`, `DELETE /{id}` ; `PUT /{id}/answer` `{answer: yes\|maybe\|no}`, ouvert à tous les organisateurs |
 | 3 | `/join-links` | `GET`, `POST` (adresse renvoyée une seule fois), `DELETE /{id}` |
 | 3 | `/join-requests` | `GET`, `POST /{id}/approve` (envoie le lien privé par email), `DELETE /{id}` (refus) ; permission `participants`, lecture comprise |
-| 3 | `/date-options` | CRUD, avec le résumé des réponses |
 | 3 | `/activities` | `GET`, `POST`, `PUT /{id}` (fiche complète), `DELETE /{id}` (409 si au planning), `PUT /order` `{ids}` |
-| 3 | `/planning` | `GET`, `POST`, `PUT /{id}` (étape complète), `DELETE /{id}` ; exports `ics` et `pdf` prévus en 0.2 |
+| 3 | `/planning` | `GET`, `POST`, `PUT /{id}` (étape complète), `DELETE /{id}` ; `GET /export?format=ics\|pdf&audience=organizers\|participants\|everyone` (public obligatoire, 30 par minute) |
 | 4 | `/budget` | `GET` (prévu et dépensé par catégorie, montant par personne), `PUT` `{lines: [{category, amount_cents}]}` : remplace tout |
 | 4 | `/contributions` | `GET` (attendu, versé, reste), `PUT` `{dues: [{participant_id, amount_cents}]}`, `POST` `{participant_id, amount_cents, paid_on}` : versement au trésorier ; 409 si les comptes sont clos |
 | 4 | `/expenses` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` ; 409 si les comptes sont clos. Justificatifs prévus après le MVP |
@@ -80,7 +79,6 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 4 | `/settlement` | `GET` : soldes, remboursements proposés et déclarés, trésorier, date de clôture |
 | 4 | `/accounts/treasurer` | `PUT` `{participant_id}` |
 | 4 | `/accounts/close`, `/accounts/reopen` | `POST` |
-| 5 | `/members` | `GET`, `POST`, `PATCH`, `DELETE` |
 | 5 | `/tasks` | `GET` (tâches triées avec leur urgence, et responsables possibles), `POST`, `PUT /{id}` (tâche complète), `PATCH /{id}/status`, `DELETE /{id}` ; ouvert à tous les organisateurs |
 | 5 | `/polls` | `GET` (totaux ; votants si le vote est nominatif), `POST`, `PUT /{id}` (409 dès le premier vote), `PUT /{id}/deadline` `{closes_at}`, `POST /{id}/close`, `DELETE /{id}` ; `PUT /{id}/vote` `{option_ids}`, ouvert à tous les organisateurs |
 | 5 | `/accommodations` | `GET` (logements, chambres, participants à loger), `POST`, `PUT /{id}`, `DELETE /{id}` |
@@ -150,6 +148,7 @@ POST   /guest/session                 {token} -> espace, depose le cookie
 GET    /guest/session                 espace : sa fiche et l'evenement
 DELETE /guest/session                 oublie le participant sur cet appareil
 GET    /guest/planning                etapes que ce participant peut voir
+GET    /guest/planning/export         ?format=ics|pdf : les memes etapes, en fichier
 PUT    /guest/rsvp                    {status: confirmed|pending|declined}
 PATCH  /guest/me                      {email, phone, guest_notes}
 GET    /guest/date-options            dates candidates et ses reponses ; vide une fois la date fixee
