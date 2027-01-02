@@ -13,6 +13,8 @@ export interface EvgEvent {
   timezone: string
   currency: string
   reminders_enabled: boolean
+  /** Suppression automatique ; null si elle est desactivee. */
+  retained_until: string | null
   role: 'owner' | 'co_organizer'
   can: {
     update: boolean

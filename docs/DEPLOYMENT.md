@@ -111,7 +111,18 @@ Pour revenir en arrière : `git checkout <version précédente>`, `docker compos
 La licence AGPL-3.0 demande d'offrir le code source **de la version en service** à ses utilisateurs. Si vous modifiez
 l'application, publiez votre code et indiquez son adresse dans `SOURCE_URL`, puis reconstruisez les images.
 
-## 9. Carte
+## 9. Données personnelles
+
+En installant l'application pour d'autres, vous devenez responsable de leurs données au sens du RGPD :
+
+- Renseignez `PRIVACY_CONTROLLER` et `PRIVACY_CONTACT`. Ils sont **publics**, sur la page `/confidentialite`.
+- Relisez cette page : elle décrit le fonctionnement de l'application, pas vos propres choix (hébergeur, service d'emails, copies de
+  sauvegarde), et ne remplace pas un avis juridique.
+- `EVENT_RETENTION_DAYS` règle la suppression automatique des événements (365 jours après leur fin). Le service `scheduler` doit tourner,
+  et l'envoi des emails fonctionner : sans avertissement envoyé, rien n'est supprimé.
+- Une restauration fait réapparaître les données supprimées depuis la sauvegarde.
+
+## 10. Carte
 
 Les images de carte viennent par défaut des serveurs d'OpenStreetMap, financés par des dons : leur usage est toléré pour un petit
 trafic, sans garantie, selon leurs [conditions](https://operations.osmfoundation.org/policies/tiles/). Pour en changer,

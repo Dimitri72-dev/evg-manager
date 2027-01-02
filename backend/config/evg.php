@@ -5,6 +5,17 @@ declare(strict_types=1);
 return [
 
     /*
+    | Conservation d'un evenement apres sa fin, en jours. Zero : aucune suppression automatique.
+    */
+    'event_retention_days' => (int) env('EVENT_RETENTION_DAYS', 365),
+
+    /*
+    | Responsable des donnees et adresse de contact, affiches sur la page publique de confidentialite.
+    */
+    'privacy_controller' => env('PRIVACY_CONTROLLER'),
+    'privacy_contact' => env('PRIVACY_CONTACT'),
+
+    /*
     | Duree de conservation du journal d'audit, en jours.
     */
     'audit_retention_days' => (int) env('AUDIT_RETENTION_DAYS', 365),

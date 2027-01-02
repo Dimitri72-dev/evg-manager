@@ -5,6 +5,7 @@ import AppButton from '@/components/AppButton.vue'
 import FormMessage from '@/components/FormMessage.vue'
 import { useForm } from '@/composables/useForm'
 import AppLayout from '@/layouts/AppLayout.vue'
+import { privacyApi } from '@/modules/privacy/api'
 import { useSessionStore } from '@/stores/session'
 import { userApi } from '../api'
 import DeleteAccountForm from '../components/DeleteAccountForm.vue'
@@ -31,6 +32,11 @@ async function logout(): Promise<void> {
     <FormMessage kind="error" :message="failure" />
     <ProfileForm class="rounded-3xl bg-white p-5 shadow-sm sm:p-8" />
     <PasswordForm class="rounded-3xl bg-white p-5 shadow-sm sm:p-8" />
+    <section class="grid gap-4 rounded-3xl bg-white p-5 shadow-sm sm:p-8">
+      <h2 class="text-xl font-bold">{{ t('privacy.mine.title') }}</h2>
+      <p>{{ t('privacy.mine.account') }}</p>
+      <a :href="privacyApi.userExport" download class="font-semibold text-violet-800 underline">{{ t('privacy.mine.export') }}</a>
+    </section>
     <DeleteAccountForm class="rounded-3xl bg-white p-5 shadow-sm sm:p-8" />
   </AppLayout>
 </template>

@@ -67,7 +67,8 @@ erDiagram
 | `treasurer_id` | FK participant, null | Reçoit les cotisations (phase 4) |
 | `accounts_closed_at` | timestamptz, null | Fige les parts et bloque les écritures (phase 4) |
 | `reminders_enabled` | boolean | Rappels par email ; faux par défaut |
-| `retention_until` | date, null | Purge automatique (phase 6) |
+| `retention_until` | timestamptz, null | Prolongation demandée par l'organisateur |
+| `purge_notified_at` | timestamptz, null | Avertissement envoyé ; sans lui, aucune purge |
 
 **event_members** : `event_id`, `user_id`, `role` (`owner`, `co_organizer`), `permissions` (jsonb, vide pour l'`owner`).
 Unique `(event_id, user_id)` ; index unique partiel garantissant un seul `owner` par événement.
@@ -184,5 +185,7 @@ Fichiers : `<event_id>/<id>-full.jpg` (2048 px) et `<id>-thumb.jpg` (480 px), to
 ## 9. Suppression
 
 - **Événement** : cascade sur toutes ses données, puis suppression des fichiers par une tâche asynchrone.
+- **Purge** (`PurgeExpiredData`, chaque jour) : `EVENT_RETENTION_DAYS` après la fin de l'événement (ou sa dernière modification s'il n'a pas
+  de date), et au moins 30 jours après l'email d'avertissement. Les comptes jamais activés sont effacés après 30 jours.
 - **Compte** : refusée tant qu'il est `owner` d'un événement (transférer ou supprimer d'abord) ; ses fiches participant sont détachées.
 - **Journal d'audit** : référence d'événement mise à null, purge selon la durée de conservation.

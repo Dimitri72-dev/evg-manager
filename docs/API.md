@@ -51,7 +51,7 @@ PATCH  /admin/users/{user}            {disabled: true|false} ; 409 sur son propr
 Invitations à co-organiser, reçues par l'utilisateur connecté : `GET /member-invitations`,
 `POST /member-invitations/{id}/accept`, `DELETE /member-invitations/{id}`.
 
-À venir : `GET /users/me/export`.
+`GET /users/me/export` : ses données personnelles, en JSON. `GET /privacy` (public) : responsable, contact et durées de conservation.
 
 ## 3. Organisateurs
 
@@ -90,7 +90,8 @@ Chemins relatifs à `/events/{event}`. « CRUD » : `GET` liste, `POST`, puis `G
 | 6 | `/reminders` | `PUT` `{enabled}` ; permission `participants`. L'état se lit dans `reminders_enabled` de l'événement |
 | 6 | `/gallery` | `GET`, `POST` (formulaire : `photo`, `show_honoree`), `GET /{id}/{full\|thumb}`, `PUT /{id}` `{show_honoree}`, `DELETE /{id}` ; chacun gère ses photos, la permission `details` les gère toutes |
 | 6 | `/gallery/visibility` | `PUT` `{show_honoree}` : toutes les photos ; permission `details` |
-| 6 | `/export` | `GET` : export complet des données |
+| 6 | `/export` | `GET` : archive ZIP de toutes les données et des photos ; organisateur principal seulement |
+| 6 | `/retention` | `PUT` : repousse la suppression automatique ; organisateur principal seulement. Échéance dans `retained_until` |
 
 Exemple, `GET /events/{event}/settlement` :
 
@@ -166,6 +167,7 @@ GET    /guest/contacts                contacts utiles qui lui sont destines
 GET    /guest/polls                   sondages qui lui sont destines ; totaux apres son vote, jamais les votants
 PUT    /guest/polls/{poll}/vote       {option_ids} : remplace son vote, liste vide pour le retirer
 POST   /reminders/unsubscribe/{token} desinscription des rappels, sans cookie ni connexion
+GET    /guest/export                  ses donnees personnelles, en JSON
 GET    /guest/gallery                 photos visibles ; vide s'il ne vient pas. Auteurs jamais nommes
 POST   /guest/gallery                 formulaire photo, show_honoree ; une fois l'evenement commence
 GET    /guest/gallery/{id}/{full|thumb} image JPEG

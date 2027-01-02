@@ -44,16 +44,22 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $ends_at
  * @property string $timezone
  * @property string $currency
+ * @property CarbonImmutable|null $retention_until prolongation de la conservation
+ * @property CarbonImmutable|null $purge_notified_at organisateur averti de la suppression a venir
+ * @property CarbonImmutable $updated_at
  * @property bool $reminders_enabled rappels par email aux participants
  * @property string|null $treasurer_id participant qui tient la cagnotte
  * @property CarbonImmutable|null $accounts_closed_at
  */
-#[Fillable(['name', 'description', 'location', 'practical_info', 'starts_at', 'ends_at', 'timezone', 'treasurer_id', 'accounts_closed_at', 'reminders_enabled'])]
+#[Fillable(['name', 'description', 'location', 'practical_info', 'starts_at', 'ends_at', 'timezone', 'treasurer_id', 'accounts_closed_at', 'reminders_enabled', 'retention_until', 'purge_notified_at'])]
 #[UseFactory(EventFactory::class)]
 class Event extends Model
 {
     /** @use HasFactory<EventFactory> */
     use HasFactory, HasUuids;
+
+    /** Delai entre l'email d'avertissement et la suppression automatique, en jours. */
+    public const PURGE_NOTICE_DAYS = 30;
 
     /**
      * Membres de l'organisation.
@@ -244,6 +250,39 @@ class Event extends Model
     }
 
     /**
+     * Date de suppression automatique, ou null si elle est desactivee.
+     *
+     * Sans date d'evenement, le delai court depuis la derniere modification.
+     */
+    public function retainedUntil(): ?CarbonImmutable
+    {
+        $days = config()->integer('evg.event_retention_days');
+
+        if ($days <= 0) {
+            return null;
+        }
+        $due = ($this->ends_at ?? $this->starts_at ?? $this->updated_at)->addDays($days);
+        $afterNotice = ($this->purge_notified_at ?? now()->toImmutable())->addDays(self::PURGE_NOTICE_DAYS);
+
+        return $due->max($this->retention_until ?? $due)->max($afterNotice);
+    }
+
+    /**
+     * Limite la requete aux evenements dont la duree de conservation est depassee a cet instant.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function retentionEndedAt(Builder $query, CarbonImmutable $instant): void
+    {
+        // GREATEST ignore les valeurs nulles.
+        $query->whereRaw(
+            'GREATEST(COALESCE(ends_at, starts_at, updated_at) + make_interval(days => ?), retention_until) <= ?',
+            [config()->integer('evg.event_retention_days'), $instant],
+        );
+    }
+
+    /**
      * Limite la requete aux evenements dont l'utilisateur est membre.
      *
      * @param  Builder<self>  $query
@@ -266,6 +305,8 @@ class Event extends Model
             'ends_at' => 'immutable_datetime',
             'accounts_closed_at' => 'immutable_datetime',
             'reminders_enabled' => 'boolean',
+            'retention_until' => 'immutable_datetime',
+            'purge_notified_at' => 'immutable_datetime',
         ];
     }
 }

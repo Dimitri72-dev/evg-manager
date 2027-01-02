@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Modules\Participant\Http\Middleware\AuthenticateGuest;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -52,6 +53,11 @@ class AppServiceProvider extends ServiceProvider
     {
         RateLimiter::for('auth', fn (Request $request): Limit => Limit::perMinute(30)->by((string) $request->ip()));
 
+        // Limites nommees : avec "throttle:60,1", toutes les routes partageraient un seul compteur par utilisateur.
+        RateLimiter::for('uploads', fn (Request $request): Limit => Limit::perMinute(60)->by($this->person($request)));
+        RateLimiter::for('exports', fn (Request $request): Limit => Limit::perMinute(30)->by($this->person($request)));
+        RateLimiter::for('archives', fn (Request $request): Limit => Limit::perMinutes(10, 5)->by($this->person($request)));
+
         // Limite aussi par destinataire, pour ne pas servir a inonder une boite aux lettres.
         RateLimiter::for('account-email', function (Request $request): array {
             // La validation n'a pas encore eu lieu : le champ peut etre de n'importe quel type.
@@ -62,5 +68,21 @@ class AppServiceProvider extends ServiceProvider
                 Limit::perHour(5)->by('email:'.hash('sha256', is_string($email) ? Str::lower(trim($email)) : '')),
             ];
         });
+    }
+
+    /**
+     * Identifie l'auteur d'une requete : compte, lien prive ou, a defaut, adresse IP.
+     *
+     * Pendant l'evenement, tout le groupe peut partager le meme Wi-Fi, donc la meme adresse.
+     */
+    private function person(Request $request): string
+    {
+        $guest = $request->cookie(AuthenticateGuest::COOKIE);
+
+        return match (true) {
+            $request->user() !== null => 'user:'.$request->user()->getAuthIdentifier(),
+            is_string($guest) => 'guest:'.hash('sha256', $guest),
+            default => 'ip:'.$request->ip(),
+        };
     }
 }

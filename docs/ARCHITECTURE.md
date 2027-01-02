@@ -86,6 +86,7 @@ backend/app/
 │   ├── Activity/       catalogue
 │   ├── Planning/       créneaux, exports
 │   ├── Accommodation/  Transport/  Task/  Poll/  Gallery/
+│   ├── Privacy/        exports de données, purge, confidentialité
 └── Shared/             éléments réellement communs (journal d'audit, montants)
 ```
 
@@ -233,7 +234,9 @@ ouvertes, « rester connecté » et liens de mot de passe cessent tous de foncti
 - En-têtes CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`.
 - Seules les URL `http(s)` sont acceptées pour les sites d'activités (pas de `javascript:`).
 - Journal d'audit : connexions, rôles, liens, finances, exports, suppressions. Jamais de jeton ni de mot de passe.
-- RGPD : export, suppression réelle, purge automatique après une durée configurable, page de confidentialité.
+- RGPD (module `Privacy`) : exports, suppression réelle, purge automatique après avertissement, page `/confidentialite` alimentée par la
+  configuration réelle. Un export ne contient jamais de jeton ni de vote anonyme ; celui d'un participant ne dit rien de plus que son
+  espace, sans les notes internes. Un test échoue si une table liée aux événements manque à l'export.
 
 ## 6. Règles financières
 
