@@ -19,8 +19,10 @@ final readonly class DeleteEvent
 
     /**
      * Efface l'evenement ; la base supprime en cascade tout ce qui en depend.
+     *
+     * @param  User|null  $author  null pour une purge automatique
      */
-    public function handle(Event $event, User $author): void
+    public function handle(Event $event, ?User $author): void
     {
         DB::transaction(function () use ($event, $author): void {
             $event->delete();

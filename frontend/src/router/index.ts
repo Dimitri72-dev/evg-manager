@@ -13,6 +13,7 @@ import { participantRoutes } from '@/modules/participant/routes'
 import { mapRoutes } from '@/modules/map/routes'
 import { planningRoutes } from '@/modules/planning/routes'
 import { pollRoutes } from '@/modules/poll/routes'
+import { privacyRoutes } from '@/modules/privacy/routes'
 import { taskRoutes } from '@/modules/task/routes'
 import { transportRoutes } from '@/modules/transport/routes'
 import { userRoutes } from '@/modules/user/routes'
@@ -30,7 +31,7 @@ declare module 'vue-router' {
 export function createAppRouter(history: RouterHistory = createWebHistory()) {
   const router = createRouter({
     history,
-    routes: [...homeRoutes, ...userRoutes, ...contactRoutes, ...eventRoutes, ...availabilityRoutes, ...participantRoutes, ...activityRoutes, ...mapRoutes, ...planningRoutes, ...financeRoutes, ...taskRoutes, ...pollRoutes, ...accommodationRoutes, ...transportRoutes, ...adminRoutes, ...galleryRoutes, ...guestRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
+    routes: [...homeRoutes, ...userRoutes, ...contactRoutes, ...eventRoutes, ...availabilityRoutes, ...participantRoutes, ...activityRoutes, ...mapRoutes, ...planningRoutes, ...financeRoutes, ...taskRoutes, ...pollRoutes, ...accommodationRoutes, ...transportRoutes, ...adminRoutes, ...galleryRoutes, ...guestRoutes, ...privacyRoutes, { path: '/:pathMatch(.*)*', redirect: '/' }],
   })
 
   // Simple confort d'affichage : l'API controle elle-meme chaque acces.

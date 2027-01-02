@@ -207,3 +207,15 @@ it('nettoie les fichiers orphelins sans toucher aux autres', function (): void {
 
     expect($disk->allFiles())->toEqualCanonicalizing($kept);
 });
+
+it('limite les envois par personne, et non pour tout le Wi-Fi du groupe', function (): void {
+    ($this->guest)();
+    foreach (range(1, 60) as $_) {
+        $this->postJson('/api/v1/guest/gallery')->assertUnprocessable();
+    }
+    $this->postJson('/api/v1/guest/gallery')->assertTooManyRequests();
+    $this->getJson('/api/v1/guest/export')->assertOk();
+
+    ($this->guest)();
+    $this->postJson('/api/v1/guest/gallery')->assertUnprocessable();
+});

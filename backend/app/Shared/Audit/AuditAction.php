@@ -23,6 +23,7 @@ enum AuditAction: string
     case AdminRevoked = 'admin.revoked';
     case ContactDeleted = 'contact.deleted';
     case ContributionsUpdated = 'contributions.updated';
+    case DataExported = 'data.exported';
     case EventCreated = 'event.created';
     case DateOptionDeleted = 'date_option.deleted';
     case EventDeleted = 'event.deleted';

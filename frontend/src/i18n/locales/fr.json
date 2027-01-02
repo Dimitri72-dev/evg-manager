@@ -951,5 +951,83 @@
       "start": "Supprimer cette photo…",
       "confirm": "Supprimer définitivement"
     }
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "controller": {
+      "title": "Qui est responsable de vos données ?",
+      "intro": "Cette application est un logiciel libre, installé par la personne ou l'association qui l'héberge. C'est elle qui répond de vos données.",
+      "missing": "L'hébergeur n'a pas complété ses coordonnées : adressez-vous à l'organisateur de l'événement."
+    },
+    "data": {
+      "title": "Quelles données, et pourquoi ?",
+      "items": [
+        "Compte d'organisateur : nom, adresse email et mot de passe (enregistré sous une forme illisible), pour se connecter.",
+        "Participant : prénom ou surnom, réponse à l'invitation, et si vous ou l'organisateur les indiquez, email, téléphone et remarques (allergies, horaires).",
+        "Organisation : disponibilités, votes, chambre, trajets, dépenses partagées, remboursements et photos.",
+        "Contacts utiles ajoutés par l'organisateur : nom, rôle, téléphone ou email.",
+        "Sécurité : adresse IP et type de navigateur des sessions ouvertes, et journal des actions sensibles.",
+        "Ces données servent uniquement à organiser l'événement. Aucune publicité, aucune mesure d'audience, aucune revente."
+      ]
+    },
+    "viewers": {
+      "title": "Qui les voit ?",
+      "items": [
+        "Les organisateurs de l'événement voient les données de ses participants.",
+        "Les participants ne voient ni la liste des invités, ni vos coordonnées. Votre nom apparaît toutefois au conducteur de votre trajet, et aux personnes avec qui vous avez un remboursement à faire ou si vous tenez la cagnotte ; si vous conduisez, aux personnes qui voient le trajet.",
+        "Les photos sont visibles des participants confirmés, sans le nom de leur auteur. Leur position GPS et leur date de prise de vue sont effacées.",
+        "Un vote anonyme n'est montré à personne. L'hébergeur pourrait toutefois le lire dans la base jusqu'à la clôture du sondage.",
+        "L'hébergeur a techniquement accès à la base de données et à ses sauvegardes."
+      ]
+    },
+    "retention": {
+      "title": "Combien de temps ?",
+      "purged": "Un événement et toutes ses données sont supprimés {event} jours après sa fin. L'organisateur est averti au moins {notice} jours avant et peut prolonger.",
+      "kept": "Un événement est conservé jusqu'à ce que son organisateur le supprime.",
+      "items": [
+        "Un compte reste ouvert jusqu'à ce que son titulaire le supprime ; un compte jamais activé est effacé après 30 jours.",
+        "Un lien privé expire après {link} jours, ou dès que l'organisateur le révoque.",
+        "Le journal de sécurité est effacé après {audit} jours.",
+        "Une donnée supprimée peut subsister quelque temps dans les sauvegardes de l'hébergeur (14 jours par défaut)."
+      ]
+    },
+    "thirdParties": {
+      "title": "À qui sont-elles transmises ?",
+      "items": [
+        "Le service d'envoi d'emails choisi par l'hébergeur reçoit les adresses des destinataires et le contenu des messages.",
+        "La carte n'est chargée que si vous l'affichez : le serveur de cartes (OpenStreetMap par défaut) reçoit alors votre adresse IP et la zone regardée.",
+        "À personne d'autre."
+      ]
+    },
+    "cookies": {
+      "title": "Quels cookies ?",
+      "items": [
+        "Uniquement ceux qui sont nécessaires : votre session, la protection des formulaires et, pour un participant, son accès privé sur cet appareil.",
+        "Ils ne servent pas à vous suivre et ne demandent donc pas de consentement."
+      ]
+    },
+    "rights": {
+      "title": "Quels sont vos droits ?",
+      "items": [
+        "Consulter et télécharger vos données : depuis « Mon compte », ou depuis « Mes informations » dans votre espace de participant.",
+        "Les corriger au même endroit.",
+        "Les faire effacer : supprimez votre compte, ou demandez à l'organisateur de retirer votre fiche ou une photo.",
+        "Obtenir les notes internes que les organisateurs auraient prises à votre sujet, ou vous opposer à un traitement : écrivez au responsable indiqué plus haut.",
+        "En cas de désaccord, vous pouvez saisir la CNIL (www.cnil.fr) ou l'autorité de votre pays."
+      ]
+    },
+    "event": {
+      "title": "Données de l'événement",
+      "intro": "Téléchargez une copie complète : participants, planning, comptes, sondages et photos. Elle contient des données personnelles : gardez-la en lieu sûr.",
+      "export": "Télécharger toutes les données",
+      "until": "Cet événement sera supprimé automatiquement à partir du {date}. Vous serez averti par email au moins 30 jours avant.",
+      "keep": "Conserver plus longtemps",
+      "kept": "C'est noté : la suppression est repoussée."
+    },
+    "mine": {
+      "title": "Mes données",
+      "account": "Votre compte, vos participations et vos connexions, dans un fichier. Pour un événement entier, ouvrez « Modifier l'événement ».",
+      "export": "Télécharger mes données"
+    }
   }
 }

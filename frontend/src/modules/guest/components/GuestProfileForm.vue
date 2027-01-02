@@ -7,6 +7,7 @@ import FormMessage from '@/components/FormMessage.vue'
 import TextArea from '@/components/TextArea.vue'
 import TextField from '@/components/TextField.vue'
 import { useForm } from '@/composables/useForm'
+import { privacyApi } from '@/modules/privacy/api'
 import { guestApi, type GuestSpace } from '../api'
 import GuestSection from './GuestSection.vue'
 
@@ -65,5 +66,8 @@ async function save(): Promise<void> {
       <AppButton type="submit" :pending="pending">{{ t('common.save') }}</AppButton>
       <FormMessage kind="success" :message="success" />
     </form>
+    <a :href="privacyApi.guestExport" download class="inline-flex min-h-11 items-center font-semibold text-violet-800 underline">
+      {{ t('privacy.mine.export') }}
+    </a>
   </GuestSection>
 </template>

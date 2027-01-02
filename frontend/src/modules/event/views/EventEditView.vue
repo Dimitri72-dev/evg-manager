@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import AsyncState from '@/components/AsyncState.vue'
 import { useAsync } from '@/composables/useAsync'
 import AppLayout from '@/layouts/AppLayout.vue'
+import EventDataCard from '@/modules/privacy/components/EventDataCard.vue'
 import { eventApi, type EventInput } from '../api'
 import DeleteEventForm from '../components/DeleteEventForm.vue'
 import EventForm from '../components/EventForm.vue'
@@ -32,6 +33,7 @@ async function save(input: EventInput): Promise<void> {
       <template v-if="event">
         <p v-if="days" class="rounded-2xl bg-emerald-100 p-4 text-emerald-900">{{ t('availability.chosen') }}</p>
         <EventForm :event="event" :days="days" :submit-label="t('user.account.save')" :save="save" />
+        <EventDataCard v-if="event.can.delete" :event="event" />
         <DeleteEventForm v-if="event.can.delete" :event="event" />
       </template>
     </AsyncState>
