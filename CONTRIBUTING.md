@@ -5,7 +5,7 @@ L'installation est décrite dans le [README](README.md#développement).
 ## Avant de commencer
 
 Ouvrez un ticket avant tout changement important, et vérifiez qu'il s'inscrit dans la [roadmap](docs/ROADMAP.md).
-Une faille de sécurité ne doit pas être décrite dans un ticket public : utilisez le signalement privé de GitHub.
+Une faille de sécurité ne doit pas être décrite dans un ticket public : voir [SECURITY.md](SECURITY.md).
 
 ## Règles de code
 
@@ -28,6 +28,7 @@ Backend, dans le conteneur (`docker compose -f docker-compose.dev.yml exec app <
 php artisan test      # Pest, sur la base evg_test
 composer lint         # style (composer format pour corriger)
 composer analyse      # Larastan
+composer openapi      # régénère openapi.json après un changement de l'API ; la CI vérifie qu'il est à jour
 ```
 
 Frontend, dans `frontend/` (Node.js 24) :
@@ -50,5 +51,12 @@ L'API de Mailpit (port 8025) sert à lire les emails pendant ces tests. Playwrig
 1. Créer une branche depuis `main` (`feat/...`, `fix/...`, `docs/...`).
 2. Mettre à jour la documentation concernée.
 3. Ouvrir une pull request ciblée, avec l'intégration continue au vert.
+
+## Publier une version
+
+1. Sur une branche : dater la version dans [CHANGELOG.md](CHANGELOG.md), puis fusionner.
+2. Depuis `main` à jour : `git tag -a v0.3.0 -m "EVG Manager 0.3.0"`, puis `git push origin v0.3.0`.
+3. `.github/workflows/release.yml` rejoue tous les contrôles, publie les images sur GHCR et crée la version GitHub.
+4. À la toute première publication, vérifier dans les réglages des deux paquets que leur visibilité est publique.
 
 Les contributions sont publiées sous licence [AGPL-3.0](LICENSE).

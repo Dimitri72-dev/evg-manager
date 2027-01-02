@@ -1,8 +1,8 @@
 # API REST
 
 > Statut : **validé le 31/12/2026**.
-> Une fois le développement lancé, la référence détaillée sera la spécification OpenAPI générée depuis le code ;
-> ce document ne gardera que les conventions.
+> La référence détaillée (champs, types, réponses) est [openapi.json](../backend/openapi.json), générée depuis le code par
+> `composer openapi` et lisible dans tout outil OpenAPI. Ce document décrit les conventions et les règles.
 
 ## 1. Conventions
 

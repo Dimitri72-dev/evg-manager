@@ -11,6 +11,7 @@ backend/storage/app/**
 backend/storage/framework/**
 backend/storage/logs/**
 !backend/storage/**/.gitignore
+backend/openapi.json
 backend/tests
 frontend/dist
 frontend/e2e
